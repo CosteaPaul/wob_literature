@@ -1,3 +1,5 @@
+> **🐝 Want to play around with the models & interactive biopsy explorers in your browser? Check out [webofbees.com](https://webofbees.com)** — explore the [Adaptation Apps & Individual Cohort Notebooks](https://webofbees.com/adaptations/) or launch a live Marimo sandbox with all 71 papers mounted.
+
 # `wob_literature`
 
 Self-contained executable literature dataset bank (`papers/<paper_id>/`) validating [`wob_human_physiology`](https://github.com/CosteaPaul/wob_human_physiology) via [`wob_testing_orchestration`](https://github.com/CosteaPaul/wob_testing_orchestration) (`wob-lit`).
