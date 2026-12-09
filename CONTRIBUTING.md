@@ -12,3 +12,7 @@ Open an issue or PR directly in this repository:
 If a solid empirical study genuinely contradicts the current `wob_human_physiology` ODEs:
 - **Do not** widen confidence intervals to fake a green check.
 - Set `model_discrepancy: {status: "open", notes: "..."}` in `numbers.yaml` so `wob-lit` tracks it openly on [`REPORT.md`](./REPORT.md) as a mechanistic compression target.
+
+## Contributor License Grant
+By submitting a pull request, patch, or other contribution to this repository, you certify that you have the legal right to submit the contribution (e.g., it is your original work and does not encumber third-party or employer IP) and you grant **Paul Costea** (`CosteaPaul`) a perpetual, worldwide, irrevocable, royalty-free, sublicensable license to use, modify, distribute, and re-license your contribution under both the **GNU AGPLv3** and any alternative **commercial or proprietary licenses**.
+

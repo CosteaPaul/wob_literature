@@ -18,3 +18,10 @@ See [`REPORT.md`](./REPORT.md) for the auto-generated empirical scorecard agains
 wob-lit lint .
 wob-lit run . --report ./REPORT.md
 ```
+
+## License
+
+Copyright © Paul Costea (`CosteaPaul`).
+
+Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** — see [`LICENSE`](./LICENSE). For commercial licensing inquiries, contact Paul Costea via [GitHub (`@CosteaPaul`)](https://github.com/CosteaPaul). See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for contributor licensing terms.
+
