@@ -1,0 +1,77 @@
+paper_id: granata_2016_sit_vs_hiit_mict
+title: "Training intensity modulates changes in PGC-1α and p53 protein content and mitochondrial respiration, but not markers of mitochondrial content in human skeletal muscle"
+authors: "Granata C, Oliveira RSF, Little JP, Renner K, Bishop DJ"
+year: 2016
+journal: "The FASEB Journal, 30(2), 959-970"
+doi: "10.1096/fj.15-276907"
+pmid: "26572168"
+url: "https://doi.org/10.1096/fj.15-276907"
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: "Open Q_mito vs V_mito mass-specific vs mitochondrial-specific respiration target (Granata 2016)."
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "n=29 healthy recreationally active men randomized across 3 cycling arms (SIT, HIIT, STCT) for 4 weeks (12 sessions = 3 sessions/wk)."
+  overrides: {}
+
+training_programs:
+  SIT_4wk:
+    name: "Granata (2016) 4-wk SIT (3x/wk, 4-10 x 30s all-out)"
+    phases:
+      - name: "4-wk SIT"
+        weeks: 4.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 3.5
+        aerobic_intensity: 0.95
+        progressive_overload: true
+  HIIT_4wk:
+    name: "Granata (2016) 4-wk HIIT (3x/wk, 4-7 x 4 min @ ~90% Wpeak)"
+    phases:
+      - name: "4-wk HIIT"
+        weeks: 4.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 22.0
+        aerobic_intensity: 0.88
+        progressive_overload: true
+  STCT_4wk:
+    name: "Granata (2016) 4-wk STCT (3x/wk, 20-36 min @ ~65% Wpeak)"
+    phases:
+      - name: "4-wk STCT"
+        weeks: 4.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 28.0
+        aerobic_intensity: 0.65
+        progressive_overload: true
+
+parameters:
+  sit_4wk_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): GranataSIT_4wk_legs_AeroCap_fold"]
+    description: "Vastus lateralis maximal permeabilized-fiber mitochondrial respiration fold change after 4 wk SIT (+25%)"
+    reported_value: 1.25
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [1.13, 1.37]
+  sit_4wk_cs_content_fold:
+    model_params: ["Dynamic(adaptation.ant): GranataSIT_4wk_legs_Vv_mito_fold"]
+    description: "Vastus lateralis mitochondrial content (CS activity & ETS subunits unchanged after 4 wk SIT)"
+    reported_value: 1.00
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [0.88, 1.12]
+  sit_4wk_intrinsic_quality_fold:
+    model_params: ["Dynamic(adaptation.ant): GranataSIT_4wk_legs_Q_mito"]
+    description: "Intrinsic mitochondrial respiration per unit content (respiration +25% / CS ~1.00x = ~1.25x after 4 wk SIT)"
+    reported_value: 1.25
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.10, 1.40]
+
+structural_constraints:
+  - id: granata_2016_sit_upward_q_mito_dissociation
+    rule: "4 wk of low-volume all-out SIT increases permeabilized-fiber mitochondrial respiration more than STCT while mitochondrial content remains near baseline (positive Q_mito dissociation)"
+    criterion: "SIT_AeroCap_fold > STCT_AeroCap_fold and SIT_Q_mito > 1.10"

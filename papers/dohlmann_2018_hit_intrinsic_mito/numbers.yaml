@@ -1,0 +1,53 @@
+paper_id: dohlmann_2018_hit_intrinsic_mito
+title: "High-intensity interval training changes mitochondrial respiratory capacity differently in adipose tissue and skeletal muscle"
+authors: "Dohlmann TL, Hindsø M, Dela F, Helge JW, Larsen S"
+year: 2018
+journal: "Physiological Reports, 6(18), e13857"
+doi: "10.14814/phy2.13857"
+pmid: "30221839"
+url: "https://doi.org/10.14814/phy2.13857"
+human_verified: false
+
+cohort_baseline:
+  category: "untrained"
+  notes: "n=12 healthy men and women (baseline VO2max = 2.6 +/- 0.2 L/min) performing 6 weeks of low-volume HIT (3x/wk, 7 x 1 min at ~100% VO2max = 21 min/wk)."
+  overrides: {}
+
+training_program:
+  name: "Dohlmann et al. (2018) 6-wk Low-Volume HIT (3x/wk, 7x1 min @ 100% VO2max)"
+  phases:
+    - name: "6-wk Low-Volume HIT"
+      weeks: 6.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 7.0
+      aerobic_intensity: 0.96
+      progressive_overload: true
+
+parameters:
+  hit_6wk_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_VO2_max_scale_fold"]
+    description: "Systemic VO2max fold change after 6 wk low-volume HIT (2.6 -> 2.8 L/min = 1.077x)"
+    reported_value: 1.077
+    reported_se: 0.025
+    unit: "fold_change"
+    confidence_interval: [1.02, 1.14]
+  hit_6wk_muscle_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_legs_AeroCap_fold"]
+    description: "Permeabilized-fiber muscle mitochondrial respiration fold change after 6 wk HIT (57 -> 67 pmol O2/mg/s = 1.175x)"
+    reported_value: 1.175
+    reported_se: 0.05
+    unit: "fold_change"
+    confidence_interval: [1.07, 1.28]
+  hit_6wk_intrinsic_mito_quality:
+    model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_legs_Q_mito"]
+    description: "Intrinsic skeletal muscle mitochondrial respiration unchanged after 6 wk low-volume HIT (~1.00x)"
+    reported_value: 1.00
+    reported_se: 0.05
+    unit: "fold_change"
+    confidence_interval: [0.92, 1.08]
+
+structural_constraints:
+  - id: dohlmann_2018_low_volume_hit_preserves_q_mito
+    rule: "Low-volume severe-domain HIT (21 min/wk at ~100% VO2max) increases VO2max and muscle respiration without triggering mitochondrial functional impairment (Q_mito >= 0.95)"
+    criterion: "Q_mito >= 0.95 and VO2_fold >= 1.02 and AeroCap_fold >= 1.07"

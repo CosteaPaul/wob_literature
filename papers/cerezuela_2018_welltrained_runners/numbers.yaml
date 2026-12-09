@@ -1,0 +1,40 @@
+paper_id: cerezuela_2018_welltrained_runners
+title: 'The Relationship Between Lactate and Ventilatory Thresholds in Runners: Validity
+  and Reliability of Exercise Test Performance Parameters'
+authors: Cerezuela-Espejo V, Courel-Ibáñez J, Morán-Navarro R, Martínez-Cava A, Pallarés
+  JG
+year: 2018
+journal: Frontiers in Physiology, 9, 1320
+doi: 10.3389/fphys.2018.01320
+pmid: '30319439'
+url: https://doi.org/10.3389/fphys.2018.01320
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by cerezuela_2018_welltrained_runners
+      (60.2 +/- 4.3 mL/kg/min, n=22)
+    reported_value: 60.2
+    reported_se: 0.917
+    unit: mL/kg/min
+    confidence_interval:
+    - 42.2
+    - 78.2
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 60.2
+  sd: 4.3
+  n: 22
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: endurance_trained
+    condition: treadmill_running
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: GXT threshold reliability study with no training
+  intervention'

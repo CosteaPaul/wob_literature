@@ -1,0 +1,62 @@
+paper_id: schiaffino_2011_fiber_types
+title: "Fiber types in mammalian skeletal muscles"
+authors: "Schiaffino S, Reggiani C"
+year: 2011
+journal: "Physiological Reviews, 91(4), 1447-1531"
+doi: "10.1152/physrev.00031.2010"
+pmid: "22013216"
+url: "https://doi.org/10.1152/physrev.00031.2010"
+human_verified: false
+
+parameters:
+  Slow_N_mito:
+    model_params: ["M_Slow_N_mito", "M_base_Slow_N_mito"]
+    description: "Relative mitochondrial density in Type I (Slow oxidative) fiber pool"
+    reported_value: 2.15
+    reported_se: 0.35
+    unit: "relative_units"
+    confidence_interval: [1.5, 3.0]
+  Fast_N_mito:
+    model_params: ["M_Fast_N_mito", "M_base_Fast_N_mito"]
+    description: "Relative mitochondrial density in Type II (Fast glycolytic/oxidative) fiber pool"
+    reported_value: 0.72
+    reported_se: 0.15
+    unit: "relative_units"
+    confidence_interval: [0.35, 1.1]
+  slow_to_fast_mito_ratio:
+    model_params: ["M_Slow_N_mito / M_Fast_N_mito"]
+    numerator: "M_Slow_N_mito"
+    denominator: "M_Fast_N_mito"
+    description: "Ratio of Slow (Type I) to Fast (Type II) mitochondrial volume density"
+    reported_value: 3.0
+    reported_se: 0.5
+    unit: "dimensionless"
+    confidence_interval: [2.3, 4.2]
+  troponin_K_Ca:
+    model_params: ["M_Slow_K_Ca", "M_Fast_K_Ca"]
+    description: "Troponin C Ca2+ half-saturation concentration (pCa50 ~ 5.7)"
+    reported_value: 0.002
+    reported_se: 0.0005
+    unit: "mmol/L"
+    confidence_interval: [0.001, 0.004]
+  legs_alpha_slow:
+    model_params: ["M_legs_alpha_slow", "M_alpha_slow"]
+    description: "Type I slow-twitch fiber fraction in human quadriceps / reference mixed muscle"
+    reported_value: 0.50
+    reported_se: 0.06
+    unit: "fraction"
+    confidence_interval: [0.42, 0.58]
+  upper_back_alpha_slow:
+    model_params: ["M_upper_back_alpha_slow"]
+    description: "Type I slow-twitch fiber fraction in human latissimus dorsi / trapezius"
+    reported_value: 0.55
+    reported_se: 0.06
+    unit: "fraction"
+    confidence_interval: [0.45, 0.65]
+  arms_alpha_slow:
+    model_params: ["M_arms_alpha_slow"]
+    description: "Type I slow-twitch fiber fraction in human biceps brachii / brachioradialis"
+    reported_value: 0.42
+    reported_se: 0.05
+    unit: "fraction"
+    confidence_interval: [0.35, 0.48]

@@ -1,0 +1,70 @@
+paper_id: cardinale_2021_elite_intensified
+title: "Short-term intensified training temporarily impairs mitochondrial respiratory capacity in elite endurance athletes"
+authors: "Cardinale DA, Gejl KD, Petersen KG, Nielsen J, Ørtenblad N, Larsen FJ"
+year: 2021
+journal: "Journal of Applied Physiology, 131(1), 388-400"
+doi: "10.1152/japplphysiol.00829.2020"
+pmid: "34110230"
+url: "https://doi.org/10.1152/japplphysiol.00829.2020"
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021)."
+
+cohort_baseline:
+  category: "elite"
+  notes: "n=26-27 male elite endurance athletes (baseline VO2max 65.0 mL/kg/min, within -0.69 SD of M/young_adult/elite prior 69.9 +/- 7.1 mL/kg/min). Companion primary trial paper: Gejl et al. (2017) MSSE 49(12):2486-2497 (PMID 28723843)."
+  overrides: {}
+
+training_program:
+  name: "Cardinale et al. (2021) / Gejl et al. (2017) 4-wk Elite Intensified Block + 3-d Post-Block Recovery"
+  phases:
+    - name: "4-wk Intensified (3d/wk 1h HIIT + 2h MICT + usual base ~15 h/wk)"
+      weeks: 4.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 6.0
+      aerobic_duration_min: 150.0
+      aerobic_intensity: 0.80
+      progressive_overload: true
+    - name: "3-d Post-Block Recovery (prior to 30-min TT)"
+      weeks: 0.42857142857142855
+      modality: "cycling"
+      aerobic_sessions_per_week: 0.0
+      aerobic_duration_min: 0.0
+      aerobic_intensity: 0.0
+      progressive_overload: false
+
+parameters:
+  post_4wk_permeabilized_fiber_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_4wk_legs_AeroCap_fold"]
+    description: "Vastus lateralis permeabilized-fiber mitochondrial respiratory capacity after 4 wk intensified training (~20% lower than baseline in initial recovery, Cardinale 2021)"
+    reported_value: 0.80
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [0.68, 0.92]
+  post_4wk_vl_citrate_synthase_content_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_4wk_legs_Vv_mito_fold"]
+    description: "Vastus lateralis mitochondrial content (citrate synthase activity +11% +/- 5% in Gejl 2017; mitochondrial density markers +5% to +50% in Cardinale 2021)"
+    reported_value: 1.11
+    reported_se: 0.05
+    unit: "fold_change"
+    confidence_interval: [1.01, 1.21]
+  post_4wk_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_4wk_VO2_max_scale_fold"]
+    description: "Systemic VO2max fold change after 4 wk intensified training (+5% +/- 1% in Gejl 2017)"
+    reported_value: 1.05
+    reported_se: 0.01
+    unit: "fold_change"
+    confidence_interval: [1.02, 1.08]
+  post_4wk_tt30_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_4wk_Maintained_Power_scale_fold"]
+    description: "30-min time trial maintained power output fold change a few days after 4 wk intensified training (+5% +/- 1% in Gejl 2017 / Cardinale 2021)"
+    reported_value: 1.05
+    reported_se: 0.01
+    unit: "fold_change"
+    confidence_interval: [1.02, 1.08]
+
+structural_constraints:
+  - id: cardinale_2021_mito_content_vs_respiration_decoupling
+    rule: "In elite endurance athletes completing 4 wk of intensified training, mitochondrial content/density increases (>= 1.03x) while permeabilized-fiber mitochondrial respiration simultaneously drops (<= 0.90x), decoupling mitochondrial mass from intrinsic mitochondrial quality"
+    criterion: "Vv_mito_fold >= 1.03 and AeroCap_fold <= 0.90"

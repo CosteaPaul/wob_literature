@@ -1,0 +1,52 @@
+paper_id: wood_2016_masters_vs_active
+title: Impact of Long-Term Endurance Training vs. Guideline-Based Physical Activity
+  on Brain Structure in Healthy Aging
+authors: Wood KN, Nikolov R, Shoemaker JK
+year: 2016
+journal: Frontiers in Aging Neuroscience, 8, 155
+doi: 10.3389/fnagi.2016.00155
+pmid: '27445798'
+url: https://doi.org/10.3389/fnagi.2016.00155
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, middle_aged, endurance_trained)
+    description: Age-stratified VO2max_rel prior anchored by wood_2016_masters_vs_active
+      (55.0 +/- 10.0 mL/kg/min, n=16)
+    reported_value: 55.0
+    reported_se: 2.5
+    unit: mL/kg/min
+    confidence_interval:
+    - 37.0
+    - 73.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.0
+  sd: 10.0
+  n: 16
+  stratum:
+    sex: all
+    age_range:
+    - 45
+    - 62
+    age_group: middle_aged
+    fitness_cohort: endurance_trained
+    condition: baseline
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 38.0
+  sd: 7.0
+  n: 16
+  stratum:
+    sex: all
+    age_range:
+    - 48
+    - 68
+    age_group: middle_aged
+    fitness_cohort: recreationally_active
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: MRI brain structure in masters athletes vs
+  active controls'

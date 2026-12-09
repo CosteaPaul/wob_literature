@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+__marimo__/
+*.pdf
+.pytest_cache/
+.venv/
+venv/
+tmp/
+.DS_Store

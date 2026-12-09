@@ -1,0 +1,38 @@
+paper_id: edvardsen_2011_fit_women
+title: Fit women are not able to use the whole aerobic capacity during aerobic dance
+authors: Edvardsen E, Ingjer F, Bø K
+year: 2011
+journal: Journal of Strength and Conditioning Research, 25(12), 3479-3485
+doi: 10.1519/JSC.0b013e3182176748
+pmid: '22080322'
+url: https://doi.org/10.1519/JSC.0b013e3182176748
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, endurance_trained)
+    description: Age-stratified VO2max_rel prior anchored by edvardsen_2011_fit_women
+      (55.9 +/- 5.03 mL/kg/min, n=13)
+    reported_value: 55.9
+    reported_se: 1.395
+    unit: mL/kg/min
+    confidence_interval:
+    - 37.9
+    - 73.9
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.9
+  sd: 5.03
+  n: 13
+  stratum:
+    sex: F
+    age_range:
+    - 20
+    - 40
+    age_group: young_adult
+    fitness_cohort: endurance_trained
+    condition: treadmill_running
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: compares treadmill vs aerobic dance VO2max
+  with no training intervention'

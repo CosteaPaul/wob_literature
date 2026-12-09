@@ -1,0 +1,39 @@
+paper_id: begum_2000_older_master_athletes
+title: Silent ischemia during voluntary detraining and future cardiac events in master
+  athletes
+authors: Begum S, Katzel LI
+year: 2000
+journal: Journal of the American Geriatrics Society, 48(6), 647-650
+doi: 10.1111/j.1532-5415.2000.tb04722.x
+pmid: '10855600'
+url: https://doi.org/10.1111/j.1532-5415.2000.tb04722.x
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, older_adult, endurance_trained)
+    description: Age-stratified VO2max_rel prior anchored by begum_2000_older_master_athletes
+      (50.0 +/- 5.0 mL/kg/min, n=10)
+    reported_value: 50.0
+    reported_se: 1.581
+    unit: mL/kg/min
+    confidence_interval:
+    - 32.0
+    - 68.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 50.0
+  sd: 5.0
+  n: 10
+  stratum:
+    sex: M
+    age_range:
+    - 50
+    - 72
+    age_group: older_adult
+    fitness_cohort: endurance_trained
+    condition: treadmill
+intervention_status: not_modelable
+intervention_reason: 'observational_detraining: 5-8 yr cardiac event follow-up after
+  3-mo detraining (no post VO2max summary)'

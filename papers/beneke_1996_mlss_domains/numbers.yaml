@@ -1,0 +1,95 @@
+paper_id: beneke_1996_mlss_domains
+title: "Determination of maximal lactate steady state response in selected sports events"
+authors: "Beneke R, von Duvillard SP"
+year: 1996
+journal: "Medicine & Science in Sports & Exercise, 28(2), 241-246"
+doi: "10.1097/00005768-199602000-00013"
+pmid: "8775160"
+url: "https://doi.org/10.1097/00005768-199602000-00013"
+human_verified: false
+
+parameters:
+  MaxPower_rowing:
+    model_params: ["M_MaxPower"]
+    description: "Whole-body maximal aerobic/incremental rowing workload (reported: 416.8 +/- 46.2 W)"
+    reported_value: 416.8
+    reported_se: 46.2
+    unit: "W"
+    confidence_interval: [360.0, 480.0]
+  Km_sys_lac:
+    model_params: ["Km_sys_lac"]
+    description: "Systemic blood lactate clearance saturation threshold governing rowing MLSS (3.1 +/- 0.5 mM)"
+    reported_value: 3.5
+    reported_se: 0.6
+    unit: "mmol/L"
+    confidence_interval: [2.5, 5.5]
+  HR_max:
+    model_params: ["H_HR_max"]
+    description: "Maximal heart rate in young adult rowers (~190-198 bpm)"
+    reported_value: 194.0
+    reported_se: 6.0
+    unit: "bpm"
+    confidence_interval: [182.0, 205.0]
+  HR_rest:
+    model_params: ["H_HR_rest"]
+    description: "Baseline seated heart rate in trained endurance athletes (~50-65 bpm)"
+    reported_value: 60.0
+    reported_se: 6.0
+    unit: "bpm"
+    confidence_interval: [45.0, 72.0]
+
+protocols:
+  sub_mlss_ut2:
+    athlete: "athletes/michi.json"
+    rate_spm: 24.0
+    leg_activation: 0.50
+    n_strokes: 200
+    checks:
+      - stroke: 200
+        segment: "legs"
+        metric: "Blood Lactate (mM)"
+        ci: [0.5, 3.1]
+      - stroke: 200
+        segment: "legs"
+        metric: "Fractional Power"
+        ci: [0.80, 1.00]
+      - stroke: 200
+        segment: "legs"
+        metric: "Heart Rate (bpm)"
+        ci: [130.0, 168.0]
+  supramaximal_rate48_sprint:
+    athlete: "athletes/michi.json"
+    rate_spm: 48.0
+    leg_activation: 1.00
+    n_strokes: 200
+    checks:
+      - stroke: 15
+        segment: "legs"
+        metric: "Fractional Power"
+        ci: [0.70, 1.00]
+      - stroke: 40
+        segment: "legs"
+        metric: "Fractional Power"
+        ci: [0.01, 0.25]
+      - stroke: 40
+        segment: "legs"
+        metric: "Split (s)"
+        ci: [115.0, 240.0]
+      - stroke: 200
+        segment: "legs"
+        metric: "Heart Rate (bpm)"
+        ci: [180.0, 195.0]
+
+observations:
+  - param: "MaxPower_rowing"
+    unit: "W"
+    mean: 416.8
+    sd: 46.2
+    n: 10
+    stratum: { sex: "M", fitness_cohort: "trained", condition: "incremental_rowing" }
+  - param: "Km_sys_lac"
+    unit: "mmol/L"
+    mean: 3.1
+    sd: 0.5
+    n: 10
+    stratum: { sex: "M", fitness_cohort: "trained", condition: "rowing_mlss" }

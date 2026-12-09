@@ -1,0 +1,65 @@
+paper_id: henriksson_1977_mito_timecourse
+title: "Time course of changes in human skeletal muscle succinate dehydrogenase and cytochrome oxidase activities and maximal oxygen uptake with physical activity and inactivity"
+authors: "Henriksson J, Reitman JS"
+year: 1977
+journal: "Acta Physiologica Scandinavica, 99(1), 91-97"
+doi: "10.1111/j.1748-1716.1977.tb10356.x"
+pmid: "190867"
+url: "https://doi.org/10.1111/j.1748-1716.1977.tb10356.x"
+human_verified: false
+cohort_baseline:
+  category: "untrained"
+  notes: "13 healthy young untrained subjects prior to 8-wk endurance cycling and 6-wk detraining; zero category overrides needed."
+  overrides: {}
+
+training_program:
+  name: "Henriksson & Reitman (1977) 8-wk Training + 6-wk Detraining"
+  phases:
+    - name: "8-wk Endurance Cycling"
+      weeks: 8.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.5
+      aerobic_duration_min: 40.0
+      aerobic_intensity: 0.76
+      progressive_overload: true
+    - name: "6-wk Inactivity / Detraining"
+      weeks: 6.0
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_duration_min: 0.0
+      aerobic_intensity: 0.0
+
+parameters:
+  vl_oxidative_capacity_8wk_fold:
+    model_params: ["Dynamic(adaptation.ant): legs_Vv_mito_8wk"]
+    description: "Vastus lateralis mitochondrial oxidative enzyme capacity after 8 wk cycling (+32% SDH, +35% cytochrome oxidase)"
+    reported_value: 1.335
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [1.24, 1.44]
+  vo2max_8wk_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_8wk"]
+    description: "Whole-body VO2max after 8 wk cycling (+19%)"
+    reported_value: 1.19
+    reported_se: 0.04
+    unit: "fold_change"
+    confidence_interval: [1.12, 1.26]
+  vl_oxidative_capacity_6wk_detrain_fold:
+    model_params: ["Dynamic(adaptation.ant): legs_Vv_mito_6wk_detrain"]
+    description: "Vastus lateralis mitochondrial oxidative capacity after 6 wk detraining (returned to pre-training baseline)"
+    reported_value: 1.00
+    reported_se: 0.05
+    unit: "fold_change"
+    confidence_interval: [0.95, 1.08]
+  vo2max_6wk_detrain_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_6wk_detrain"]
+    description: "Whole-body VO2max after 6 wk detraining (+16% above pre-training)"
+    reported_value: 1.16
+    reported_se: 0.04
+    unit: "fold_change"
+    confidence_interval: [1.10, 1.22]
+
+structural_constraints:
+  - id: fast_mito_decay_vs_slow_vo2max_detraining_dissociation
+    rule: "During 6 weeks of post-training inactivity, skeletal muscle mitochondrial volume density decays back to baseline (<= 1.08x) while systemic VO2max remains significantly elevated (>= 1.10x)"
+    criterion: "detrain_legs_Vv_mito <= 1.08 and detrain_VO2_max_scale >= 1.10"

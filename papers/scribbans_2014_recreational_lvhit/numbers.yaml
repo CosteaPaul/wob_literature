@@ -1,0 +1,86 @@
+paper_id: scribbans_2014_recreational_lvhit
+title: Fibre-specific responses to endurance and low volume high intensity interval
+  training
+authors: Scribbans TD, Edgett BA, Vorobej K, Mitchell AS, Joanisse SD, Matusiak JB,
+  Parise G, Quadrilatero J, Gurd BJ
+year: 2014
+journal: PLoS One, 9(6), e98119
+doi: 10.1371/journal.pone.0098119
+pmid: '24901767'
+url: https://doi.org/10.1371/journal.pone.0098119
+human_verified: true
+intervention_status: modelable
+training_programs:
+  END_6wk:
+    name: "Scribbans et al. (2014) 6-wk Endurance Cycling (4 d/wk, 30 min at ~65% VO2peak)"
+    phases:
+      - name: "6-wk END"
+        weeks: 6.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 30.0
+        aerobic_intensity: 0.65
+        progressive_overload: false
+  LV_HIT_6wk:
+    name: "Scribbans et al. (2014) 6-wk Low-Volume HIT (4 d/wk, 8x20s at ~170% VO2peak)"
+    phases:
+      - name: "6-wk LV-HIT"
+        weeks: 6.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 8.0
+        aerobic_intensity: 0.95
+        progressive_overload: false
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, recreationally_active)
+    description: Stratum-pooled VO2max_rel prior anchored by scribbans_2014_recreational_lvhit
+      (48.1 +/- 7.0 mL/kg/min, n=19)
+    reported_value: 48.1
+    reported_se: 1.606
+    unit: mL/kg/min
+    confidence_interval:
+    - 30.1
+    - 66.1
+  end_6wk_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_END_6wk"]
+    description: "6-wk END VO2peak fold change (48.3 -> 55.0 mL/kg/min, n=9)"
+    reported_value: 1.1387
+    reported_se: 0.04
+    unit: fold_change
+    confidence_interval: [1.06, 1.22]
+  lvhit_6wk_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_LVHIT_6wk"]
+    description: "6-wk LV-HIT VO2peak fold change (47.9 -> 54.7 mL/kg/min, n=10)"
+    reported_value: 1.1420
+    reported_se: 0.04
+    unit: fold_change
+    confidence_interval: [1.06, 1.22]
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 48.1
+  sd: 7.0
+  n: 19
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: recreationally_active
+    condition: cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 51.9
+  sd: 5.1
+  n: 6
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: recreationally_active
+    condition: cycling
+    age_group: young_adult

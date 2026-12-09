@@ -1,0 +1,53 @@
+paper_id: oncel_2026_elite_runners
+title: 'Beyond VO(2max): Integrated Physiological Phenotyping and Candidate-Gene Analysis
+  of Elite Versus Recreational Endurance Runners'
+authors: Öncel HU, Siegler J, Özkan A, Oğul O, Yalçın M, Karabulut Ş, Gülmez R, Shahidi
+  SH
+year: 2026
+journal: Genes, 17(9), 1133
+doi: 10.3390/genes17091133
+pmid: '42793027'
+url: https://doi.org/10.3390/genes17091133
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, elite)
+    description: Stratum-pooled VO2max_rel prior anchored by oncel_2026_elite_runners
+      (71.8 +/- 4.9 mL/kg/min, n=20)
+    reported_value: 71.8
+    reported_se: 1.096
+    unit: mL/kg/min
+    confidence_interval:
+    - 53.8
+    - 89.8
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 71.8
+  sd: 4.9
+  n: 20
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: elite
+    condition: treadmill_running
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 65.3
+  sd: 3.6
+  n: 20
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: elite
+    condition: treadmill_running
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: phenotyping & genotyping of elite vs recreational
+  runners'

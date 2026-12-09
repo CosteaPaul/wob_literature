@@ -1,0 +1,63 @@
+paper_id: granata_2016_volume_phases
+title: "Mitochondrial adaptations to high-volume exercise training are rapidly reversed after a reduction in training volume in human skeletal muscle"
+authors: "Granata C, Oliveira RSF, Little JP, Renner K, Bishop DJ"
+year: 2016
+journal: "The FASEB Journal, 30(10), 3413-3423"
+doi: "10.1096/fj.201500100r"
+pmid: "27402675"
+url: "https://doi.org/10.1096/fj.201500100r"
+human_verified: true
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "10 healthy active men undergoing 4 wk NVT (3/wk) -> 20 d HVT (2/d) -> 2 wk RVT (5 sessions); zero category overrides needed."
+  overrides: {}
+
+study_quality:
+  confidence: "low"
+  caveat: "LOW CONFIDENCE / NON-BLOCKING: Reused a 10-subject subset from a prior study with zero individual data reported, 31 unadjusted one-way ANOVAs (no multiple-testing correction), and high inter-subject variance (CS +49.9 +/- 49.0%). Violating this paper's bounds in future model iterations is acceptable."
+
+training_program:
+  name: "Granata et al. (2016) NVT -> HVT -> RVT Volume Phases"
+  phases:
+    - name: "NVT (4 wk, 3x/wk)"
+      weeks: 4.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 32.0
+      aerobic_intensity: 0.78
+      progressive_overload: true
+    - name: "HVT (20 d, 2x/day)"
+      weeks: 2.857142857142857
+      modality: "cycling"
+      aerobic_sessions_per_week: 12.0
+      aerobic_duration_min: 45.0
+      aerobic_intensity: 0.80
+      progressive_overload: true
+    - name: "RVT (2 wk taper, 5 sessions)"
+      weeks: 2.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 2.5
+      aerobic_duration_min: 28.0
+      aerobic_intensity: 0.75
+      progressive_overload: true
+
+parameters:
+  hvt_20d_vl_mito_fold:
+    model_params: ["Dynamic(adaptation.ant): Granata_HVT_legs_Vv_mito_fold"]
+    description: "Vastus lateralis mitochondrial respiration and citrate synthase fold change after 20 days of twice-daily HVT (~+40-50% above baseline)"
+    reported_value: 1.42
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.30, 1.55]
+  rvt_2wk_taper_vl_mito_fold:
+    model_params: ["Dynamic(adaptation.ant): Granata_RVT_legs_Vv_mito_fold"]
+    description: "Vastus lateralis mitochondrial content fold change after 2 wk reduced-volume taper (rapid partial reversal from HVT peak, CS ~+36% and ETS/respiration returning toward baseline)"
+    reported_value: 1.25
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.14, 1.38]
+
+structural_constraints:
+  - id: volume_overload_and_rapid_taper_reversal
+    rule: "In active men, switching from normal-volume training (NVT, 3/wk) to 20 days of twice-daily high-volume training (HVT) drives mitochondrial density to >= 1.35x baseline, and 2 weeks of reduced-volume training (RVT) rapidly reverses at least 35% of that HVT gain"
+    criterion: "HVT_fold >= 1.35 and HVT_fold > NVT_fold + 0.15 and RVT_fold < HVT_fold - 0.12"

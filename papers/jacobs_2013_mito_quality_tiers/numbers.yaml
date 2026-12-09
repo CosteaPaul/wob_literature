@@ -1,0 +1,45 @@
+paper_id: jacobs_2013_mito_quality_tiers
+title: "Mitochondria express enhanced quality as well as quantity in association with aerobic fitness across recreationally active individuals up to elite athletes"
+authors: "Jacobs RA, Lundby C"
+year: 2013
+journal: "Journal of Applied Physiology, 114(3), 344-350"
+doi: "10.1152/japplphysiol.01081.2012"
+pmid: "23221957"
+url: "https://doi.org/10.1152/japplphysiol.01081.2012"
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: "Open chronic intrinsic mitochondrial quality (Q_mito > 1.0 in elite vs active) target (Jacobs 2013)."
+
+cohort_baseline:
+  category: "elite"
+  notes: "Cross-sectional comparison of n=24 adults across 4 fitness tiers (n=6 each): Active (51 +/- 4), Well-trained (64 +/- 5), Highly trained (71 +/- 2), and Elite (77 +/- 3 mL/kg/min)."
+  overrides: {}
+
+parameters:
+  elite_over_active_vo2max_ratio:
+    model_params: ["CohortBaseline(training.py): elite_over_recreationally_active_VO2_max_scale"]
+    description: "Ratio of Elite (77 +/- 3 mL/kg/min) to Recreationally Active (51 +/- 4 mL/kg/min) VO2max (= 1.51x)"
+    reported_value: 1.51
+    reported_se: 0.06
+    unit: "ratio"
+    confidence_interval: [1.35, 1.67]
+  elite_over_active_cs_content_ratio:
+    model_params: ["CohortBaseline(training.py): elite_over_recreationally_active_V_mito"]
+    description: "Ratio of Elite (29 +/- 7 nmol/min/mg) to Recreationally Active (16 +/- 4 nmol/min/mg) citrate synthase mitochondrial content (= 1.81x)"
+    reported_value: 1.81
+    reported_se: 0.25
+    unit: "ratio"
+    confidence_interval: [1.35, 2.30]
+  elite_over_active_mito_quality_ratio:
+    model_params: ["CohortBaseline(training.py): elite_over_recreationally_active_Q_mito"]
+    description: "Mitochondrial-specific respiration (State 3 / CS) ratio in Elite vs Active (significantly > 1.0, P=0.021; ~1.15-1.35x)"
+    reported_value: 1.25
+    reported_se: 0.08
+    unit: "ratio"
+    confidence_interval: [1.08, 1.45]
+
+structural_constraints:
+  - id: jacobs_2013_elite_exceeds_active_in_quantity_and_quality
+    rule: "Elite endurance athletes exceed recreationally active individuals in both mitochondrial quantity (V_mito) and chronic intrinsic mitochondrial quality (Q_mito)"
+    criterion: "Elite_V_mito > Active_V_mito and Elite_Q_mito > Active_Q_mito"

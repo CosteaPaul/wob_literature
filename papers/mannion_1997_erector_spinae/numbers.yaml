@@ -1,0 +1,25 @@
+paper_id: mannion_1997_erector_spinae
+title: "Fibre type characteristics of the lumbar paraspinal muscles in normal healthy subjects and in patients with low back pain"
+authors: "Mannion AF, Weber BR, Dvorak J, Grob D, Muntener M"
+year: 1997
+journal: "Journal of Orthopaedic Research, 15(6), 881-887"
+doi: "10.1002/jor.1100150614"
+pmid: "9497814"
+url: "https://doi.org/10.1002/jor.1100150614"
+human_verified: false
+
+parameters:
+  lower_back_alpha_slow:
+    model_params: ["M_lower_back_alpha_slow"]
+    description: "Type I slow-twitch fiber area fraction in healthy human lumbar erector spinae"
+    reported_value: 0.70
+    reported_se: 0.05
+    unit: "fraction"
+    confidence_interval: [0.64, 0.78]
+
+ordering:
+  descending_targets:
+    - "M_lower_back_alpha_slow"
+    - "M_upper_back_alpha_slow"
+    - "M_legs_alpha_slow"
+    - "M_arms_alpha_slow"

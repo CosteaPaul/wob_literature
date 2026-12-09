@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-09T15:54:40.810489+00:00",
+  "wob_human_physiology_version": "0.1.0",
+  "total_papers": 71,
+  "counts": {
+    "passed": 66,
+    "resolved_discrepancy": 0,
+    "open_discrepancy": 5,
+    "regression": 0
+  },
+  "regressions": [],
+  "open_discrepancies": [
+    {
+      "paper_id": "bellinger_2020_overreaching_oxidative",
+      "note": "Open Q_mito overreaching compression target (Bellinger 2020 FOR vs AF oxidative attenuation).",
+      "error": null
+    },
+    {
+      "paper_id": "cardinale_2021_elite_intensified",
+      "note": "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021).",
+      "error": null
+    },
+    {
+      "paper_id": "granata_2016_sit_vs_hiit_mict",
+      "note": "Open Q_mito vs V_mito mass-specific vs mitochondrial-specific respiration target (Granata 2016).",
+      "error": null
+    },
+    {
+      "paper_id": "jacobs_2013_mito_quality_tiers",
+      "note": "Open chronic intrinsic mitochondrial quality (Q_mito > 1.0 in elite vs active) target (Jacobs 2013).",
+      "error": null
+    },
+    {
+      "paper_id": "jeppesen_2006_mito_myopathy_training",
+      "note": "Open clinical mtDNA myopathy baseline Q_mito << 1.0 compression target (Jeppesen 2006).",
+      "error": null
+    }
+  ],
+  "resolved_discrepancies": []
+}

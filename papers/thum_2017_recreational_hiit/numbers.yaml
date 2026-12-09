@@ -1,0 +1,39 @@
+paper_id: thum_2017_recreational_hiit
+title: High-Intensity Interval Training Elicits Higher Enjoyment than Moderate Intensity
+  Continuous Exercise
+authors: Thum JS, Parsons G, Whittle T, Astorino TA
+year: 2017
+journal: PLoS One, 12(1), e0166299
+doi: 10.1371/journal.pone.0166299
+pmid: '28076352'
+url: https://doi.org/10.1371/journal.pone.0166299
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, recreationally_active)
+    description: Stratum-pooled VO2max_rel prior anchored by thum_2017_recreational_hiit
+      (41.4 +/- 4.1 mL/kg/min, n=12)
+    reported_value: 41.4
+    reported_se: 1.184
+    unit: mL/kg/min
+    confidence_interval:
+    - 23.4
+    - 59.4
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 41.4
+  sd: 4.1
+  n: 12
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 45
+    fitness_cohort: recreationally_active
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: enjoyment/affect during single MICT vs HIIT
+  session'

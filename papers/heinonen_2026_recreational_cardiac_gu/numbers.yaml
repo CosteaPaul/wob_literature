@@ -1,0 +1,38 @@
+paper_id: heinonen_2026_recreational_cardiac_gu
+title: Exploratory Comparison of Cardiac Left and Right Ventricle and Skeletal Muscle
+  Glucose Uptake After Exercise
+authors: Heinonen I, Kalliokoski KK, Born DP, Sperlich B, Laaksonen MS
+year: 2026
+journal: International Journal of Sports Physiology and Performance, 21(3), 492-496
+doi: 10.1123/ijspp.2025-0179
+pmid: '41672057'
+url: https://doi.org/10.1123/ijspp.2025-0179
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, recreationally_active)
+    description: Stratum-pooled VO2max_rel prior anchored by heinonen_2026_recreational_cardiac_gu
+      (54.0 +/- 6.0 mL/kg/min, n=6)
+    reported_value: 54.0
+    reported_se: 2.449
+    unit: mL/kg/min
+    confidence_interval:
+    - 36.0
+    - 72.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 54.0
+  sd: 6.0
+  n: 6
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: recreationally_active
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_bout: single 30-min cycling bout with 2-FDG PET'

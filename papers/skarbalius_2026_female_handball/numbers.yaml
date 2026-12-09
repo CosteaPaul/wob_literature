@@ -1,0 +1,39 @@
+paper_id: skarbalius_2026_female_handball
+title: Long-Term Fitness Profile and Performance-Related Indicators in Semi-Professional
+  Female Handball Players
+authors: Skarbalius A
+year: 2026
+journal: Sports (Basel), 14(10), 469
+doi: 10.3390/sports14100469
+pmid: '42931606'
+url: https://doi.org/10.3390/sports14100469
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, recreationally_active)
+    description: Age-stratified VO2max_rel prior anchored by skarbalius_2026_female_handball
+      (48.01 +/- 3.61 mL/kg/min, n=45)
+    reported_value: 48.01
+    reported_se: 0.538
+    unit: mL/kg/min
+    confidence_interval:
+    - 30.0
+    - 66.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 48.01
+  sd: 3.61
+  n: 45
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 32
+    age_group: young_adult
+    fitness_cohort: recreationally_active
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'observational_longitudinal: 14-season team roster fitness benchmarks
+  without controlled training prescription'

@@ -1,0 +1,38 @@
+paper_id: liao_2019_welltrained_triathletes
+title: Effects of periodic carbohydrate ingestion on endurance and cognitive performances
+  during a 40-km cycling time-trial under normobaric hypoxia in well-trained triathletes
+authors: Liao YH, Mündel T, Yang YT, Wei CC, Tsai SC
+year: 2019
+journal: Journal of Sports Sciences, 37(16), 1805-1815
+doi: 10.1080/02640414.2019.1595338
+pmid: '30897031'
+url: https://doi.org/10.1080/02640414.2019.1595338
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by liao_2019_welltrained_triathletes
+      (59.4 +/- 1.4 mL/kg/min, n=10)
+    reported_value: 59.4
+    reported_se: 0.443
+    unit: mL/kg/min
+    confidence_interval:
+    - 41.4
+    - 77.4
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 59.4
+  sd: 1.4
+  n: 10
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: carbohydrate ingestion during 40-km TT in hypoxia'

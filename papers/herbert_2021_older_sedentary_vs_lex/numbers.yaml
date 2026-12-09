@@ -1,0 +1,51 @@
+paper_id: herbert_2021_older_sedentary_vs_lex
+title: Six weeks of high intensity interval training (HIIT) facilitates a four year
+  preservation of aerobic capacity in sedentary older males
+authors: Herbert P, Hayes LD, Beaumont AJ, Grace FM, Sculthorpe NF
+year: 2021
+journal: Experimental Gerontology, 150, 111373
+doi: 10.1016/j.exger.2021.111373
+pmid: '33895265'
+url: https://doi.org/10.1016/j.exger.2021.111373
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, older_adult, sedentary)
+    description: Age-stratified VO2max_rel prior anchored by herbert_2021_older_sedentary_vs_lex
+      (27.0 +/- 6.0 mL/kg/min, n=17)
+    reported_value: 27.0
+    reported_se: 1.455
+    unit: mL/kg/min
+    confidence_interval:
+    - 12.0
+    - 45.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 27.0
+  sd: 6.0
+  n: 17
+  stratum:
+    sex: M
+    age_range:
+    - 60
+    - 78
+    age_group: older_adult
+    fitness_cohort: sedentary
+    condition: cycling
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 39.0
+  sd: 9.0
+  n: 17
+  stratum:
+    sex: M
+    age_range:
+    - 60
+    - 78
+    age_group: older_adult
+    fitness_cohort: endurance_trained
+    condition: cycling
+intervention_status: not_modelable
+intervention_reason: 'observational_followup: 4-yr unsupervised free-living follow-up'

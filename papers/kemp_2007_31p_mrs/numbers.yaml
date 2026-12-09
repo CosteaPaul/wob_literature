@@ -1,0 +1,73 @@
+paper_id: kemp_2007_31p_mrs
+title: "Absolute quantification of phosphorus metabolite concentrations in human muscle in vivo by 31P MRS: a quantitative review"
+authors: "Kemp GJ, Meyerspeer M, Moser E"
+year: 2007
+journal: "NMR in Biomedicine, 20(6), 555-565"
+doi: "10.1002/nbm.1192"
+pmid: "17628042"
+url: "https://doi.org/10.1002/nbm.1192"
+human_verified: false
+
+parameters:
+  ATP_0:
+    model_params: ["[M_Slow_ATP]", "[M_Fast_ATP]"]
+    description: "Resting cytoplasmic ATP concentration"
+    reported_value: 8.2
+    reported_se: 0.4
+    unit: "mmol/L"
+    confidence_interval: [7.4, 9.0]
+  PCr_0:
+    model_params: ["[M_Slow_PCr]", "[M_Fast_PCr]"]
+    description: "Resting cytoplasmic phosphocreatine concentration (biopsy 26 mM to MRS 33 mM)"
+    reported_value: 26.0
+    reported_se: 2.0
+    unit: "mmol/L"
+    confidence_interval: [22.0, 35.0]
+  Cr_0:
+    model_params: ["[M_Slow_Cr]", "[M_Fast_Cr]"]
+    description: "Resting cytoplasmic free creatine concentration (~10-16 mM)"
+    reported_value: 12.0
+    reported_se: 2.0
+    unit: "mmol/L"
+    confidence_interval: [8.0, 18.0]
+  Pi_0:
+    model_params: ["[M_Slow_Pi]", "[M_Fast_Pi]", "M_Slow_Pi_rest", "M_Fast_Pi_rest"]
+    description: "Resting cytoplasmic inorganic phosphate concentration"
+    reported_value: 2.0
+    reported_se: 0.5
+    unit: "mmol/L"
+    confidence_interval: [1.5, 4.8]
+  ADP_0:
+    model_params: ["[M_Slow_ADP]", "[M_Fast_ADP]"]
+    description: "Resting free cytoplasmic ADP concentration from CK equilibrium"
+    reported_value: 0.015
+    reported_se: 0.005
+    unit: "mmol/L"
+    confidence_interval: [0.005, 0.035]
+  Km_ADP:
+    model_params: ["M_Slow_Km_ADP", "M_Fast_Km_ADP"]
+    description: "Mitochondrial oxidative phosphorylation apparent Km for ADP"
+    reported_value: 0.025
+    reported_se: 0.008
+    unit: "mmol/L"
+    confidence_interval: [0.015, 0.050]
+  Km_Pi:
+    model_params: ["M_Slow_Km_Pi", "M_Fast_Km_Pi"]
+    description: "Mitochondrial oxidative phosphorylation apparent Km for Pi"
+    reported_value: 2.5
+    reported_se: 0.5
+    unit: "mmol/L"
+    confidence_interval: [1.0, 4.5]
+  CK_equilibrium_Keq:
+    model_params: ["M_Slow_k_ck_f", "M_Slow_k_ck_r", "M_Fast_k_ck_f", "M_Fast_k_ck_r"]
+    description: "Apparent Creatine Kinase forward/reverse rate ratio (k_ck_f / k_ck_r) buffering ATP"
+    reported_value: 133.3
+    reported_se: 25.0
+    unit: "dimensionless"
+    confidence_interval: [80.0, 220.0]
+
+protocol:
+  submaximal_power_w: 180.0
+  duration_min: 10.0
+  min_atp_retention_frac: 0.85
+  max_phosphate_drift_mM: 1.0e-5

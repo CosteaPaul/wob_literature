@@ -1,0 +1,39 @@
+paper_id: macinnis_2019_trained_cyclists
+title: The Reliability of 4-Minute and 20-Minute Time Trials and Their Relationships
+  to Functional Threshold Power in Trained Cyclists
+authors: MacInnis MJ, Thomas ACQ, Phillips SM
+year: 2019
+journal: International Journal of Sports Physiology and Performance, 14(1), 38-45
+doi: 10.1123/ijspp.2018-0100
+pmid: '29809063'
+url: https://doi.org/10.1123/ijspp.2018-0100
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by macinnis_2019_trained_cyclists
+      (71.0 +/- 5.0 mL/kg/min, n=8)
+    reported_value: 71.0
+    reported_se: 1.768
+    unit: mL/kg/min
+    confidence_interval:
+    - 53.0
+    - 89.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 71.0
+  sd: 5.0
+  n: 8
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: 4-min and 20-min TT reliability study with
+  no training intervention'

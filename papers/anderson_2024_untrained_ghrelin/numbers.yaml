@@ -1,0 +1,53 @@
+paper_id: anderson_2024_untrained_ghrelin
+title: The Impact of Exercise Intensity and Sex on Endogenous Ghrelin Levels and Appetite
+  in Healthy Humans
+authors: Anderson KC, Mardian T, Stephenson B, Grammer EE, Stahl ME, Weeldreyer NR,
+  Liu Z, Love KM, Kranz S, Allen JD, Weltman A
+year: 2024
+journal: Journal of the Endocrine Society, 8(11), bvae165
+doi: 10.1210/jendso/bvae165
+pmid: '39449714'
+url: https://doi.org/10.1210/jendso/bvae165
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, untrained)
+    description: Stratum-pooled VO2max_rel prior anchored by anderson_2024_untrained_ghrelin
+      (36.3 +/- 6.4 mL/kg/min, n=8)
+    reported_value: 36.3
+    reported_se: 2.263
+    unit: mL/kg/min
+    confidence_interval:
+    - 18.3
+    - 54.3
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 36.3
+  sd: 6.4
+  n: 8
+  stratum:
+    sex: M
+    age_range:
+    - 25
+    - 60
+    fitness_cohort: untrained
+    condition: cycling
+    age_group: middle_aged
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 29.2
+  sd: 4.0
+  n: 6
+  stratum:
+    sex: F
+    age_range:
+    - 20
+    - 50
+    fitness_cohort: untrained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: single-bout ghrelin & appetite response at
+  MOD vs HIGH intensity'

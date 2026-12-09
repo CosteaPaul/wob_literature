@@ -1,0 +1,54 @@
+paper_id: luthi_1986_resistance_hypertrophy
+title: "Structural changes in skeletal muscle tissue with heavy-resistance exercise"
+authors: "Luthi JM, Howald H, Claassen H, Rosler K, Vock P, Hoppeler H"
+year: 1986
+journal: "International Journal of Sports Medicine, 7(3), 123-127"
+doi: "10.1055/s-2008-1025748"
+pmid: "2942497"
+url: "https://doi.org/10.1055/s-2008-1025748"
+human_verified: false
+cohort_baseline:
+  category: "untrained"
+  notes: "Previously untrained young male subjects performing 6 wk heavy-resistance knee-extensor training; zero category overrides needed."
+  overrides: {}
+
+training_program:
+  name: "Lüthi et al. (1986) 6-wk Heavy-Resistance Knee-Extensor Protocol"
+  phases:
+    - name: "6-wk Heavy Resistance"
+      weeks: 6.0
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+      resistance_load:
+        legs: 0.85
+      resistance_sets_norm:
+        legs: 1.0
+
+parameters:
+  vl_myofibrillar_csa_6wk_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_A_CSA_total_6wk_resist"]
+    description: "Vastus lateralis cross-sectional area / myofibrillar volume fold increase after 6 wk heavy resistance (+8.4% CSA, +10% myofibrillar volume)"
+    reported_value: 1.092
+    reported_se: 0.03
+    unit: "fold_change"
+    confidence_interval: [1.05, 1.15]
+  vl_absolute_mito_volume_6wk_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_V_mito_total_6wk_resist"]
+    description: "Calculated absolute volume of mitochondria after 6 wk heavy resistance (unchanged = 1.00)"
+    reported_value: 1.00
+    reported_se: 0.03
+    unit: "fold_change"
+    confidence_interval: [0.95, 1.05]
+  vl_mito_density_dilution_6wk_fold:
+    model_params: ["Dynamic(adaptation.ant): legs_Vv_mito_6wk_resist"]
+    description: "Mitochondrial volume density Vv(mt,f) fold change after 6 wk heavy resistance (-9.6% dilution -> 0.904)"
+    reported_value: 0.904
+    reported_se: 0.03
+    unit: "fold_change"
+    confidence_interval: [0.86, 0.95]
+
+structural_constraints:
+  - id: hypertrophy_dilutes_mitochondrial_volume_density
+    rule: "Heavy-resistance myofibrillar hypertrophy (A_CSA > 1.0) without aerobic training conserves absolute mitochondrial content (V_mito == 1.0) and quantitatively dilutes mitochondrial volume density (Vv_mito == V_mito / A_CSA < 1.0) while increasing muscle MaxPower"
+    criterion: "M_legs_A_CSA_total >= 1.05 and M_legs_V_mito_total == 1.0 and legs_Vv_mito == 1.0 / M_legs_A_CSA_total"

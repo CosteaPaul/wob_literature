@@ -1,0 +1,210 @@
+paper_id: wilmore_2001_heritage_hr_bp
+title: "Heart rate and blood pressure changes with endurance training: The HERITAGE Family Study"
+authors: "Wilmore JH, Stanforth PR, Gagnon J, Rice T, Mandel S, Leon AS, Rao DC, Skinner JS, Bouchard C"
+year: 2001
+journal: "Medicine & Science in Sports & Exercise, 33(1), 107-116"
+doi: "10.1097/00005768-200101000-00017"
+url: "https://doi.org/10.1097/00005768-200101000-00017"
+human_verified: false
+cohort_baseline:
+  category: "untrained"
+  notes: "507 healthy, previously sedentary adults (215 men, 292 women, ages 17-65 yr) in the HERITAGE Family Study."
+  overrides: {}
+
+training_program:
+  name: "HERITAGE 20-wk Endurance Cycling Protocol"
+  phases:
+    - name: "Weeks 1-4 (55% VO2max, 30 min)"
+      weeks: 4.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 30.0
+      aerobic_intensity: 0.55
+      progressive_overload: true
+    - name: "Weeks 5-8 (60% VO2max, 35 min)"
+      weeks: 4.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 35.0
+      aerobic_intensity: 0.60
+      progressive_overload: true
+    - name: "Weeks 9-12 (65% VO2max, 40 min)"
+      weeks: 4.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 40.0
+      aerobic_intensity: 0.65
+      progressive_overload: true
+    - name: "Weeks 13-14 (70% VO2max, 45 min)"
+      weeks: 2.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 45.0
+      aerobic_intensity: 0.70
+      progressive_overload: true
+    - name: "Weeks 15-20 (75% VO2max, 50 min)"
+      weeks: 6.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 50.0
+      aerobic_intensity: 0.75
+      progressive_overload: true
+
+parameters:
+  hr_rest_baseline_bpm:
+    model_params: ["H_HR_rest"]
+    description: "Resting heart rate in healthy sedentary adults (Table 2: 65.4 +/- 8.9 bpm pretraining, Men 61.8, Women 68.2)"
+    reported_value: 65.4
+    reported_se: 0.4
+    unit: "bpm"
+    confidence_interval: [55.0, 75.0]
+  hr_max_young_adult_bpm:
+    model_params: ["H_HR_max"]
+    description: "Maximal heart rate in young adults 17-29 yr (Table 5: Men 193.3 +/- 9.2, Women 191.7 +/- 9.3 bpm)"
+    reported_value: 192.4
+    reported_se: 0.6
+    unit: "bpm"
+    confidence_interval: [182.0, 202.0]
+  vo2max_20wk_heritage_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_20wk"]
+    description: "Whole-body VO2max fold change after 20-wk HERITAGE cycling (+17.4% +/- 9.8%, range 0% to +51%)"
+    reported_value: 1.174
+    reported_se: 0.004
+    unit: "fold_change"
+    confidence_interval: [1.07, 1.28]
+  hr_50w_pretraining_bpm:
+    model_params: ["Dynamic(main.ant): HR_50W_pre"]
+    description: "Submaximal heart rate at 50 W cycling pretraining (Table 3: Total 120.2 +/- 18.6 bpm)"
+    reported_value: 120.2
+    reported_se: 0.8
+    unit: "bpm"
+    confidence_interval: [105.0, 135.0]
+
+structural_constraints:
+  - id: submaximal_50w_hr_reduction_after_endurance_training
+    rule: "20 weeks of endurance cycling reduces steady-state heart rate at a fixed 50 W workload (HR_50W_post < HR_50W_pre)"
+    criterion: "HR_50W_post < HR_50W_pre"
+  - id: resting_hr_decoupled_from_vo2max_gain
+    rule: "Magnitude of change in resting HR is small (<= 5 bpm) and unrelated to the magnitude of VO2max increase"
+    criterion: "abs(delta_HR_rest) <= 5.0 and VO2_max_scale >= 1.15"
+
+observations:
+  # Table 2: Resting Heart Rate (bpm)
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 65.4
+    sd: 8.9
+    n: 507
+    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 61.8
+    sd: 8.2
+    n: 215
+    stratum: { sex: "M", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 60.0
+    sd: 8.7
+    n: 95
+    stratum: { sex: "M", age_range: [17, 29], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 63.2
+    sd: 7.9
+    n: 70
+    stratum: { sex: "M", age_range: [30, 49], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 63.1
+    sd: 7.2
+    n: 50
+    stratum: { sex: "M", age_range: [50, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 68.2
+    sd: 8.4
+    n: 292
+    stratum: { sex: "F", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 67.6
+    sd: 8.9
+    n: 134
+    stratum: { sex: "F", age_range: [17, 29], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 69.3
+    sd: 7.8
+    n: 116
+    stratum: { sex: "F", age_range: [30, 49], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+  - param: "HR_rest"
+    unit: "bpm"
+    mean: 66.9
+    sd: 7.9
+    n: 42
+    stratum: { sex: "F", age_range: [50, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+
+  # Table 3: Submaximal Heart Rate at 50 W (bpm)
+  - param: "HR_50W"
+    unit: "bpm"
+    mean: 120.2
+    sd: 18.6
+    n: 507
+    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+  - param: "HR_50W"
+    unit: "bpm"
+    mean: 106.7
+    sd: 12.1
+    n: 215
+    stratum: { sex: "M", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+  - param: "HR_50W"
+    unit: "bpm"
+    mean: 130.1
+    sd: 16.3
+    n: 292
+    stratum: { sex: "F", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+
+  # Table 5: Maximal Heart Rate (bpm)
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 184.5
+    sd: 14.0
+    n: 507
+    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 193.3
+    sd: 9.2
+    n: 95
+    stratum: { sex: "M", age_range: [17, 29], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 182.0
+    sd: 12.1
+    n: 70
+    stratum: { sex: "M", age_range: [30, 49], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 172.3
+    sd: 15.3
+    n: 50
+    stratum: { sex: "M", age_range: [50, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 191.7
+    sd: 9.3
+    n: 134
+    stratum: { sex: "F", age_range: [17, 29], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 181.2
+    sd: 12.0
+    n: 116
+    stratum: { sex: "F", age_range: [30, 49], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+  - param: "HR_max"
+    unit: "bpm"
+    mean: 169.3
+    sd: 14.7
+    n: 42
+    stratum: { sex: "F", age_range: [50, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }

@@ -1,0 +1,116 @@
+paper_id: bellinger_2020_overreaching_oxidative
+title: "Overreaching Attenuates Training-induced Improvements in Muscle Oxidative Capacity"
+authors: "Bellinger PM, Sabapathy S, Craven J, Arnold B, Minahan C"
+year: 2020
+journal: "Medicine & Science in Sports & Exercise, 52(1), 77-85"
+doi: "10.1249/MSS.0000000000002095"
+pmid: "31318715"
+url: "https://doi.org/10.1249/MSS.0000000000002095"
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: "Open Q_mito overreaching compression target (Bellinger 2020 FOR vs AF oxidative attenuation)."
+
+cohort_baseline:
+  category: "elite"
+  notes: "n=24 elite middle-distance runners (16M VO2peak 73.3 +/- 4.3, 8F 63.2 +/- 3.4 mL/kg/min). Comparing sustainable overload (AF) vs overreaching overload (FOR) across 3-wk NormTr -> 3-wk HVTr (+10/+20/+30%) -> 1-wk Taper (-55%)."
+  overrides: {}
+
+training_programs:
+  AF_sustainable_overload:
+    name: "Bellinger (2020) AF Group (Sustainable HVTr +10/+20/+30% -> 1-wk Taper)"
+    phases:
+      - name: "NormTr (3 wk)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 75.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+      - name: "HVTr Wk1 (+10%)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 82.5
+        aerobic_intensity: 0.74
+        progressive_overload: true
+      - name: "HVTr Wk2 (+20%)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 90.0
+        aerobic_intensity: 0.75
+        progressive_overload: true
+      - name: "HVTr Wk3 (+30%)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 97.5
+        aerobic_intensity: 0.76
+        progressive_overload: true
+      - name: "TapTr (1 wk, -55%)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 53.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+  FOR_overreached_overload:
+    name: "Bellinger (2020) FOR Group (Higher-strain HVTr triggering overreaching -> 1-wk Taper)"
+    phases:
+      - name: "NormTr (3 wk)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 75.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+      - name: "HVTr Wk1 (+10%, high strain)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 110.0
+        aerobic_intensity: 0.85
+        progressive_overload: true
+      - name: "HVTr Wk2 (+20%, high strain)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 120.0
+        aerobic_intensity: 0.87
+        progressive_overload: true
+      - name: "HVTr Wk3 (+30%, high strain)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 130.0
+        aerobic_intensity: 0.88
+        progressive_overload: true
+      - name: "TapTr (1 wk, -55%)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 53.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+
+parameters:
+  af_hvtr_oxidative_capacity_fold:
+    model_params: ["Dynamic(adaptation.ant): Bellinger_AF_HVTr_over_NormTr_legs_AeroCap"]
+    description: "Muscle oxidative capacity (NIRS mVO2 rate constant) fold change from pre-HVTr to post-HVTr in acutely fatigued (AF) runners (+15.1% +/- 9.7%)"
+    reported_value: 1.151
+    reported_se: 0.030
+    unit: "fold_change"
+    confidence_interval: [1.05, 1.25]
+  for_hvtr_oxidative_capacity_fold:
+    model_params: ["Dynamic(adaptation.ant): Bellinger_FOR_HVTr_over_NormTr_legs_AeroCap"]
+    description: "Muscle oxidative capacity fold change from pre-HVTr to post-HVTr in functionally overreached (FOR) runners (~1.00x, no gain / attenuated)"
+    reported_value: 1.00
+    reported_se: 0.05
+    unit: "fold_change"
+    confidence_interval: [0.75, 1.05]
+
+structural_constraints:
+  - id: bellinger_2020_for_attenuates_oxidative_capacity_vs_af
+    rule: "Functionally overreached (FOR) elite runners exhibit strictly lower muscle oxidative capacity gain after HVTr than acutely fatigued (AF) runners"
+    criterion: "FOR_HVTr_fold < AF_HVTr_fold"

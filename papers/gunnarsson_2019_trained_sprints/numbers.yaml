@@ -1,0 +1,84 @@
+paper_id: gunnarsson_2019_trained_sprints
+title: Inclusion of sprints in moderate intensity continuous training leads to muscle
+  oxidative adaptations in trained individuals
+authors: Gunnarsson TP, Brandt N, Fiorenza M, Hostrup M, Pilegaard H, Bangsbo J
+year: 2019
+journal: Physiological Reports, 7(4), e13976
+doi: 10.14814/phy2.13976
+pmid: '30793541'
+url: https://doi.org/10.14814/phy2.13976
+human_verified: false
+cohort_baseline:
+  category: recreationally_active
+  notes: 13 active/moderately-trained men (VO2max 53.5 +/- 7.0 mL/kg/min); zero category
+    overrides needed.
+  overrides: {}
+training_programs:
+  group_C_continuous:
+    name: Gunnarsson et al. (2019) Group C (8-wk Moderate Continuous Cycling, 157
+      W)
+    phases:
+    - name: 8-wk Moderate Continuous (3x60 min/wk)
+      weeks: 8.0
+      modality: cycling
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 60.0
+      aerobic_intensity: 0.52
+      progressive_overload: false
+  group_CS_sprints:
+    name: Gunnarsson et al. (2019) Group C+S (8-wk Continuous + 30-s Sprints at 473
+      W)
+    phases:
+    - name: 8-wk Continuous + Sprints (3x60 min/wk)
+      weeks: 8.0
+      modality: cycling
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 60.0
+      aerobic_intensity: 0.72
+      progressive_overload: false
+parameters:
+  continuous_mod_vl_mito_8wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Gunnarsson_C_legs_Vv_mito_8wk'
+    description: 'Whole-muscle vastus lateralis mitochondrial content fold change
+      after 8 wk moderate continuous cycling (157 W, Group C: no significant change,
+      CS 37 -> 35 umol/g/min)'
+    reported_value: 1.0
+    reported_se: 0.05
+    unit: fold_change
+    confidence_interval:
+    - 0.93
+    - 1.07
+  sprint_included_type2_fast_mito_8wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Gunnarsson_CS_Fast_V_mito_8wk'
+    description: 'Type II (Fast pool) citrate synthase / mitochondrial content fold
+      change after 8 wk continuous + 30-s sprint cycling (Group C+S: +9 to +17%)'
+    reported_value: 1.13
+    reported_se: 0.04
+    unit: fold_change
+    confidence_interval:
+    - 1.07
+    - 1.2
+structural_constraints:
+- id: sprints_required_to_adapt_fast_fibers_in_trained_subjects
+  rule: In already active/trained individuals, 8 weeks of moderate continuous cycling
+    (Group C) produces no Fast-fiber mitochondrial gain (<= 1.02x), whereas work-matched
+    cycling with 30-s sprints (Group C+S) recruits Type II fibers and increases Fast-pool
+    mitochondrial density by 9-17%
+  criterion: CS_Fast_fold >= 1.07 and C_Fast_fold <= 1.02 and CS_Fast_fold > C_Fast_fold
+    + 0.10
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 53.5
+  sd: 7.0
+  n: 13
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: recreationally_active
+    condition: pretraining_cycling
+    age_group: young_adult

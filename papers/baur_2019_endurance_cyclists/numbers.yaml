@@ -1,0 +1,38 @@
+paper_id: baur_2019_endurance_cyclists
+title: Carbohydrate hydrogel beverage provides no additional cycling performance benefit
+  versus carbohydrate alone
+authors: Baur DA, Toney HR, Saunders MJ, Baur KG, Luden ND, Womack CJ
+year: 2019
+journal: European Journal of Applied Physiology, 119(11-12), 2599-2608
+doi: 10.1007/s00421-019-04240-4
+pmid: '31598781'
+url: https://doi.org/10.1007/s00421-019-04240-4
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by baur_2019_endurance_cyclists
+      (55.5 +/- 3.6 mL/kg/min, n=9)
+    reported_value: 55.5
+    reported_se: 1.2
+    unit: mL/kg/min
+    confidence_interval:
+    - 37.5
+    - 73.5
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.5
+  sd: 3.6
+  n: 9
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_supplement: carbohydrate hydrogel during 98-min cycling'

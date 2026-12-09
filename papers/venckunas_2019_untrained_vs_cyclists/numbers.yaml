@@ -1,0 +1,65 @@
+paper_id: venckunas_2019_untrained_vs_cyclists
+title: Acute effects of very low-volume high-intensity interval training on muscular
+  fatigue and serum testosterone level vary according to age and training status
+authors: Venckunas T, Krusnauskas R, Snieckus A, Eimantas N, Baranauskiene N, Skurvydas
+  A, Brazaitis M, Kamandulis S
+year: 2019
+journal: European Journal of Applied Physiology, 119(8), 1725-1733
+doi: 10.1007/s00421-019-04162-1
+pmid: '31165241'
+url: https://doi.org/10.1007/s00421-019-04162-1
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, untrained)
+    description: Stratum-pooled VO2max_rel prior anchored by venckunas_2019_untrained_vs_cyclists
+      (42.4 +/- 5.5 mL/kg/min, n=10)
+    reported_value: 42.4
+    reported_se: 1.739
+    unit: mL/kg/min
+    confidence_interval:
+    - 24.4
+    - 60.4
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 42.4
+  sd: 5.5
+  n: 10
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: untrained
+    condition: cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 26.5
+  sd: 7.6
+  n: 11
+  stratum:
+    sex: M
+    age_range:
+    - 60
+    - 80
+    fitness_cohort: untrained
+    condition: cycling
+    age_group: older_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.4
+  sd: 6.6
+  n: 10
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: single low-volume HIIT session fatigue & testosterone'

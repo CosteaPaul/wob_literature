@@ -1,0 +1,51 @@
+paper_id: iversen_2025_taekwondo_national
+title: Physiological profile of the Norwegian taekwondo (ITF) national team
+authors: Iversen VV, Hafstad AB, Falco C, Kristoffersen M
+year: 2025
+journal: Frontiers in Physiology, 16, 1661237
+doi: 10.3389/fphys.2025.1661237
+pmid: '41334556'
+url: https://doi.org/10.3389/fphys.2025.1661237
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, endurance_trained)
+    description: Age-stratified VO2max_rel prior anchored by iversen_2025_taekwondo_national
+      (50.5 +/- 4.1 mL/kg/min, n=19)
+    reported_value: 50.5
+    reported_se: 0.941
+    unit: mL/kg/min
+    confidence_interval:
+    - 32.5
+    - 68.5
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 50.5
+  sd: 4.1
+  n: 19
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 30
+    age_group: young_adult
+    fitness_cohort: endurance_trained
+    condition: baseline
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 58.8
+  sd: 7.3
+  n: 14
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    age_group: young_adult
+    fitness_cohort: endurance_trained
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: physiological profiling of national team with
+  no training intervention'

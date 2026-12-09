@@ -1,0 +1,53 @@
+paper_id: brooks_2018_lactate_shuttle
+title: "The Science and Translation of Lactate Shuttle Theory"
+authors: "Brooks GA"
+year: 2018
+journal: "Cell Metabolism, 27(4), 757-785"
+doi: "10.1016/j.cmet.2018.03.008"
+pmid: "29617642"
+url: "https://doi.org/10.1016/j.cmet.2018.03.008"
+human_verified: false
+
+parameters:
+  k_lac_ox:
+    model_params: ["M_Slow_k_lac_ox", "M_Fast_k_lac_ox"]
+    description: "Intracellular mitochondrial lactate oxidation coupling coefficient"
+    reported_value: 0.25
+    reported_se: 0.06
+    unit: "dimensionless"
+    confidence_interval: [0.12, 0.45]
+  M_k_mct1_slow:
+    model_params: ["M_k_mct1_slow"]
+    description: "Sarcolemmal MCT1 lactate exchange rate constant in Slow oxidative fibers"
+    reported_value: 2.0
+    reported_se: 0.5
+    unit: "min^-1"
+    confidence_interval: [1.0, 3.5]
+  M_k_mct4_fast:
+    model_params: ["M_k_mct4_fast"]
+    description: "Sarcolemmal MCT4 lactate extrusion rate constant in Fast glycolytic fibers (> MCT1)"
+    reported_value: 3.5
+    reported_se: 0.8
+    unit: "min^-1"
+    confidence_interval: [2.0, 5.5]
+  systemic_k_mct4:
+    model_params: ["k_mct4"]
+    description: "Systemic muscle-to-blood MCT4 lactate export rate constant"
+    reported_value: 0.25
+    reported_se: 0.08
+    unit: "min^-1"
+    confidence_interval: [0.10, 0.50]
+  systemic_k_mct1:
+    model_params: ["k_mct1"]
+    description: "Systemic blood-to-heart/consumer MCT1 lactate uptake rate constant"
+    reported_value: 0.35
+    reported_se: 0.10
+    unit: "min^-1"
+    confidence_interval: [0.15, 0.65]
+  H_k_clear:
+    model_params: ["H_k_clear"]
+    description: "Myocardial / systemic consumer oxidative lactate clearance rate constant"
+    reported_value: 0.30
+    reported_se: 0.08
+    unit: "min^-1"
+    confidence_interval: [0.15, 0.60]

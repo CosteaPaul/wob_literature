@@ -1,0 +1,39 @@
+paper_id: dai_2025_elite_rowers
+title: The association between internal and external measures of training load in
+  elite rowers during ergometer training
+authors: Dai X, Yan J, Bi X
+year: 2025
+journal: Scientific Reports, 15(1), 44923
+doi: 10.1038/s41598-025-29394-4
+pmid: '41462528'
+url: https://doi.org/10.1038/s41598-025-29394-4
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, elite)
+    description: Stratum-pooled VO2max_rel prior anchored by dai_2025_elite_rowers
+      (64.5 +/- 6.1 mL/kg/min, n=30)
+    reported_value: 64.5
+    reported_se: 1.114
+    unit: mL/kg/min
+    confidence_interval:
+    - 46.5
+    - 82.5
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 64.5
+  sd: 6.1
+  n: 30
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 30
+    fitness_cohort: elite
+    condition: rowing_ergometer
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'observational_monitoring: 48-wk load correlation study with
+  no pre/post VO2max outcome'

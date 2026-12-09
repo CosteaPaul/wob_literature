@@ -1,0 +1,40 @@
+paper_id: schipper_2025_recreational_endurance
+title: 'Effects of acute heat exposure on monocyte phenotype following exhaustive
+  exercise: An ex vivo study'
+authors: de Lima Schipper L, da Silva IM, Marmett B, Teixeira PC, de Lira FS, Dorneles
+  GP, Romão PRT
+year: 2025
+journal: Cytokine, 193, 156982
+doi: 10.1016/j.cyto.2025.156982
+pmid: '40543235'
+url: https://doi.org/10.1016/j.cyto.2025.156982
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, recreationally_active)
+    description: Stratum-pooled VO2max_rel prior anchored by schipper_2025_recreational_endurance
+      (53.1 +/- 2.1 mL/kg/min, n=8)
+    reported_value: 53.1
+    reported_se: 0.742
+    unit: mL/kg/min
+    confidence_interval:
+    - 35.1
+    - 71.1
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 53.1
+  sd: 2.1
+  n: 8
+  stratum:
+    sex: all
+    age_range:
+    - 20
+    - 35
+    fitness_cohort: recreationally_active
+    condition: incremental_test
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_ex_vivo: exhaustive step test with ex vivo blood heat
+  exposure'

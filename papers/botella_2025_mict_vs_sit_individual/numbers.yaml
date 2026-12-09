@@ -1,0 +1,240 @@
+paper_id: botella_2025_mict_vs_sit_individual
+title: Sprint interval exercise disrupts mitochondrial ultrastructure driving a unique
+  mitochondrial stress response and remodelling in men
+authors: Botella J, Parr E, Caruana NJ, Omi V, Kuang J, Garrett A, Lazarou M, Stroud
+  DA, Bishop DJ
+year: 2025
+journal: Nature Communications, 16, 10841
+doi: 10.1038/s41467-025-66625-8
+pmid: '41326458'
+url: https://doi.org/10.1038/s41467-025-66625-8
+human_verified: true
+study_quality:
+  confidence: low
+  caveat: Source Data Excel file (41467_2025_66625_MOESM4_ESM.xlsx) exports unindexed
+    GraphPad Prism columns of differing sample sizes (n=10 MitoVD, n=11 SupFig5 performance,
+    n=9 Fig 5C respirometry) with no participant ID column linking measurements across
+    panels. Only paired TEM MitoVD (%) is modeled per-individual; performance readouts
+    (20-km TT, 4-km TT, Wmax, VO2max) are evaluated as group mean +/- SD.
+cohort_baseline:
+  category: individual_reported
+  notes: Each of the 22 participants with paired TEM biopsies (MICT 01-10, SIT 01-12)
+    is initialized from their own Pre-training TEM Mitochondrial Volume Density (MitoVD
+    %). Unlinked performance outcomes from SupFig5 are stored only as group summary
+    statistics (mean, SD, SE, n).
+  overrides: {}
+training_programs:
+  MICT_8wk:
+    name: Botella et al. (2025) 8-wk Moderate-Intensity Continuous Training (29 sessions
+      = 3.625/wk, 90-120 min at ~90-100% LT1 / ~40% Wmax)
+    phases:
+    - name: 8-wk Supervised High-Volume MICT
+      weeks: 8.0
+      modality: cycling
+      aerobic_sessions_per_week: 3.625
+      aerobic_duration_min: 100.0
+      aerobic_intensity: 0.41
+      progressive_overload: true
+  SIT_8wk:
+    name: Botella et al. (2025) 8-wk Sprint-Interval Training (29 sessions = 3.625/wk,
+      6-8 x 30-s all-out sprints)
+    phases:
+    - name: 8-wk Supervised All-Out SIT
+      weeks: 8.0
+      modality: cycling
+      aerobic_sessions_per_week: 3.625
+      aerobic_duration_min: 4.5
+      aerobic_intensity: 0.92
+      progressive_overload: true
+individual_participants:
+- id: MICT 01
+  group: MICT
+  mitovd_pre: 4.86
+  mitovd_post: 4.77
+- id: MICT 02
+  group: MICT
+  mitovd_pre: 5.21
+  mitovd_post: 5.55
+- id: MICT 03
+  group: MICT
+  mitovd_pre: 4.07
+  mitovd_post: 6.08
+- id: MICT 04
+  group: MICT
+  mitovd_pre: 5.84
+  mitovd_post: 4.99
+- id: MICT 05
+  group: MICT
+  mitovd_pre: 5.73
+  mitovd_post: 9.0
+- id: MICT 06
+  group: MICT
+  mitovd_pre: 4.69
+  mitovd_post: 6.6
+- id: MICT 07
+  group: MICT
+  mitovd_pre: 5.12
+  mitovd_post: 6.89
+- id: MICT 08
+  group: MICT
+  mitovd_pre: 4.12
+  mitovd_post: 4.86
+- id: MICT 09
+  group: MICT
+  mitovd_pre: 6.25
+  mitovd_post: 5.93
+- id: MICT 10
+  group: MICT
+  mitovd_pre: 5.68
+  mitovd_post: 6.15
+- id: SIT 01
+  group: SIT
+  mitovd_pre: 9.06
+  mitovd_post: 7.89
+- id: SIT 02
+  group: SIT
+  mitovd_pre: 5.34
+  mitovd_post: 6.51
+- id: SIT 03
+  group: SIT
+  mitovd_pre: 2.65
+  mitovd_post: 5.08
+- id: SIT 04
+  group: SIT
+  mitovd_pre: 6.83
+  mitovd_post: 7.02
+- id: SIT 05
+  group: SIT
+  mitovd_pre: 4.96
+  mitovd_post: 5.16
+- id: SIT 06
+  group: SIT
+  mitovd_pre: 6.39
+  mitovd_post: 4.56
+- id: SIT 07
+  group: SIT
+  mitovd_pre: 4.83
+  mitovd_post: 4.84
+- id: SIT 08
+  group: SIT
+  mitovd_pre: 5.77
+  mitovd_post: 4.75
+- id: SIT 09
+  group: SIT
+  mitovd_pre: 4.01
+  mitovd_post: 4.27
+- id: SIT 10
+  group: SIT
+  mitovd_pre: 5.37
+  mitovd_post: 8.19
+- id: SIT 11
+  group: SIT
+  mitovd_pre: 4.11
+  mitovd_post: 7.75
+- id: SIT 12
+  group: SIT
+  mitovd_pre: 4.9
+  mitovd_post: 3.97
+group_performance_summaries:
+  MICT:
+    n: 11
+    tt20k_pct_mean: 11.64
+    tt20k_pct_sd: 8.92
+    tt4k_pct_mean: 11.08
+    tt4k_pct_sd: 8.48
+    wmax_pct_mean: 11.03
+    wmax_pct_sd: 5.83
+    vo2max_pct_mean: 3.34
+    vo2max_pct_sd: 6.45
+  SIT:
+    n: 12
+    tt20k_pct_mean: 6.67
+    tt20k_pct_sd: 6.53
+    tt4k_pct_mean: 8.35
+    tt4k_pct_sd: 8.05
+    wmax_pct_mean: 5.86
+    wmax_pct_sd: 5.73
+    vo2max_pct_mean: 2.82
+    vo2max_pct_sd: 7.42
+parameters:
+  mict_individual_mitovd_fold_8wk:
+    model_params:
+    - 'Individual(Botella2025_MICT_n10): legs_Vv_mito_8wk_fold'
+    description: Mean per-individual vastus lateralis TEM mitochondrial volume density
+      (MitoVD %) fold change after 8 wk high-volume MICT (observed TEM MitoVD fold
+      = 1.193 +/- 0.078)
+    reported_value: 1.193
+    reported_se: 0.078
+    unit: fold_change
+    confidence_interval:
+    - 1.08
+    - 1.32
+  sit_individual_mitovd_fold_8wk:
+    model_params:
+    - 'Individual(Botella2025_SIT_n12): legs_Vv_mito_8wk_fold'
+    description: Mean per-individual vastus lateralis TEM mitochondrial volume density
+      (MitoVD %) fold change after 8 wk low-volume all-out SIT (observed TEM MitoVD
+      fold = 1.158 +/- 0.117)
+    reported_value: 1.158
+    reported_se: 0.117
+    unit: fold_change
+    confidence_interval:
+    - 1.03
+    - 1.3
+  mict_group_20km_tt_power_fold_8wk:
+    model_params:
+    - 'GroupMean(Botella2025_MICT): Maintained_Power_scale_8wk_fold'
+    description: Group-level 20-km time-trial power fold change after 8 wk MICT (observed
+      mean = 1.116 +/- 0.089 SD, SE = 0.027)
+    reported_value: 1.116
+    reported_se: 0.027
+    unit: fold_change
+    confidence_interval:
+    - 1.05
+    - 1.2
+  sit_group_20km_tt_power_fold_8wk:
+    model_params:
+    - 'GroupMean(Botella2025_SIT): Maintained_Power_scale_8wk_fold'
+    description: Group-level 20-km time-trial power fold change after 8 wk SIT (observed
+      mean = 1.067 +/- 0.065 SD, SE = 0.019)
+    reported_value: 1.067
+    reported_se: 0.019
+    unit: fold_change
+    confidence_interval:
+    - 1.02
+    - 1.13
+structural_constraints:
+- id: botella_2025_mict_volume_vs_sit_fast_fiber_specificity
+  rule: Across the 22 TEM-biopsied individuals in Botella et al. (2025), 8 weeks of
+    high-volume MICT produces greater whole-muscle mitochondrial volume density expansion
+    than low-volume SIT, whereas all-out SIT preferentially stimulates Type II (Fast)
+    over Type I (Slow) fiber mitochondrial adaptation
+  criterion: mean(MICT_Vv_mito_fold) > mean(SIT_Vv_mito_fold) + 0.06 and mean(SIT_Fast_V_mito_fold)
+    > mean(SIT_Slow_V_mito_fold) + 0.04
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 52.0
+  sd: 6.4
+  n: 23
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: recreationally_active
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: mitovd_pct
+  unit: '%'
+  mean: 5.263
+  sd: 1.263
+  n: 22
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: recreationally_active
+    condition: tem_vl

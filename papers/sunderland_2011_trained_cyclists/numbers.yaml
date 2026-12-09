@@ -1,0 +1,39 @@
+paper_id: sunderland_2011_trained_cyclists
+title: VO2max and ventilatory threshold of trained cyclists are not affected by 28-day
+  L-arginine supplementation
+authors: Sunderland KL, Greer F, Morales J
+year: 2011
+journal: Journal of Strength and Conditioning Research, 25(3), 833-837
+doi: 10.1519/JSC.0b013e3181c6a14d
+pmid: '20581700'
+url: https://doi.org/10.1519/JSC.0b013e3181c6a14d
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by sunderland_2011_trained_cyclists
+      (61.1 +/- 7.2 mL/kg/min, n=18)
+    reported_value: 61.1
+    reported_se: 1.697
+    unit: mL/kg/min
+    confidence_interval:
+    - 43.1
+    - 79.1
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 61.1
+  sd: 7.2
+  n: 18
+  stratum:
+    sex: M
+    age_range:
+    - 25
+    - 50
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'supplement_trial: 28-day L-arginine supplementation with no
+  training intervention'

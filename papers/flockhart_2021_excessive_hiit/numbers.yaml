@@ -1,0 +1,74 @@
+paper_id: flockhart_2021_excessive_hiit
+title: "Excessive exercise training causes mitochondrial functional impairment and decreases glucose tolerance in healthy volunteers"
+authors: "Flockhart M, Nilsson LC, Tais S, Ekblom B, Apró W, Larsen FJ"
+year: 2021
+journal: "Cell Metabolism, 33(5), 957-970.e6"
+doi: "10.1016/j.cmet.2021.02.017"
+pmid: "33740420"
+url: "https://doi.org/10.1016/j.cmet.2021.02.017"
+human_verified: false
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "n=11 healthy recreationally active adults (6F, 5M; age 27 +/- 6 yr, mass 69 +/- 11 kg, VO2max 3348 +/- 617 mL/min ~48.5 mL/kg/min, Wmax 265 +/- 47 W, LT 177 +/- 35 W; <5 h/wk endurance, no regular HIIT). Companion open-access cohort analysis: Flockhart et al. (2022) Sports Med Open 8:136 (PMC9636365)."
+  overrides: {}
+
+training_program:
+  name: "Flockhart et al. (2021) 4-wk Progressive HIIT Overload (LT -> MT -> ET/MAL -> RE)"
+  phases:
+    - name: "Wk1 LT (36 min/wk HIIT)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 2.0
+      aerobic_duration_min: 18.0
+      aerobic_intensity: 0.92
+      progressive_overload: true
+    - name: "Wk2 MT (90 min/wk HIIT)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 30.0
+      aerobic_intensity: 0.92
+      progressive_overload: true
+    - name: "Wk3 ET/MAL (152 min/wk HIIT)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 5.0
+      aerobic_duration_min: 30.4
+      aerobic_intensity: 0.92
+      progressive_overload: true
+    - name: "Wk4 RE (53 min/wk HIIT taper)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 17.7
+      aerobic_intensity: 0.92
+      progressive_overload: true
+
+parameters:
+  et_wk3_intrinsic_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Flockhart_ET_legs_AeroCap_fold"]
+    description: "Vastus lateralis functional oxidative capacity / intrinsic mitochondrial respiration (Complex I+II per mitochondrial protein) after Week 3 excessive HIIT (152 min/wk) relative to normal/baseline (-40% reduction in Flockhart 2021 & 2022 Fig. 1a)"
+    reported_value: 0.60
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [0.45, 0.78]
+  re_wk4_intrinsic_mito_recovery_ratio:
+    model_params: ["Dynamic(adaptation.ant): Flockhart_RE_over_ET_legs_AeroCap_ratio"]
+    description: "Recovery rebound ratio of intrinsic mitochondrial respiration from Week 3 excessive HIIT (ET/MAL ~0.60x) to Week 4 recovery taper (RE ~1.00x; 53 min/wk)"
+    reported_value: 1.67
+    reported_se: 0.18
+    unit: "ratio"
+    confidence_interval: [1.25, 2.15]
+  et_wk3_overtraining_load_triggered:
+    model_params: ["Dynamic(adaptation.ant): Flockhart_ET_Overtraining_load"]
+    description: "Systemic/mitochondrial maladaptation state triggered after Week 3 excessive HIIT (152 min/wk), where 11/11 subjects met >=3/5 diagnostic maladaptation criteria (HRmax -5.1 bpm, end-HIIT lactate -1.25 mmol/L, end-HIIT glucose -1.43 mmol/L, impaired OGTT)"
+    reported_value: 0.50
+    reported_se: 0.15
+    unit: "au"
+    confidence_interval: [0.20, 2.00]
+
+structural_constraints:
+  - id: flockhart_2021_excessive_hiit_mito_impairment_and_rebound
+    rule: "Excessive HIIT (152 min/wk in Week 3) must trigger maladaptation (Overtraining_load > 0.20) and reduce functional leg oxidative capacity below Week 2 moderate training (ET < MT), followed by a recovery rebound in Week 4 taper (RE > ET)"
+    criterion: "ET_OT > 0.20 and ET_AeroCap < MT_AeroCap and RE_AeroCap > ET_AeroCap"

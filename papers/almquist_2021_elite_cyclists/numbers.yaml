@@ -1,0 +1,38 @@
+paper_id: almquist_2021_elite_cyclists
+title: Effects of including sprints during prolonged cycling on hormonal and muscular
+  responses and recovery in elite cyclists
+authors: Almquist NW, Ellefsen S, Sandbakk Ø, Rønnestad BR
+year: 2021
+journal: Scandinavian Journal of Medicine & Science in Sports, 31(3), 529-541
+doi: 10.1111/sms.13865
+pmid: '33113253'
+url: https://doi.org/10.1111/sms.13865
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, elite)
+    description: Stratum-pooled VO2max_rel prior anchored by almquist_2021_elite_cyclists
+      (73.4 +/- 4.0 mL/kg/min, n=12)
+    reported_value: 73.4
+    reported_se: 1.155
+    unit: mL/kg/min
+    confidence_interval:
+    - 55.4
+    - 90.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 73.4
+  sd: 4.0
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: elite
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: single 4-h cycling bout with/without sprints'

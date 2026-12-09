@@ -1,0 +1,39 @@
+paper_id: vasquez_2021_welltrained_cyclists
+title: Tent versus Mask-On Acute Effects during Repeated-Sprint Training in Normobaric
+  Hypoxia and Normoxia
+authors: Vasquez-Bonilla AA, Rojas-Valverde D, González-Custodio A, Timón R, Olcina
+  G
+year: 2021
+journal: Journal of Clinical Medicine, 10(21), 4879
+doi: 10.3390/jcm10214879
+pmid: '34768399'
+url: https://doi.org/10.3390/jcm10214879
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by vasquez_2021_welltrained_cyclists
+      (70.3 +/- 5.9 mL/kg/min, n=12)
+    reported_value: 70.3
+    reported_se: 1.703
+    unit: mL/kg/min
+    confidence_interval:
+    - 52.3
+    - 88.3
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 70.3
+  sd: 5.9
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: tent vs mask normobaric hypoxia repeated sprints'

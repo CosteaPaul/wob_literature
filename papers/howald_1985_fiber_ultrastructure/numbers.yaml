@@ -1,0 +1,45 @@
+paper_id: howald_1985_fiber_ultrastructure
+title: "Influences of endurance training on the ultrastructural composition of the different muscle fiber types in humans"
+authors: "Howald H, Hoppeler H, Claassen H, Mathieu O, Straub R"
+year: 1985
+journal: "Pflugers Archiv: European Journal of Physiology, 403(4), 369-376"
+doi: "10.1007/bf00589248"
+pmid: "4011389"
+url: "https://doi.org/10.1007/bf00589248"
+human_verified: false
+cohort_baseline:
+  category: "untrained"
+  notes: "Same 10 previously untrained subjects (5 women, 5 men) as Hoppeler et al. (1985); zero category overrides needed."
+  overrides: {}
+
+training_program:
+  name: "Howald et al. (1985) 6-wk Bicycle Ergometer Protocol"
+  phases:
+    - name: "6-wk Threshold Cycling"
+      weeks: 6.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 5.0
+      aerobic_duration_min: 30.0
+      aerobic_intensity: 0.78
+      progressive_overload: true
+
+parameters:
+  type1_slow_mito_6wk_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_Slow_V_mito_6wk"]
+    description: "Type I (Slow pool) vastus lateralis mitochondrial volume density fold change after 6 wk high-intensity cycling (+35%)"
+    reported_value: 1.35
+    reported_se: 0.06
+    unit: "fold_change"
+    confidence_interval: [1.25, 1.45]
+  type2_fast_mito_6wk_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_Fast_V_mito_6wk"]
+    description: "Type II (Fast pool: +55% IIA, +35% IIB) vastus lateralis mitochondrial volume density fold change after 6 wk high-intensity cycling"
+    reported_value: 1.48
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.35, 1.60]
+
+structural_constraints:
+  - id: high_intensity_endurance_adapts_both_slow_and_fast_pools
+    rule: "High-intensity endurance cycling (Howald 1985: 30 min at >85% HRmax) recruits and increases mitochondrial volume density in both Slow (Type I, +35%) and Fast (Type IIA/B, +35-55%) pools of the trained leg muscle, while untrained arm muscle remains near baseline"
+    criterion: "M_legs_Fast_V_mito >= 1.35 and M_legs_Slow_V_mito >= 1.25 and M_arms_Vv_mito <= 1.05"

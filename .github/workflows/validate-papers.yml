@@ -1,0 +1,36 @@
+name: Validate Literature Pack
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CosteaPaul/wob_human_physiology
+          path: _deps/wob_human_physiology
+      - uses: actions/checkout@v4
+        with:
+          repository: CosteaPaul/wob_testing_orchestration
+          path: _deps/wob_testing_orchestration
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install model & referee CLI
+        run: |
+          python -m pip install --upgrade pip
+          pip install ./_deps/wob_human_physiology ./_deps/wob_testing_orchestration
+          rm -rf ./_deps
+      - name: Lint paper structure & anti-bloat rules
+        run: wob-lit lint .
+      - name: Execute literature checks against wob-human-physiology
+        run: wob-lit run . --report ./REPORT.md --scorecard ./scorecard.json

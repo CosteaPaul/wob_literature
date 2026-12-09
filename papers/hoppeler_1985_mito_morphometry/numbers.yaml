@@ -1,0 +1,125 @@
+paper_id: hoppeler_1985_mito_morphometry
+title: 'Endurance training in humans: aerobic capacity and structure of skeletal muscle'
+authors: Hoppeler H, Howald H, Conley K, Lindstedt SL, Claassen H, Vock P, Weibel
+  ER
+year: 1985
+journal: Journal of Applied Physiology, 59(2), 320-327
+doi: 10.1152/jappl.1985.59.2.320
+pmid: '4030584'
+url: https://doi.org/10.1152/jappl.1985.59.2.320
+human_verified: false
+cohort_baseline:
+  category: untrained
+  notes: 5 female and 5 male previously untrained subjects (mean VO2max/Mb = 43.2
+    mL/kg/min, VL Vv(mt,f) = 4.33%); zero category overrides needed.
+  overrides: {}
+training_program:
+  name: Hoppeler et al. (1985) 6-wk Bicycle Ergometer Protocol
+  phases:
+  - name: 6-wk Threshold Cycling
+    weeks: 6.0
+    modality: cycling
+    aerobic_sessions_per_week: 5.0
+    aerobic_duration_min: 30.0
+    aerobic_intensity: 0.78
+    progressive_overload: true
+parameters:
+  athlete_mito_scale_default:
+    model_params:
+    - athlete_mito_scale
+    description: Normalized baseline human mitochondrial volume density scalar (1.0
+      = reference untrained/recreational baseline)
+    reported_value: 1.0
+    reported_se: 0.4
+    unit: fold_change
+    confidence_interval:
+    - 0.5
+    - 2.2
+  vl_mito_density_6wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_Vv_mito_6wk'
+    description: 'Vastus lateralis total mitochondrial volume density fold change
+      after 6 wk cycling (Table 3: 4.33% -> 6.08%, +40%)'
+    reported_value: 1.404
+    reported_se: 0.08
+    unit: fold_change
+    confidence_interval:
+    - 1.3
+    - 1.52
+  vl_capillary_to_fiber_6wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): M_legs_Cap_ratio_6wk'
+    description: 'Vastus lateralis capillary-to-fiber ratio fold change after 6 wk
+      cycling (Table 3: 1.26 -> 1.59, +26%)'
+    reported_value: 1.262
+    reported_se: 0.06
+    unit: fold_change
+    confidence_interval:
+    - 1.18
+    - 1.36
+  vo2max_6wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale_6wk'
+    description: 'Whole-body VO2max/Mb fold change after 6 wk cycling (Table 1: 43.2
+      -> 49.3 mL/kg/min, +14%)'
+    reported_value: 1.141
+    reported_se: 0.04
+    unit: fold_change
+    confidence_interval:
+    - 1.08
+    - 1.22
+  maintained_power_6wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale_6wk'
+    description: Maximal 30-min maintained ergometer power fold change after 6 wk
+      cycling (+33%)
+    reported_value: 1.33
+    reported_se: 0.06
+    unit: fold_change
+    confidence_interval:
+    - 1.24
+    - 1.42
+structural_constraints:
+- id: global_athlete_mito_scale_uniform_propagation
+  rule: Changing global athlete_mito_scale (e.g. +40% from 1.0 -> 1.40 per Hoppeler
+    1985 6-wk vastus lateralis training, Vv(mt,f) 4.33% -> 6.08%) scales Slow_N_mito
+    and Fast_N_mito by +40% in every muscle while keeping Slow_N_mito / Fast_N_mito
+    invariant
+  training_mito_multiplier: 1.4
+  criterion: All muscles scale N_mito by 1.40x; Slow/Fast ratio drift == 0.0
+  tolerance: 1.0e-09
+- id: training_mito_volume_increases_maintained_aerobic_capacity
+  rule: Simulating the 6-wk Hoppeler (1985) cycling protocol in adaptation.ant and
+    transferring the adapted state into main.ant increases leg freshness and reduces
+    leg lactate accumulation at 230 W
+  test_power_w: 230.0
+  duration_min: 3.0
+  min_freshness_improvement: 0.08
+  min_lactate_reduction_mM: 0.8
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 43.2
+  sd: 6.3
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 20
+    - 35
+    fitness_cohort: untrained
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: mitovd_pct
+  unit: '%'
+  mean: 4.33
+  sd: 0.822
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 20
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: tem_vl

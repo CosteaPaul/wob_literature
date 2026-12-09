@@ -1,0 +1,38 @@
+paper_id: friedmann_2007_endurance_runners
+title: Effects of acute moderate hypoxia on anaerobic capacity in endurance-trained
+  runners
+authors: Friedmann B, Frese F, Menold E, Bärtsch P
+year: 2007
+journal: European Journal of Applied Physiology, 101(1), 67-73
+doi: 10.1007/s00421-007-0473-0
+pmid: '17486360'
+url: https://doi.org/10.1007/s00421-007-0473-0
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by friedmann_2007_endurance_runners
+      (67.4 +/- 3.8 mL/kg/min, n=18)
+    reported_value: 67.4
+    reported_se: 0.896
+    unit: mL/kg/min
+    confidence_interval:
+    - 49.4
+    - 85.4
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 67.4
+  sd: 3.8
+  n: 18
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: endurance_trained
+    condition: treadmill_running
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: acute normobaric hypoxia MAOD test'

@@ -1,0 +1,38 @@
+paper_id: romarate_2025_endurance_cyclists
+title: Validity and Practical Application of Muscle Oxygenation Monitoring for Identifying
+  Maximal Fat Oxidation in Cyclists
+authors: Romarate A, Pinedo-Jauregi A, Feldmann A, Viribay A, Santos-Concejero J
+year: 2025
+journal: European Journal of Sport Science, 25(8), e70025
+doi: 10.1002/ejsc.70025
+pmid: '40694670'
+url: https://doi.org/10.1002/ejsc.70025
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by romarate_2025_endurance_cyclists
+      (60.3 +/- 7.0 mL/kg/min, n=22)
+    reported_value: 60.3
+    reported_se: 1.492
+    unit: mL/kg/min
+    confidence_interval:
+    - 42.3
+    - 78.3
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 60.3
+  sd: 7.0
+  n: 22
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: single-day NIRS MFO validity study'

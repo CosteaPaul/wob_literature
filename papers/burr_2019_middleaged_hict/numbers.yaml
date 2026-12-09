@@ -1,0 +1,51 @@
+paper_id: burr_2019_middleaged_hict
+title: The relationship of high-intensity cross-training with arterial stiffness
+authors: Burr JF, Beck JL, Durocher JJ
+year: 2019
+journal: Journal of Sport and Health Science, 8(4), 370-375
+doi: 10.1016/j.jshs.2017.01.009
+pmid: '31333891'
+url: https://doi.org/10.1016/j.jshs.2017.01.009
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, middle_aged, recreationally_active)
+    description: Age-stratified VO2max_rel prior anchored by burr_2019_middleaged_hict
+      (43.0 +/- 6.0 mL/kg/min, n=10)
+    reported_value: 43.0
+    reported_se: 1.897
+    unit: mL/kg/min
+    confidence_interval:
+    - 25.0
+    - 61.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 43.0
+  sd: 6.0
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 40
+    - 59
+    age_group: middle_aged
+    fitness_cohort: recreationally_active
+    condition: baseline
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 32.0
+  sd: 7.0
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 40
+    - 59
+    age_group: middle_aged
+    fitness_cohort: sedentary
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: compares habitual HICT, active, and sedentary
+  cohorts with no training intervention'

@@ -1,0 +1,41 @@
+paper_id: pontzer_2019_sustained_metabolic_scope
+title: "Extreme events reveal an alimentary limit on sustained maximal human energy expenditure"
+authors: "Thurber C, Dugas LR, Ocobock C, Carlson B, Speakman JR, Pontzer H"
+year: 2019
+journal: "Science Advances, 5(6), eaaw0341"
+doi: "10.1126/sciadv.aaw0341"
+pmid: "31183404"
+url: "https://doi.org/10.1126/sciadv.aaw0341"
+human_verified: true
+cohort_baseline:
+  category: "untrained"
+  notes: "Doubly labeled water (DLW) measurements across multi-week endurance cohorts (RAUSA 20-wk transcontinental runners, Tour de France cyclists, Arctic trekkers) and n=332 adults in Pontzer et al. (2016, Current Biology)."
+  overrides: {}
+
+parameters:
+  habitual_resting_daily_scope_bmr:
+    model_params: ["Dynamic(adaptation.ant): Additive_Scope_rest"]
+    description: "Baseline daily metabolic scope (TEE / BMR) at rest / habitual daily living before structured exercise training (Pontzer 2016 / Thurber & Pontzer 2019 Pre-Race = 1.76, range 1.59-1.92 x BMR)"
+    reported_value: 1.68
+    reported_se: 0.08
+    unit: "x_BMR"
+    confidence_interval: [1.55, 1.85]
+  sustained_metabolic_scope_ceiling_untrained_bmr:
+    model_params: ["Dynamic(adaptation.ant): SusMS_ceiling_untrained"]
+    description: "Alimentary and multi-week sustained metabolic scope ceiling (SusMS = TEE / BMR) in untrained/standard humans (~2.50 x BMR asymptote; 2.36 +/- 0.59 x BMR alimentary limit)"
+    reported_value: 2.50
+    reported_se: 0.15
+    unit: "x_BMR"
+    confidence_interval: [2.25, 2.75]
+  rausa_metabolic_compensation_scope_reduction_bmr:
+    model_params: ["Dynamic(adaptation.ant): Metabolic_Compensation_high_load"]
+    description: "Constrained TEE metabolic compensation (reduction in non-exercise expenditure under high multi-week endurance load: 596 kcal/day, range 400-923 kcal/day ~ 0.32 x BMR)"
+    reported_value: 0.32
+    reported_se: 0.06
+    unit: "x_BMR"
+    confidence_interval: [0.22, 0.45]
+
+structural_constraints:
+  - id: pontzer_2019_elite_vs_untrained_20h_budget_and_overtraining_inversion
+    rule: "At a 20-hour/week cycling workload, an elite athlete remains within their SusMS_ceiling (Overtraining_load == 0, Systemic_Adaptation_Eff == 1.0) whereas an untrained athlete exceeds their 2.50x BMR ceiling due to high homeostatic repair cost; furthermore, pushing concurrent training far beyond SusMS_ceiling triggers overtraining and produces strictly worse VO2max and 1RM gains than a sustainable program"
+    criterion: "Elite_20h_OT == 0.0 and Untrained_20h_Scope > Untrained_20h_Ceiling and Overtrained_VO2_gain < Ambitious_VO2_gain and Overtrained_1RM_gain < Ambitious_1RM_gain"

@@ -1,0 +1,39 @@
+paper_id: delcoso_2009_endurance_cyclists
+title: 'Caffeine during exercise in the heat: thermoregulation and fluid-electrolyte
+  balance'
+authors: Del Coso J, Estevez E, Mora-Rodriguez R
+year: 2009
+journal: Medicine & Science in Sports & Exercise, 41(1), 164-173
+doi: 10.1249/MSS.0b013e318184f45e
+pmid: '19092693'
+url: https://doi.org/10.1249/MSS.0b013e318184f45e
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by delcoso_2009_endurance_cyclists
+      (61.0 +/- 8.0 mL/kg/min, n=7)
+    reported_value: 61.0
+    reported_se: 3.024
+    unit: mL/kg/min
+    confidence_interval:
+    - 43.0
+    - 79.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 61.0
+  sd: 8.0
+  n: 7
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: caffeine and rehydration during 120-min heat
+  cycling'

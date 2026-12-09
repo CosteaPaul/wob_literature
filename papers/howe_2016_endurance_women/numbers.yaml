@@ -1,0 +1,37 @@
+paper_id: howe_2016_endurance_women
+title: No Effect of Exercise Intensity on Appetite in Highly-Trained Endurance Women
+authors: Howe SM, Hand TM, Larson-Meyer DE, Austin KJ, Alexander BM, Manore MM
+year: 2016
+journal: Nutrients, 8(4), 223
+doi: 10.3390/nu8040223
+pmid: '27096869'
+url: https://doi.org/10.3390/nu8040223
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, endurance_trained)
+    description: Age-stratified VO2max_rel prior anchored by howe_2016_endurance_women
+      (55.2 +/- 4.3 mL/kg/min, n=15)
+    reported_value: 55.2
+    reported_se: 1.11
+    unit: mL/kg/min
+    confidence_interval:
+    - 37.2
+    - 73.2
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.2
+  sd: 4.3
+  n: 15
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 40
+    age_group: young_adult
+    fitness_cohort: endurance_trained
+    condition: treadmill_running
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: single isocaloric MIE vs HIE treadmill bout'

@@ -1,0 +1,51 @@
+paper_id: sagat_2023_older_adults
+title: A Simple Equation to Estimate Maximal Oxygen Uptake in Older Adults Using the
+  6 min Walk Test, Sex, Age and Body Mass Index
+authors: Šagát P, Kalčik Z, Bartik P, Šiška Ľ, Štefan L
+year: 2023
+journal: Journal of Clinical Medicine, 12(13), 4476
+doi: 10.3390/jcm12134476
+pmid: '37445511'
+url: https://doi.org/10.3390/jcm12134476
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, older_adult, untrained)
+    description: Age-stratified VO2max_rel prior anchored by sagat_2023_older_adults
+      (30.9 +/- 8.8 mL/kg/min, n=111)
+    reported_value: 30.9
+    reported_se: 0.835
+    unit: mL/kg/min
+    confidence_interval:
+    - 12.9
+    - 48.9
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 30.9
+  sd: 8.8
+  n: 111
+  stratum:
+    sex: M
+    age_range:
+    - 60
+    - 80
+    age_group: older_adult
+    fitness_cohort: untrained
+    condition: baseline
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 26.3
+  sd: 6.3
+  n: 122
+  stratum:
+    sex: F
+    age_range:
+    - 60
+    - 80
+    age_group: older_adult
+    fitness_cohort: untrained
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: 6MWT VO2max prediction equation in older adults'

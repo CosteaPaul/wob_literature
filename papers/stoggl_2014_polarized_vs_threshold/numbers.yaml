@@ -1,0 +1,117 @@
+paper_id: stoggl_2014_polarized_vs_threshold
+title: Polarized training has greater impact on key endurance variables than threshold, high intensity, or high volume training
+authors: Stöggl T, Sperlich B
+year: 2014
+journal: Frontiers in Physiology, 5, 33
+doi: 10.3389/fphys.2014.00033
+pmid: '24550842'
+url: https://doi.org/10.3389/fphys.2014.00033
+human_verified: false
+cohort_baseline:
+  category: trained
+  notes: "48 well-trained endurance athletes (41 completers: runners, cyclists, triathletes,
+    XC skiers; age 31 +/- 6 yr; baseline VO2peak 62.6 +/- 7.1 mL/kg/min, POL baseline
+    60.6 +/- 8.3 mL/kg/min, accustomed to 10-20 h/wk HVT with <=2 THR sessions/wk)."
+  overrides:
+    VO2_max_scale: 1.449
+parameters:
+  pol_vo2peak_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): POL_VO2_max_scale_9wk'
+    description: Polarized (POL) 9-wk VO2peak fold change (60.6 -> 67.4 mL/kg/min, +11.7 +/- 8.4%, P < 0.001)
+    reported_value: 1.117
+    reported_se: 0.025
+    unit: fold_change
+    confidence_interval:
+    - 1.05
+    - 1.19
+  pol_vp4_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): POL_Maintained_Power_scale_9wk'
+    description: Polarized (POL) 9-wk velocity/power at 4 mmol/L lactate (V/P4) fold change (+8.1 +/- 4.6%, P < 0.01)
+    reported_value: 1.081
+    reported_se: 0.014
+    unit: fold_change
+    confidence_interval:
+    - 1.03
+    - 1.16
+  hiit_vo2peak_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): HIIT_VO2_max_scale_9wk'
+    description: Condensed HIIT 9-wk VO2peak fold change (+4.8 +/- 5.6%, P < 0.05; less than POL despite 27 vs 14 HIIT sessions)
+    reported_value: 1.048
+    reported_se: 0.018
+    unit: fold_change
+    confidence_interval:
+    - 1.0
+    - 1.1
+  hiit_vp4_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): HIIT_Maintained_Power_scale_9wk'
+    description: Condensed HIIT 9-wk velocity/power at 4 mmol/L lactate (V/P4) fold change (+5.6 +/- 4.8%, P < 0.05)
+    reported_value: 1.056
+    reported_se: 0.015
+    unit: fold_change
+    confidence_interval:
+    - 1.0
+    - 1.11
+  thr_vo2peak_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): THR_VO2_max_scale_9wk'
+    description: Threshold (THR) 9-wk VO2peak fold change (no significant change, P > 0.05; individual range -20% to +4%, significantly lower than POL P < 0.001)
+    reported_value: 0.99
+    reported_se: 0.025
+    unit: fold_change
+    confidence_interval:
+    - 0.92
+    - 1.045
+  thr_vp4_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): THR_Maintained_Power_scale_9wk'
+    description: Threshold (THR) 9-wk velocity/power at 4 mmol/L lactate (V/P4) fold change (+1.4 +/- 4.3%, n.s., lower than POL P < 0.05)
+    reported_value: 1.014
+    reported_se: 0.015
+    unit: fold_change
+    confidence_interval:
+    - 0.94
+    - 1.05
+  hvt_vo2peak_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): HVT_VO2_max_scale_9wk'
+    description: High-volume low-intensity (HVT) 9-wk VO2peak fold change (no significant change, P > 0.05, lower than POL P < 0.05)
+    reported_value: 1.01
+    reported_se: 0.02
+    unit: fold_change
+    confidence_interval:
+    - 0.96
+    - 1.06
+  hvt_vp4_9wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): HVT_Maintained_Power_scale_9wk'
+    description: High-volume low-intensity (HVT) 9-wk V/P4 fold change (+1.2 +/- 6.6%, n.s., lower than POL P < 0.05)
+    reported_value: 1.012
+    reported_se: 0.02
+    unit: fold_change
+    confidence_interval:
+    - 0.95
+    - 1.06
+structural_constraints:
+- id: polarized_beats_threshold_hiit_and_hvt
+  rule: In well-trained endurance athletes over 9 weeks (Stoggl & Sperlich 2014), day-by-day
+    polarized training (POL) produces greater VO2peak and sustainable power (V/P4) gains
+    than high-volume threshold (THR), condensed HIIT (HIIT), and low-intensity volume alone (HVT).
+  criterion: POL VO2peak > max(HIIT, THR, HVT) and POL V/P4 > max(THR, HVT)
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 62.6
+  sd: 7.1
+  n: 48
+  stratum:
+    sex: all
+    age_range:
+    - 25
+    - 37
+    fitness_cohort: trained
+    condition: pretraining_endurance
+    age_group: young_adult

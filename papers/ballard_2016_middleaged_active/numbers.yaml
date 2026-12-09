@@ -1,0 +1,38 @@
+paper_id: ballard_2016_middleaged_active
+title: Short-term cessation of statin therapy does not alter aerobic exercise performance
+  in physically active middle-aged adults
+authors: Ballard KD, Mazur SM, Taylor BA, Thompson PD
+year: 2016
+journal: The Physician and Sportsmedicine, 44(1), 63-67
+doi: 10.1080/00913847.2016.1135038
+pmid: '26738560'
+url: https://doi.org/10.1080/00913847.2016.1135038
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, middle_aged, recreationally_active)
+    description: Age-stratified VO2max_rel prior anchored by ballard_2016_middleaged_active
+      (43.1 +/- 4.9 mL/kg/min, n=19)
+    reported_value: 43.1
+    reported_se: 1.124
+    unit: mL/kg/min
+    confidence_interval:
+    - 25.1
+    - 61.1
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 43.1
+  sd: 4.9
+  n: 19
+  stratum:
+    sex: all
+    age_range:
+    - 40
+    - 62
+    age_group: middle_aged
+    fitness_cohort: recreationally_active
+    condition: cycling
+intervention_status: not_modelable
+intervention_reason: 'drug_cessation: 1-mo statin cessation without training intervention'

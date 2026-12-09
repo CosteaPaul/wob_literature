@@ -1,0 +1,696 @@
+paper_id: moesgaard_2026_individual_hypertrophy
+title: Sex- and fiber type-specific remodeling of the muscle proteome implicates CSRP3
+  in resistance training-induced hypertrophy
+authors: Moesgaard L, Moreno-Justicia R, Schmalbruch J, Jessen S, Stocks B, Andersen
+  NR, Nielsen JJ, Yonamine CY, Treebak JT, Bangsbo J, Prats C, Sylow L, Deshmukh AS,
+  Hostrup M
+year: 2026
+journal: Nature Communications, 17, 1812
+doi: 10.1038/s41467-026-77275-9
+pmid: '42823422'
+url: https://doi.org/10.1038/s41467-026-77275-9
+human_verified: true
+cohort_baseline:
+  category: individual_reported
+  notes: All 24 participants (12 male, 12 female) are initialized with their own baseline
+    Type I fraction (alpha_slow), MHC-I & MHC-II fiber CSAs, leg LBM, and VO2max from
+    Source Data (MOESM12_ESM.xlsx).
+  overrides: {}
+training_program:
+  name: Moesgaard et al. (2026) 8-wk Heavy Knee-Extensor Resistance Training (3x/wk
+    to failure)
+  phases:
+  - name: 8-wk Supervised Leg Press & Leg Extension
+    weeks: 8.0
+    modality: rest
+    aerobic_sessions_per_week: 0.0
+    aerobic_intensity: 0.0
+    resistance_load:
+      legs: 0.88
+    resistance_sets_norm:
+      legs: 1.35
+individual_participants:
+- id: 2
+  sex: M
+  mass_kg: 71.8
+  lbm_kg: 52.0
+  vo2max_ml: 3512
+  vo2max_kg: 48.9
+  lbm_legs_pre: 18.1
+  lbm_legs_post: 19.7
+  lp_1rm_pre: 120.0
+  lp_1rm_post: 242.5
+  alpha_slow_pre: 0.429
+  csa_mhc1_pre: 3199.45
+  csa_mhc1_post: 5626.74
+  csa_mhc2_pre: 3562.07
+  csa_mhc2_post: 7685.61
+- id: 3
+  sex: F
+  mass_kg: 72.2
+  lbm_kg: 46.0
+  vo2max_ml: 2999
+  vo2max_kg: 41.5
+  lbm_legs_pre: 15.8
+  lbm_legs_post: 16.2
+  lp_1rm_pre: 160.0
+  lp_1rm_post: 260.0
+  alpha_slow_pre: 0.831
+  csa_mhc1_pre: 3466.46
+  csa_mhc1_post: 3555.51
+  csa_mhc2_pre: 3103.77
+  csa_mhc2_post: 3912.59
+- id: 5
+  sex: M
+  mass_kg: 83.8
+  lbm_kg: 56.8
+  vo2max_ml: 3648
+  vo2max_kg: 43.5
+  lbm_legs_pre: 22.0
+  lbm_legs_post: 22.5
+  lp_1rm_pre: 157.5
+  lp_1rm_post: 257.5
+  alpha_slow_pre: 0.342
+  csa_mhc1_pre: 5556.56
+  csa_mhc1_post: 5610.85
+  csa_mhc2_pre: 7115.02
+  csa_mhc2_post: 6725.57
+- id: 8
+  sex: F
+  mass_kg: 57.7
+  lbm_kg: 42.5
+  vo2max_ml: 2417
+  vo2max_kg: 41.9
+  lbm_legs_pre: 15.0
+  lbm_legs_post: 15.3
+  lp_1rm_pre: 102.5
+  lp_1rm_post: 162.5
+  alpha_slow_pre: 0.556
+  csa_mhc1_pre: null
+  csa_mhc1_post: 3342.6
+  csa_mhc2_pre: null
+  csa_mhc2_post: 3348.47
+- id: 9
+  sex: F
+  mass_kg: 59.6
+  lbm_kg: 41.5
+  vo2max_ml: 2614
+  vo2max_kg: 43.9
+  lbm_legs_pre: 14.9
+  lbm_legs_post: 15.8
+  lp_1rm_pre: 142.5
+  lp_1rm_post: 185.0
+  alpha_slow_pre: 0.562
+  csa_mhc1_pre: 6215.34
+  csa_mhc1_post: 5151.77
+  csa_mhc2_pre: 4339.91
+  csa_mhc2_post: 5694.65
+- id: 11
+  sex: M
+  mass_kg: 70.0
+  lbm_kg: 51.3
+  vo2max_ml: 3435
+  vo2max_kg: 49.1
+  lbm_legs_pre: 18.9
+  lbm_legs_post: 20.1
+  lp_1rm_pre: 122.5
+  lp_1rm_post: 180.0
+  alpha_slow_pre: 0.368
+  csa_mhc1_pre: 3969.64
+  csa_mhc1_post: 4622.01
+  csa_mhc2_pre: 4711.19
+  csa_mhc2_post: 5535.34
+- id: 13
+  sex: F
+  mass_kg: 58.8
+  lbm_kg: 44.9
+  vo2max_ml: 2635
+  vo2max_kg: 44.8
+  lbm_legs_pre: 15.9
+  lbm_legs_post: 16.4
+  lp_1rm_pre: 97.5
+  lp_1rm_post: 190.0
+  alpha_slow_pre: 0.321
+  csa_mhc1_pre: 4519.0
+  csa_mhc1_post: 5198.03
+  csa_mhc2_pre: 2917.0
+  csa_mhc2_post: 4413.07
+- id: 14
+  sex: F
+  mass_kg: 60.0
+  lbm_kg: 40.8
+  vo2max_ml: 2543
+  vo2max_kg: 42.4
+  lbm_legs_pre: 14.2
+  lbm_legs_post: 14.0
+  lp_1rm_pre: 87.5
+  lp_1rm_post: 150.0
+  alpha_slow_pre: 0.6
+  csa_mhc1_pre: 3279.99
+  csa_mhc1_post: 3459.37
+  csa_mhc2_pre: 3887.75
+  csa_mhc2_post: 3916.36
+- id: 15
+  sex: F
+  mass_kg: 63.7
+  lbm_kg: 43.6
+  vo2max_ml: 3081
+  vo2max_kg: 48.4
+  lbm_legs_pre: 16.0
+  lbm_legs_post: 17.2
+  lp_1rm_pre: 142.5
+  lp_1rm_post: 257.5
+  alpha_slow_pre: 0.479
+  csa_mhc1_pre: 4180.77
+  csa_mhc1_post: 5138.41
+  csa_mhc2_pre: 5095.88
+  csa_mhc2_post: 6426.37
+- id: 16
+  sex: M
+  mass_kg: 86.3
+  lbm_kg: 69.7
+  vo2max_ml: 4215
+  vo2max_kg: 48.8
+  lbm_legs_pre: 23.8
+  lbm_legs_post: 24.4
+  lp_1rm_pre: 267.5
+  lp_1rm_post: 340.0
+  alpha_slow_pre: 0.837
+  csa_mhc1_pre: 4625.9
+  csa_mhc1_post: 5235.98
+  csa_mhc2_pre: 5067.89
+  csa_mhc2_post: 6319.99
+- id: 17
+  sex: F
+  mass_kg: 62.5
+  lbm_kg: 41.2
+  vo2max_ml: 2274
+  vo2max_kg: 36.4
+  lbm_legs_pre: 14.0
+  lbm_legs_post: 14.4
+  lp_1rm_pre: 75.0
+  lp_1rm_post: 127.5
+  alpha_slow_pre: 0.657
+  csa_mhc1_pre: 3976.27
+  csa_mhc1_post: 3530.28
+  csa_mhc2_pre: 3023.93
+  csa_mhc2_post: 3526.36
+- id: 18
+  sex: M
+  mass_kg: 66.7
+  lbm_kg: 50.2
+  vo2max_ml: 2944
+  vo2max_kg: 44.1
+  lbm_legs_pre: 17.5
+  lbm_legs_post: 18.2
+  lp_1rm_pre: 112.5
+  lp_1rm_post: 227.5
+  alpha_slow_pre: 0.336
+  csa_mhc1_pre: 4047.35
+  csa_mhc1_post: 6908.96
+  csa_mhc2_pre: 4235.31
+  csa_mhc2_post: 6602.46
+- id: 20
+  sex: F
+  mass_kg: 74.5
+  lbm_kg: 48.7
+  vo2max_ml: 2565
+  vo2max_kg: 34.4
+  lbm_legs_pre: 16.9
+  lbm_legs_post: 17.6
+  lp_1rm_pre: 115.0
+  lp_1rm_post: 247.5
+  alpha_slow_pre: 0.375
+  csa_mhc1_pre: 3180.77
+  csa_mhc1_post: 3582.67
+  csa_mhc2_pre: 3780.29
+  csa_mhc2_post: 4979.78
+- id: 21
+  sex: M
+  mass_kg: 71.4
+  lbm_kg: 53.1
+  vo2max_ml: 3303
+  vo2max_kg: 46.3
+  lbm_legs_pre: 18.2
+  lbm_legs_post: 18.5
+  lp_1rm_pre: 130.0
+  lp_1rm_post: 202.5
+  alpha_slow_pre: 0.421
+  csa_mhc1_pre: 3495.78
+  csa_mhc1_post: 5081.34
+  csa_mhc2_pre: 3493.46
+  csa_mhc2_post: 6200.47
+- id: 22
+  sex: M
+  mass_kg: 78.0
+  lbm_kg: 62.8
+  vo2max_ml: 3930
+  vo2max_kg: 50.4
+  lbm_legs_pre: 22.2
+  lbm_legs_post: 23.1
+  lp_1rm_pre: 207.5
+  lp_1rm_post: 307.5
+  alpha_slow_pre: 0.441
+  csa_mhc1_pre: 6165.34
+  csa_mhc1_post: 7254.99
+  csa_mhc2_pre: 8557.67
+  csa_mhc2_post: 9435.16
+- id: 23
+  sex: M
+  mass_kg: 79.4
+  lbm_kg: 61.6
+  vo2max_ml: 3876
+  vo2max_kg: 48.8
+  lbm_legs_pre: 22.6
+  lbm_legs_post: 22.4
+  lp_1rm_pre: 217.5
+  lp_1rm_post: 297.5
+  alpha_slow_pre: 0.671
+  csa_mhc1_pre: 4991.18
+  csa_mhc1_post: 5369.59
+  csa_mhc2_pre: 5405.16
+  csa_mhc2_post: 7217.65
+- id: 24
+  sex: F
+  mass_kg: 65.4
+  lbm_kg: 41.9
+  vo2max_ml: 2227
+  vo2max_kg: 34.1
+  lbm_legs_pre: 14.6
+  lbm_legs_post: 14.8
+  lp_1rm_pre: 110.0
+  lp_1rm_post: 157.5
+  alpha_slow_pre: 0.599
+  csa_mhc1_pre: 4630.93
+  csa_mhc1_post: 5260.35
+  csa_mhc2_pre: 2737.8
+  csa_mhc2_post: 3323.66
+- id: 25
+  sex: M
+  mass_kg: 72.9
+  lbm_kg: 57.3
+  vo2max_ml: 3225
+  vo2max_kg: 44.2
+  lbm_legs_pre: 19.1
+  lbm_legs_post: 19.8
+  lp_1rm_pre: 255.0
+  lp_1rm_post: 277.5
+  alpha_slow_pre: 0.51
+  csa_mhc1_pre: 4193.16
+  csa_mhc1_post: 4559.42
+  csa_mhc2_pre: 4700.03
+  csa_mhc2_post: 4692.93
+- id: 26
+  sex: M
+  mass_kg: 85.3
+  lbm_kg: 61.2
+  vo2max_ml: 3870
+  vo2max_kg: 45.4
+  lbm_legs_pre: 22.8
+  lbm_legs_post: 22.8
+  lp_1rm_pre: 265.0
+  lp_1rm_post: 367.5
+  alpha_slow_pre: 0.43
+  csa_mhc1_pre: 3528.98
+  csa_mhc1_post: 5217.0
+  csa_mhc2_pre: 3676.89
+  csa_mhc2_post: 5814.0
+- id: 27
+  sex: F
+  mass_kg: 57.2
+  lbm_kg: 40.2
+  vo2max_ml: 2897
+  vo2max_kg: 50.6
+  lbm_legs_pre: 13.5
+  lbm_legs_post: 14.4
+  lp_1rm_pre: 115.0
+  lp_1rm_post: 185.0
+  alpha_slow_pre: 0.736
+  csa_mhc1_pre: 4543.65
+  csa_mhc1_post: 5566.0
+  csa_mhc2_pre: 3428.08
+  csa_mhc2_post: 5548.0
+- id: 28
+  sex: F
+  mass_kg: 59.8
+  lbm_kg: 40.8
+  vo2max_ml: 2727
+  vo2max_kg: 45.6
+  lbm_legs_pre: 14.1
+  lbm_legs_post: 14.7
+  lp_1rm_pre: 135.0
+  lp_1rm_post: 175.0
+  alpha_slow_pre: 0.572
+  csa_mhc1_pre: 5239.76
+  csa_mhc1_post: 4902.16
+  csa_mhc2_pre: 4212.25
+  csa_mhc2_post: 4659.31
+- id: 29
+  sex: M
+  mass_kg: 85.1
+  lbm_kg: 61.2
+  vo2max_ml: 4472
+  vo2max_kg: 52.5
+  lbm_legs_pre: 21.8
+  lbm_legs_post: 22.2
+  lp_1rm_pre: 252.5
+  lp_1rm_post: 315.0
+  alpha_slow_pre: 0.921
+  csa_mhc1_pre: 5065.23
+  csa_mhc1_post: 4936.23
+  csa_mhc2_pre: 7171.28
+  csa_mhc2_post: 8522.39
+- id: 30
+  sex: F
+  mass_kg: 55.6
+  lbm_kg: 38.6
+  vo2max_ml: 2318
+  vo2max_kg: 41.7
+  lbm_legs_pre: 12.7
+  lbm_legs_post: 13.1
+  lp_1rm_pre: 137.5
+  lp_1rm_post: 180.0
+  alpha_slow_pre: 0.446
+  csa_mhc1_pre: 4094.21
+  csa_mhc1_post: 4842.51
+  csa_mhc2_pre: 2885.74
+  csa_mhc2_post: 3205.5
+- id: 31
+  sex: M
+  mass_kg: 73.7
+  lbm_kg: 57.4
+  vo2max_ml: 3925
+  vo2max_kg: 53.3
+  lbm_legs_pre: 20.2
+  lbm_legs_post: 20.3
+  lp_1rm_pre: 222.5
+  lp_1rm_post: 372.5
+  alpha_slow_pre: 0.435
+  csa_mhc1_pre: 5180.13
+  csa_mhc1_post: 5784.92
+  csa_mhc2_pre: 4854.29
+  csa_mhc2_post: 5734.08
+parameters:
+  mhc1_slow_csa_8wk_fold:
+    model_params:
+    - 'Individual(Moesgaard2026_n23): M_legs_Slow_A_CSA_8wk_fold'
+    description: Mean per-individual predicted Type I (MHC-I / Slow) fiber CSA fold
+      change across all 23 biopsied subjects (observed individual mean = 1.148 +/-
+      0.043)
+    reported_value: 1.148
+    reported_se: 0.043
+    unit: fold_change
+    confidence_interval:
+    - 1.08
+    - 1.24
+  mhc2_fast_csa_8wk_fold:
+    model_params:
+    - 'Individual(Moesgaard2026_n23): M_legs_Fast_A_CSA_8wk_fold'
+    description: Mean per-individual predicted Type II (MHC-II / Fast) fiber CSA fold
+      change across all 23 biopsied subjects (observed individual mean = 1.245 +/-
+      0.052)
+    reported_value: 1.245
+    reported_se: 0.052
+    unit: fold_change
+    confidence_interval:
+    - 1.14
+    - 1.34
+structural_constraints:
+- id: moesgaard_2026_fast_over_slow_hypertrophy_and_smaller_baseline_fiber_gain
+  rule: Across all 23 biopsied individuals in Moesgaard et al. (2026), 8 weeks of
+    heavy resistance training produces greater relative hypertrophy in Type II (Fast)
+    fibers than Type I (Slow) fibers, and individuals with smaller baseline fiber
+    CSA achieve larger relative % hypertrophy (r < -0.90)
+  criterion: mean(Fast_CSA_fold) > mean(Slow_CSA_fold) + 0.03 and r(Pre_MHC2_CSA,
+    Fast_CSA_fold) < -0.90
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 45.04
+  sd: 5.15
+  n: 24
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 47.94
+  sd: 3.26
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 42.14
+  sd: 5.14
+  n: 12
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: alpha_slow_vl
+  unit: fraction
+  mean: 0.536
+  sd: 0.169
+  n: 24
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: vl_biopsy
+- param: alpha_slow_vl
+  unit: fraction
+  mean: 0.512
+  sd: 0.193
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: vl_biopsy
+- param: alpha_slow_vl
+  unit: fraction
+  mean: 0.561
+  sd: 0.144
+  n: 12
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: untrained
+    condition: vl_biopsy
+- param: csa_mhc1_um2
+  unit: um^2
+  mean: 4406.3
+  sd: 886.7
+  n: 23
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: csa_mhc1_um2
+  unit: um^2
+  mean: 4501.6
+  sd: 912.1
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: csa_mhc1_um2
+  unit: um^2
+  mean: 4302.5
+  sd: 889.8
+  n: 11
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: csa_mhc2_um2
+  unit: um^2
+  mean: 4433.2
+  sd: 1495.1
+  n: 23
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: csa_mhc2_um2
+  unit: um^2
+  mean: 5212.5
+  sd: 1605.1
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: csa_mhc2_um2
+  unit: um^2
+  mean: 3582.9
+  sd: 748.3
+  n: 11
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: vl_ihc
+- param: lbm_legs_kg
+  unit: kg
+  mean: 17.7
+  sd: 3.42
+  n: 24
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: lbm_legs_kg
+  unit: kg
+  mean: 20.6
+  sd: 2.17
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: lbm_legs_kg
+  unit: kg
+  mean: 14.8
+  sd: 1.2
+  n: 12
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: lp_1rm_kg
+  unit: kg
+  mean: 156.25
+  sd: 60.24
+  n: 24
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: leg_press
+- param: lp_1rm_kg
+  unit: kg
+  mean: 194.17
+  sd: 61.64
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: leg_press
+- param: lp_1rm_kg
+  unit: kg
+  mean: 118.33
+  sd: 25.5
+  n: 12
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: leg_press
+- param: lean_mass_kg
+  unit: kg
+  mean: 50.22
+  sd: 8.99
+  n: 24
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: lean_mass_kg
+  unit: kg
+  mean: 57.88
+  sd: 5.73
+  n: 12
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: lean_mass_kg
+  unit: kg
+  mean: 42.56
+  sd: 2.81
+  n: 12
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa

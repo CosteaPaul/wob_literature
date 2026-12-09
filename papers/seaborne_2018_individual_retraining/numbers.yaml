@@ -1,0 +1,221 @@
+paper_id: seaborne_2018_individual_retraining
+title: Methylome of human skeletal muscle after acute & chronic resistance exercise
+  training, detraining & retraining
+authors: Seaborne RA, Strauss J, Cocks M, Shepherd S, O'Brien TD, van Someren KA,
+  Bell PG, Murgatroyd C, Morton JP, Stewart CE, Sharples AP
+year: 2018
+journal: Scientific Data, 5, 180213
+doi: 10.1038/sdata.2018.213
+pmid: '30375987'
+url: https://doi.org/10.1038/sdata.2018.213
+human_verified: true
+study_quality:
+  confidence: trash
+  caveat: 'TRASH / NON-BLOCKING: Data descriptor with no Results section; 4 of 8 subjects
+    (P2, P6, P7, P8) showed zero or negative quadriceps torque change after 7 wk resistance
+    training, P8 dropped out, and ''hypertrophy/atrophy'' relies solely on regional
+    DXA lean mass (~3.5% 95% measurement error) without fiber CSA histology.'
+cohort_baseline:
+  category: individual_reported
+  notes: All 8 participants (Participants 1-8) are initialized with their own baseline
+    lower-limb lean mass and quadriceps isometric torque from Table 2 of Seaborne
+    et al. (2018).
+  overrides: {}
+training_program:
+  name: Seaborne et al. (2018) 21-wk Resistance Loading (7 wk) -> Detraining (7 wk)
+    -> Retraining (7 wk)
+  phases:
+  - name: 7-wk Resistance Loading (3d/wk)
+    weeks: 7.0
+    modality: rest
+    aerobic_sessions_per_week: 0.0
+    aerobic_intensity: 0.0
+    resistance_load:
+      legs: 0.8
+    resistance_sets_norm:
+      legs: 0.72
+  - name: 7-wk Exercise Cessation / Unloading
+    weeks: 7.0
+    modality: rest
+    aerobic_sessions_per_week: 0.0
+    aerobic_intensity: 0.0
+    resistance_load:
+      legs: 0.0
+    resistance_sets_norm:
+      legs: 0.0
+  - name: 7-wk Resistance Reloading (3d/wk)
+    weeks: 7.0
+    modality: rest
+    aerobic_sessions_per_week: 0.0
+    aerobic_intensity: 0.0
+    resistance_load:
+      legs: 0.85
+    resistance_sets_norm:
+      legs: 0.88
+individual_participants:
+- id: Participant 1
+  age: 39
+  height_cm: 175.0
+  mass_kg: 72.8
+  lbm_base: 17.21
+  lbm_train: 18.77
+  lbm_detrain: 17.62
+  lbm_retrain: 19.55
+  ivc_base: 223.4
+  ivc_train: 245.2
+  ivc_detrain: 217.6
+  ivc_retrain: 257.6
+- id: Participant 2
+  age: 19
+  height_cm: 182.2
+  mass_kg: 72.2
+  lbm_base: 20.28
+  lbm_train: 22.5
+  lbm_detrain: 21.2
+  lbm_retrain: 23.91
+  ivc_base: 336.9
+  ivc_train: 352.6
+  ivc_detrain: 327.3
+  ivc_retrain: 399.1
+- id: Participant 3
+  age: 29
+  height_cm: 177.2
+  mass_kg: 78.6
+  lbm_base: 20.0
+  lbm_train: 21.0
+  lbm_detrain: 19.88
+  lbm_retrain: 21.81
+  ivc_base: 274.2
+  ivc_train: 344.1
+  ivc_detrain: 319.2
+  ivc_retrain: 370.3
+- id: Participant 4
+  age: 27
+  height_cm: 196.0
+  mass_kg: 117.8
+  lbm_base: 24.14
+  lbm_train: 25.6
+  lbm_detrain: 24.48
+  lbm_retrain: 26.0
+  ivc_base: 390.0
+  ivc_train: 439.3
+  ivc_detrain: 364.3
+  ivc_retrain: 452.6
+- id: Participant 5
+  age: 32
+  height_cm: 176.4
+  mass_kg: 79.0
+  lbm_base: 19.54
+  lbm_train: 20.77
+  lbm_detrain: 20.31
+  lbm_retrain: 21.95
+  ivc_base: 304.6
+  ivc_train: 345.9
+  ivc_detrain: 349.2
+  ivc_retrain: 380.5
+- id: Participant 6
+  age: 30
+  height_cm: 174.4
+  mass_kg: 74.0
+  lbm_base: 19.52
+  lbm_train: 20.48
+  lbm_detrain: 19.93
+  lbm_retrain: 22.31
+  ivc_base: 310.6
+  ivc_train: 320.2
+  ivc_detrain: 315.7
+  ivc_retrain: 332.5
+- id: Participant 7
+  age: 23
+  height_cm: 172.0
+  mass_kg: 68.0
+  lbm_base: 15.58
+  lbm_train: 16.12
+  lbm_detrain: 15.47
+  lbm_retrain: 17.43
+  ivc_base: 233.3
+  ivc_train: 224.2
+  ivc_detrain: 219.8
+  ivc_retrain: 254.4
+- id: Participant 8
+  age: 32
+  height_cm: 171.5
+  mass_kg: 97.8
+  lbm_base: 16.94
+  lbm_train: 18.64
+  lbm_detrain: 17.52
+  lbm_retrain: null
+  ivc_base: 244.7
+  ivc_train: 224.5
+  ivc_detrain: 198.8
+  ivc_retrain: null
+parameters:
+  loading_7wk_leg_mass_fold:
+    model_params:
+    - 'Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_train_fold'
+    description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
+      7 wk resistance loading (observed individual mean across n=8: 1.069 +/- 0.010)'
+    reported_value: 1.069
+    reported_se: 0.015
+    unit: fold_change
+    confidence_interval:
+    - 1.04
+    - 1.11
+  unloading_7wk_detrain_leg_mass_fold:
+    model_params:
+    - 'Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_detrain_fold'
+    description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
+      7 wk detraining/unloading (observed individual mean across n=8: 1.021 +/- 0.006
+      above baseline)'
+    reported_value: 1.021
+    reported_se: 0.015
+    unit: fold_change
+    confidence_interval:
+    - 1.0
+    - 1.08
+  reloading_7wk_retrain_leg_mass_fold:
+    model_params:
+    - 'Individual(Seaborne2018_n7): M_legs_A_CSA_7wk_retrain_fold'
+    description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
+      7 wk retraining/reloading (observed individual mean across n=7: 1.124 +/- 0.012
+      above baseline)'
+    reported_value: 1.124
+    reported_se: 0.02
+    unit: fold_change
+    confidence_interval:
+    - 1.08
+    - 1.17
+structural_constraints:
+- id: seaborne_2018_every_individual_loading_unloading_reloading_sawtooth
+  rule: For every single individual participant in Seaborne et al. (2018), leg muscle
+    CSA increases after 7 wk training (Train > Base), partially regresses toward baseline
+    during 7 wk detraining (Base < Detrain < Train), and reaches a higher peak after
+    7 wk retraining (Retrain > Train)
+  criterion: 'For all i in 1..7: Base_i < Detrain_i < Train_i < Retrain_i'
+observations:
+- param: lbm_legs_kg
+  unit: kg
+  mean: 19.15
+  sd: 2.63
+  n: 8
+  stratum:
+    sex: M
+    age_range:
+    - 19
+    - 39
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: dxa
+- param: quad_ivc_nm
+  unit: Nm
+  mean: 289.7
+  sd: 57.1
+  n: 8
+  stratum:
+    sex: M
+    age_range:
+    - 19
+    - 39
+    age_group: young_adult
+    fitness_cohort: untrained
+    condition: isometric_quad

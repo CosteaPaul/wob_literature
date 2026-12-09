@@ -1,0 +1,52 @@
+paper_id: schytz_2024_cristae_invariance
+title: "Skeletal muscle mitochondria demonstrate similar respiration per cristae surface area independent of training status and sex in healthy humans"
+authors: "Schytz CT, Ortenblad N, Lundby AM, Jacobs RA, Nielsen J, Lundby C"
+year: 2024
+journal: "The Journal of Physiology, 602(1), 129-151"
+doi: "10.1113/jp285091"
+pmid: "38051639"
+url: "https://doi.org/10.1113/jp285091"
+human_verified: false
+cohort_baseline:
+  category: "elite"
+  notes: "Cross-sectional human biopsy comparison across untrained (UT), recreationally active (RA), trained runners (RUN), and elite XC skiers (XC); zero category overrides needed."
+  overrides: {}
+
+training_program:
+  name: "Reference 6-wk Recreational Threshold Cycling Probe (5x30 min/wk)"
+  phases:
+    - name: "6-wk Threshold Cycling"
+      weeks: 6.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 5.0
+      aerobic_duration_min: 30.0
+      aerobic_intensity: 0.78
+      progressive_overload: true
+
+parameters:
+  recreationally_active_vs_untrained_mito_fold:
+    model_params: ["Cohort(recreationally_active): V_mito"]
+    description: "Recreationally active (RA) vs untrained (UT) baseline mitochondrial volume / OXPHOS capacity ratio"
+    reported_value: 1.18
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.08, 1.30]
+  trained_vs_untrained_mito_fold:
+    model_params: ["Cohort(trained): V_mito"]
+    description: "Trained runner (RUN) vs untrained (UT) baseline mitochondrial volume density ratio"
+    reported_value: 1.45
+    reported_se: 0.12
+    unit: "fold_change"
+    confidence_interval: [1.30, 1.65]
+  elite_xc_vs_untrained_mito_fold:
+    model_params: ["Cohort(elite): V_mito"]
+    description: "Elite cross-country skier / endurance athlete vs untrained (UT) baseline mitochondrial volume density ratio"
+    reported_value: 1.68
+    reported_se: 0.15
+    unit: "fold_change"
+    confidence_interval: [1.50, 1.90]
+
+structural_constraints:
+  - id: human_cohort_mitochondrial_hierarchy_and_elite_saturation
+    rule: "Across human training statuses (UT < RA < Trained < Elite), baseline mitochondrial density strictly increases while intrinsic v_mito_unit remains invariant, and applying a standard 6-wk recreational protocol (5x30 min) to an Elite athlete produces <= 0% gain (detraining) vs >= +35% in Untrained"
+    criterion: "UT < RA < Trained < Elite and Elite_6wk_gain <= 1.00 and UT_6wk_gain >= 1.35"

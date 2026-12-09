@@ -1,0 +1,37 @@
+paper_id: vancutsem_2019_endurance_athletes
+title: Subjective thermal strain impairs endurance performance in a temperate environment
+authors: Van Cutsem J, Roelands B, De Pauw K, Meeusen R, Marcora S
+year: 2019
+journal: Physiology & Behavior, 202, 36-44
+doi: 10.1016/j.physbeh.2019.01.011
+pmid: '30658064'
+url: https://doi.org/10.1016/j.physbeh.2019.01.011
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by vancutsem_2019_endurance_athletes
+      (61.0 +/- 6.0 mL/kg/min, n=12)
+    reported_value: 61.0
+    reported_se: 1.732
+    unit: mL/kg/min
+    confidence_interval:
+    - 43.0
+    - 79.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 61.0
+  sd: 6.0
+  n: 12
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: thermal strain during TTE test'

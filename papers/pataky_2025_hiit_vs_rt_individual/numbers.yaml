@@ -1,0 +1,520 @@
+paper_id: pataky_2025_hiit_vs_rt_individual
+title: Aerobic and resistance exercise-regulated phosphoproteome and acetylproteome
+  modifications in human skeletal muscle
+authors: Pataky MW, Heppelmann CJ, Sevits KJ, Asokan AK, Kumar AP, Klaus KA, Dasari
+  S, Kunz HE, Strub MD, Robinson MM, Coon JJ, Lanza IR, Adams CM, Nair KS
+year: 2025
+journal: Nature Communications, 16, 4832
+doi: 10.1038/s41467-025-60049-0
+pmid: '40419489'
+url: https://doi.org/10.1038/s41467-025-60049-0
+human_verified: true
+study_quality:
+  confidence: low
+  caveat: 'Questionable group labels in Source Data: HIIT 7 (+60.5% 1RM leg press,
+    -0.5% VO2peak, +3.8% lean mass) and RT 1 / RT 5 (+253% and +84% State 3 respiration,
+    +12-13% VO2peak) exhibit classic label-swap / contamination signatures and are
+    excluded as questionable.'
+cohort_baseline:
+  category: individual_reported
+  notes: Each of the 14 participants (HIIT 1-7, RT 1-7) is initialized directly from
+    their own baseline VO2peak and State 3 mitochondrial respiration reported in Source
+    Data (MOESM4_ESM.xlsx).
+  overrides: {}
+training_programs:
+  HIIT_12wk:
+    name: Pataky et al. (2025) / Robinson et al. (2017) 12-wk HIIT Protocol (3x/wk
+      4x4 min >90% VO2peak + 2x/wk 45 min 70% VO2peak)
+    phases:
+    - name: 12-wk Supervised HIIT
+      weeks: 12.0
+      modality: cycling
+      aerobic_sessions_per_week: 4.5
+      aerobic_duration_min: 30.0
+      aerobic_intensity: 0.72
+      progressive_overload: true
+  RT_12wk:
+    name: Pataky et al. (2025) / Robinson et al. (2017) 12-wk Heavy Resistance Protocol
+      (4 sessions/wk, 4 sets of 8-12 RM)
+    phases:
+    - name: 12-wk Supervised Resistance Training
+      weeks: 12.0
+      modality: rest
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+      resistance_load:
+        legs: 0.82
+        lower_back: 0.75
+        upper_back: 0.78
+        arms: 0.78
+      resistance_sets_norm:
+        legs: 0.9
+        lower_back: 0.7
+        upper_back: 0.8
+        arms: 0.8
+individual_participants:
+- id: HIIT 1
+  group: HIIT
+  sex: F
+  age_yr: 21.6
+  height_cm: 165.4
+  mass_kg: 57.9
+  vo2peak_pre: 31.019
+  vo2peak_post: 35.026
+  state3_resp_pre: 431.563
+  state3_resp_post: 805.619
+  mito_density_pct_pre: 0.76
+  mito_density_pct_post: 1.197
+  leg_press_1rm_pre: 12.342
+  leg_press_1rm_post: 14.114
+  lean_mass_kg_pre: 39.161
+  lean_mass_kg_post: 38.919
+- id: HIIT 2
+  group: HIIT
+  sex: M
+  age_yr: 20.4
+  height_cm: 175.3
+  mass_kg: 79.2
+  vo2peak_pre: 38.864
+  vo2peak_post: 43.729
+  state3_resp_pre: 494.964
+  state3_resp_post: 832.65
+  mito_density_pct_pre: null
+  mito_density_pct_post: null
+  leg_press_1rm_pre: 13.417
+  leg_press_1rm_post: 14.557
+  lean_mass_kg_pre: 53.483
+  lean_mass_kg_post: 53.352
+- id: HIIT 3
+  group: HIIT
+  sex: F
+  age_yr: 20.9
+  height_cm: 166.7
+  mass_kg: 73.5
+  vo2peak_pre: 29.673
+  vo2peak_post: 32.524
+  state3_resp_pre: 604.112
+  state3_resp_post: 617.243
+  mito_density_pct_pre: 0.176
+  mito_density_pct_post: 0.307
+  leg_press_1rm_pre: 11.113
+  leg_press_1rm_post: 13.183
+  lean_mass_kg_pre: 41.179
+  lean_mass_kg_post: 42.427
+- id: HIIT 4
+  group: HIIT
+  sex: M
+  age_yr: 20.3
+  height_cm: 183.5
+  mass_kg: 68.6
+  vo2peak_pre: 42.959
+  vo2peak_post: 53.437
+  state3_resp_pre: 643.944
+  state3_resp_post: 1025.737
+  mito_density_pct_pre: 0.163
+  mito_density_pct_post: 0.3
+  leg_press_1rm_pre: 15.845
+  leg_press_1rm_post: 14.552
+  lean_mass_kg_pre: 54.051
+  lean_mass_kg_post: 52.99
+- id: HIIT 5
+  group: HIIT
+  sex: M
+  age_yr: 20.8
+  height_cm: 181.2
+  mass_kg: 87.4
+  vo2peak_pre: 29.989
+  vo2peak_post: 43.581
+  state3_resp_pre: null
+  state3_resp_post: null
+  mito_density_pct_pre: null
+  mito_density_pct_post: null
+  leg_press_1rm_pre: 17.809
+  leg_press_1rm_post: 19.691
+  lean_mass_kg_pre: 57.625
+  lean_mass_kg_post: 59.884
+- id: HIIT 6
+  group: HIIT
+  sex: M
+  age_yr: 29.0
+  height_cm: 182.3
+  mass_kg: 91.2
+  vo2peak_pre: 31.491
+  vo2peak_post: 38.933
+  state3_resp_pre: 718.345
+  state3_resp_post: 1143.575
+  mito_density_pct_pre: 0.267
+  mito_density_pct_post: 0.41
+  leg_press_1rm_pre: 20.882
+  leg_press_1rm_post: 22.709
+  lean_mass_kg_pre: 60.193
+  lean_mass_kg_post: 59.567
+- id: HIIT 7
+  group: HIIT
+  sex: F
+  age_yr: 30.0
+  height_cm: 165.4
+  mass_kg: 64.3
+  vo2peak_pre: 32.774
+  vo2peak_post: 32.622
+  state3_resp_pre: 716.385
+  state3_resp_post: 902.461
+  mito_density_pct_pre: 0.248
+  mito_density_pct_post: 0.494
+  leg_press_1rm_pre: 14.138
+  leg_press_1rm_post: 22.689
+  lean_mass_kg_pre: 41.022
+  lean_mass_kg_post: 42.58
+  questionable: true
+  questionable_reason: 'Suspected group label swap or protocol contamination: assigned
+    to HIIT cycling yet showed -0.5% VO2peak change alongside +60.5% 1RM leg press
+    gain (14.14 -> 22.69 lb/kg FFM, highest strength gain in entire cohort) and +3.8%
+    lean mass gain.'
+- id: RT 1
+  group: RT
+  sex: M
+  age_yr: 22.6
+  height_cm: 184.5
+  mass_kg: 97.8
+  vo2peak_pre: 21.119
+  vo2peak_post: 23.682
+  state3_resp_pre: 207.368
+  state3_resp_post: 732.056
+  mito_density_pct_pre: 0.76
+  mito_density_pct_post: 0.664
+  leg_press_1rm_pre: 15.256
+  leg_press_1rm_post: 17.034
+  lean_mass_kg_pre: 60.342
+  lean_mass_kg_post: 62.635
+  questionable: true
+  questionable_reason: 'Suspected label swap or biopsy artifact: assigned to Resistance
+    Training yet State 3 mitochondrial respiration increased +253% (207.4 -> 732.1)
+    and VO2peak rose +12.1%, while TEM mitochondrial density decreased (0.760% ->
+    0.664%) and 1RM leg press rose only +11.7%.'
+- id: RT 2
+  group: RT
+  sex: F
+  age_yr: 28.0
+  height_cm: 180.8
+  mass_kg: 80.7
+  vo2peak_pre: 29.294
+  vo2peak_post: 30.404
+  state3_resp_pre: 390.714
+  state3_resp_post: 303.169
+  mito_density_pct_pre: null
+  mito_density_pct_post: null
+  leg_press_1rm_pre: 9.469
+  leg_press_1rm_post: 15.081
+  lean_mass_kg_pre: 51.073
+  lean_mass_kg_post: 54.691
+- id: RT 3
+  group: RT
+  sex: M
+  age_yr: 22.9
+  height_cm: 191.7
+  mass_kg: 81.8
+  vo2peak_pre: 42.922
+  vo2peak_post: 41.634
+  state3_resp_pre: 441.853
+  state3_resp_post: 374.384
+  mito_density_pct_pre: 0.198
+  mito_density_pct_post: 0.282
+  leg_press_1rm_pre: 13.374
+  leg_press_1rm_post: 17.186
+  lean_mass_kg_pre: 64.105
+  lean_mass_kg_post: 65.606
+- id: RT 4
+  group: RT
+  sex: F
+  age_yr: 20.5
+  height_cm: 157.0
+  mass_kg: 56.0
+  vo2peak_pre: 32.0
+  vo2peak_post: 30.018
+  state3_resp_pre: 479.746
+  state3_resp_post: 651.18
+  mito_density_pct_pre: 0.325
+  mito_density_pct_post: 0.354
+  leg_press_1rm_pre: 13.557
+  leg_press_1rm_post: 19.421
+  lean_mass_kg_pre: 36.401
+  lean_mass_kg_post: 37.219
+- id: RT 5
+  group: RT
+  sex: M
+  age_yr: 26.0
+  height_cm: 196.9
+  mass_kg: 90.4
+  vo2peak_pre: 39.945
+  vo2peak_post: 45.187
+  state3_resp_pre: 495.078
+  state3_resp_post: 912.648
+  mito_density_pct_pre: 0.376
+  mito_density_pct_post: 0.38
+  leg_press_1rm_pre: 13.033
+  leg_press_1rm_post: 15.31
+  lean_mass_kg_pre: 69.241
+  lean_mass_kg_post: 71.393
+  questionable: true
+  questionable_reason: 'Suspected group label swap: assigned to Resistance Training
+    yet VO2peak rose +13.1% (39.95 -> 45.19) and State 3 respiration rose +84.3% (495.1
+    -> 912.6, matching HIIT), while 1RM leg press rose only +17.5%.'
+- id: RT 6
+  group: RT
+  sex: F
+  age_yr: 29.0
+  height_cm: 157.1
+  mass_kg: 60.0
+  vo2peak_pre: 31.05
+  vo2peak_post: 33.67
+  state3_resp_pre: 555.744
+  state3_resp_post: 590.574
+  mito_density_pct_pre: null
+  mito_density_pct_post: null
+  leg_press_1rm_pre: 18.164
+  leg_press_1rm_post: 23.579
+  lean_mass_kg_pre: 38.256
+  lean_mass_kg_post: 38.975
+- id: RT 7
+  group: RT
+  sex: M
+  age_yr: 20.3
+  height_cm: 176.3
+  mass_kg: 74.5
+  vo2peak_pre: 46.282
+  vo2peak_post: 45.149
+  state3_resp_pre: 822.914
+  state3_resp_post: 697.297
+  mito_density_pct_pre: 0.382
+  mito_density_pct_post: 0.284
+  leg_press_1rm_pre: 17.823
+  leg_press_1rm_post: 22.342
+  lean_mass_kg_pre: 56.977
+  lean_mass_kg_post: 59.817
+parameters:
+  hiit_individual_mito_fold_12wk:
+    model_params:
+    - 'Individual(Pataky2025_HIIT_n7): legs_Vv_mito_12wk_fold'
+    description: Mean per-individual predicted mitochondrial capacity fold change
+      across HIIT 1-7 initialized at each participant's baseline State 3 respiration
+      (observed State 3 fold = 1.50 +/- 0.12, TEM MitoVD fold = 1.73 +/- 0.08)
+    reported_value: 1.52
+    reported_se: 0.1
+    unit: fold_change
+    confidence_interval:
+    - 1.32
+    - 1.75
+  hiit_individual_vo2peak_fold_12wk:
+    model_params:
+    - 'Individual(Pataky2025_HIIT_n7): VO2_max_scale_12wk_fold'
+    description: Mean per-individual predicted VO2peak fold change across HIIT 1-7
+      initialized at each participant's Pre VO2peak (observed individual fold = 1.183
+      +/- 0.055)
+    reported_value: 1.183
+    reported_se: 0.055
+    unit: fold_change
+    confidence_interval:
+    - 1.1
+    - 1.28
+  rt_individual_csa_fold_12wk:
+    model_params:
+    - 'Individual(Pataky2025_RT_n5): M_legs_A_CSA_total_12wk_fold'
+    description: Mean per-individual predicted leg myofibrillar hypertrophy across
+      clean RT cohort (n=5) after 12 wk heavy resistance (fiber CSA +14-18%)
+    reported_value: 1.15
+    reported_se: 0.05
+    unit: fold_change
+    confidence_interval:
+    - 1.08
+    - 1.24
+  rt_individual_1rm_strength_fold_12wk:
+    model_params:
+    - 'Individual(Pataky2025_RT_n5): legs_Strength_1RM_12wk_fold'
+    description: Mean per-individual predicted 1RM leg press strength fold change
+      (combining M_legs_A_CSA_total hypertrophy and Neural_drive motor recruitment)
+      across clean RT cohort (observed 1RM/FFM fold = 1.372 +/- 0.063)
+    reported_value: 1.372
+    reported_se: 0.063
+    unit: fold_change
+    confidence_interval:
+    - 1.24
+    - 1.5
+  rt_individual_ffm_fold_12wk:
+    model_params:
+    - 'Individual(Pataky2025_RT_n5): WholeBody_FFM_scale_12wk_fold'
+    description: Mean per-individual predicted whole-body DXA fat-free mass (lean
+      mass) fold change across clean RT cohort (observed FFM fold = 1.037 +/- 0.010,
+      +3.7%)
+    reported_value: 1.037
+    reported_se: 0.01
+    unit: fold_change
+    confidence_interval:
+    - 1.015
+    - 1.06
+structural_constraints:
+- id: pataky_2025_individual_baseline_inverse_gain_and_modality_divergence
+  rule: Initializing each of the 14 participants (HIIT 1-7, RT 1-7) at their own Pre-training
+    baseline reproduces (1) negative correlation between baseline State 3 respiration
+    and % mitochondrial gain in HIIT (lower baseline -> larger relative gain), and
+    (2) divergent adaptation where HIIT expands mitochondrial density (+40-60%) with
+    0% hypertrophy while RT expands myofibrillar CSA (+14-18%) and dilutes mitochondrial
+    density (< 1.0x)
+  criterion: r(Pre_State3, HIIT_mito_fold) < -0.90 and mean(HIIT_mito_fold) >= 1.35
+    and mean(RT_CSA_fold) >= 1.10 and mean(RT_Vv_mito_fold) < 0.92
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 35.05
+  sd: 6.32
+  n: 11
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: sedentary
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 38.75
+  sd: 6.65
+  n: 6
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: sedentary
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 30.61
+  sd: 1.11
+  n: 5
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: sedentary
+    condition: pretraining_cycling
+    age_group: young_adult
+- param: state3_resp
+  unit: pmol/s/mg
+  mean: 558.39
+  sd: 138.63
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: oroboros_vl
+- param: state3_resp
+  unit: pmol/s/mg
+  mean: 624.4
+  sd: 157.08
+  n: 5
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: oroboros_vl
+- param: state3_resp
+  unit: pmol/s/mg
+  mean: 492.38
+  sd: 87.6
+  n: 5
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: oroboros_vl
+- param: leg_press_1rm_rel
+  unit: lb/kg_ffm
+  mean: 14.89
+  sd: 3.48
+  n: 11
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: leg_press
+- param: leg_press_1rm_rel
+  unit: lb/kg_ffm
+  mean: 16.53
+  sd: 2.91
+  n: 6
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: leg_press
+- param: leg_press_1rm_rel
+  unit: lb/kg_ffm
+  mean: 12.93
+  sd: 3.29
+  n: 5
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: leg_press
+- param: lean_mass_kg
+  unit: kg
+  mean: 50.23
+  sd: 9.78
+  n: 11
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: dxa
+- param: lean_mass_kg
+  unit: kg
+  mean: 57.74
+  sd: 3.97
+  n: 6
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: dxa
+- param: lean_mass_kg
+  unit: kg
+  mean: 41.21
+  sd: 5.77
+  n: 5
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: dxa

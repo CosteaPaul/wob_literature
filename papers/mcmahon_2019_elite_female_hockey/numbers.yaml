@@ -1,0 +1,39 @@
+paper_id: mcmahon_2019_elite_female_hockey
+title: Changes in Player Activity Profiles After the 2015 FIH Rule Changes in Elite
+  Women's Hockey
+authors: McMahon GE, Kennedy RA
+year: 2019
+journal: Journal of Strength and Conditioning Research, 33(11), 3114-3122
+doi: 10.1519/JSC.0000000000002405
+pmid: '31644517'
+url: https://doi.org/10.1519/JSC.0000000000002405
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, elite)
+    description: Age-stratified VO2max_rel prior anchored by mcmahon_2019_elite_female_hockey
+      (57.5 +/- 6.0 mL/kg/min, n=19)
+    reported_value: 57.5
+    reported_se: 1.376
+    unit: mL/kg/min
+    confidence_interval:
+    - 39.5
+    - 75.5
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 57.5
+  sd: 6.0
+  n: 19
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 32
+    age_group: young_adult
+    fitness_cohort: elite
+    condition: baseline
+intervention_status: not_modelable
+intervention_reason: 'observational_match_analysis: GPS match activity profiles across
+  rule changes'

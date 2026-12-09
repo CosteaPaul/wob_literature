@@ -1,0 +1,38 @@
+paper_id: jones_2020_recreational_hiit
+title: Affective responses to high-intensity interval training with continuous and
+  respite music
+authors: Jones L, Stork MJ, Oliver LS
+year: 2020
+journal: Journal of Sports Sciences, 38(24), 2803-2810
+doi: 10.1080/02640414.2020.1801324
+pmid: '32776861'
+url: https://doi.org/10.1080/02640414.2020.1801324
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, all, recreationally_active)
+    description: Stratum-pooled VO2max_rel prior anchored by jones_2020_recreational_hiit
+      (38.82 +/- 10.73 mL/kg/min, n=18)
+    reported_value: 38.82
+    reported_se: 2.529
+    unit: mL/kg/min
+    confidence_interval:
+    - 20.8
+    - 56.8
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 38.82
+  sd: 10.73
+  n: 18
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: recreationally_active
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'acute_crossover: affective responses to HIIT with music'

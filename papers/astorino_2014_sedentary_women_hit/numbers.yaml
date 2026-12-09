@@ -1,0 +1,52 @@
+paper_id: astorino_2014_sedentary_women_hit
+title: 'Individual responses to completion of short-term and chronic interval training:
+  a retrospective study'
+authors: Astorino TA, Schubert MM
+year: 2014
+journal: PLoS One, 9(5), e97638
+doi: 10.1371/journal.pone.0097638
+pmid: '24847797'
+url: https://doi.org/10.1371/journal.pone.0097638
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, F, young_adult, sedentary)
+    description: Age-stratified VO2max_rel prior anchored by astorino_2014_sedentary_women_hit
+      (30.0 +/- 4.9 mL/kg/min, n=20)
+    reported_value: 30.0
+    reported_se: 1.096
+    unit: mL/kg/min
+    confidence_interval:
+    - 12.0
+    - 48.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 30.0
+  sd: 4.9
+  n: 20
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: sedentary
+    condition: cycling
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 42.8
+  sd: 4.8
+  n: 20
+  stratum:
+    sex: all
+    age_range:
+    - 18
+    - 35
+    age_group: young_adult
+    fitness_cohort: recreationally_active
+    condition: cycling
+intervention_status: not_modelable
+intervention_reason: 'retrospective_responder_analysis: reports responder % without
+  group post-training VO2max mean +/- SD'

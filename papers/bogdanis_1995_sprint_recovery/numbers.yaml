@@ -1,0 +1,56 @@
+paper_id: bogdanis_1995_sprint_recovery
+title: "Recovery of power output and muscle metabolites following 30 s of maximal sprint cycling in man"
+authors: "Bogdanis GC, Nevill ME, Boobis LH, Lakomy HK, Nevill AM"
+year: 1995
+journal: "The Journal of Physiology, 482(2), 467-480"
+doi: "10.1113/jphysiol.1995.sp020533"
+pmid: "7714837"
+url: "https://doi.org/10.1113/jphysiol.1995.sp020533"
+human_verified: false
+
+parameters:
+  v_mito_unit:
+    model_params: ["M_Slow_v_mito_unit", "M_Fast_v_mito_unit"]
+    description: "Maximal oxidative ATP synthesis rate per unit mitochondrion (constrains PCr recovery t_1/2 = 56.6 +/- 7.3 s)"
+    reported_value: 10.5
+    reported_se: 1.5
+    unit: "mM/min"
+    confidence_interval: [7.5, 14.5]
+  V_gly_max:
+    model_params: ["M_Slow_V_gly_max", "M_Fast_V_gly_max"]
+    description: "Maximal cytoplasmic glycolytic flux during supramaximal sprint"
+    reported_value: 22.0
+    reported_se: 4.0
+    unit: "mM/min"
+    confidence_interval: [14.0, 32.0]
+  Ki_lac_gly:
+    model_params: ["M_Slow_Ki_lac_gly", "M_Fast_Ki_lac_gly"]
+    description: "Intracellular lactate/H+ feedback inhibition constant on glycolysis (~119 mmol/kg dw ~ 25-30 mM cell water)"
+    reported_value: 26.0
+    reported_se: 3.0
+    unit: "mmol/L"
+    confidence_interval: [18.0, 34.0]
+  Ki_Pi:
+    model_params: ["M_Slow_Ki_Pi", "M_Fast_Ki_Pi"]
+    description: "Cytoplasmic inorganic phosphate cross-bridge force half-inhibition threshold above rest"
+    reported_value: 13.5
+    reported_se: 2.0
+    unit: "mmol/L"
+    confidence_interval: [9.0, 18.0]
+  Ki_H:
+    model_params: ["M_Slow_Ki_H", "M_Fast_Ki_H"]
+    description: "Cytoplasmic acidosis/lactate cross-bridge force half-inhibition threshold above rest"
+    reported_value: 9.0
+    reported_se: 2.0
+    unit: "mmol/L"
+    confidence_interval: [6.0, 15.0]
+
+protocol:
+  sprint_power_w: 450.0
+  sprint_duration_min: 0.75
+  rest_power_w: 10.0
+  rest_duration_min: 1.50
+  max_end_sprint_fast_pcr_frac: 0.50
+  min_end_sprint_fast_pi_mM: 15.0
+  min_fast_over_slow_pi_diff_mM: 5.0
+  pcr_recovery_frac_after_90s_ci: [0.50, 0.85]

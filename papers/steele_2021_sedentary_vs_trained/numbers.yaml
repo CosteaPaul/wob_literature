@@ -1,0 +1,52 @@
+paper_id: steele_2021_sedentary_vs_trained
+title: Fasting and postprandial trimethylamine N-oxide in sedentary and endurance-trained
+  males following a short-term high-fat diet
+authors: Steele CN, Baugh ME, Griffin LE, Neilson AP, Davy BM, Hulver MW, Davy KP
+year: 2021
+journal: Physiological Reports, 9(16), e14970
+doi: 10.14814/phy2.14970
+pmid: '34405585'
+url: https://doi.org/10.14814/phy2.14970
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, sedentary)
+    description: Stratum-pooled VO2max_rel prior anchored by steele_2021_sedentary_vs_trained
+      (39.9 +/- 6.0 mL/kg/min, n=17)
+    reported_value: 39.9
+    reported_se: 1.455
+    unit: mL/kg/min
+    confidence_interval:
+    - 21.9
+    - 57.9
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 39.9
+  sd: 6.0
+  n: 17
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: sedentary
+    condition: baseline
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 56.7
+  sd: 8.2
+  n: 7
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 40
+    fitness_cohort: endurance_trained
+    condition: baseline
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'diet_trial: 5-day high-fat diet TMAO response with no training
+  intervention'

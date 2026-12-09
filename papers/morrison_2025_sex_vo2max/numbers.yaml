@@ -1,0 +1,52 @@
+paper_id: morrison_2025_sex_vo2max
+title: Sex differences in ventricular-vascular interactions associated with aerobic
+  capacity
+authors: Morrison BN, Mittermaier PM, Lester GR, Bodner ME, Cote AT
+year: 2025
+journal: Echo Research and Practice, 12(1), 2
+doi: 10.1186/s44156-024-00066-9
+pmid: '39828701'
+url: https://doi.org/10.1186/s44156-024-00066-9
+human_verified: true
+parameters:
+  vo2max_rel_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, endurance_trained)
+    description: Stratum-pooled VO2max_rel prior anchored by morrison_2025_sex_vo2max
+      (54.0 +/- 6.0 mL/kg/min, n=42)
+    reported_value: 54.0
+    reported_se: 0.926
+    unit: mL/kg/min
+    confidence_interval:
+    - 36.0
+    - 72.0
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 54.0
+  sd: 6.0
+  n: 42
+  stratum:
+    sex: M
+    age_range:
+    - 20
+    - 50
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 50.0
+  sd: 7.0
+  n: 26
+  stratum:
+    sex: F
+    age_range:
+    - 20
+    - 50
+    fitness_cohort: endurance_trained
+    condition: cycling
+    age_group: young_adult
+intervention_status: not_modelable
+intervention_reason: 'cross_sectional: sex differences in resting echocardiography
+  and VO2max'

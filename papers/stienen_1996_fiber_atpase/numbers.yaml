@@ -1,0 +1,34 @@
+paper_id: stienen_1996_fiber_atpase
+title: "Myofibrillar ATPase activity in skinned human skeletal muscle fibres: fibre type and temperature dependence"
+authors: "Stienen GJ, Kiers JL, Bottinelli R, Reggiani C"
+year: 1996
+journal: "The Journal of Physiology, 493(2), 299-307"
+doi: "10.1113/jphysiol.1996.sp021384"
+pmid: "8782097"
+url: "https://doi.org/10.1113/jphysiol.1996.sp021384"
+human_verified: false
+
+parameters:
+  Slow_k_ATPase:
+    model_params: ["M_Slow_k_ATPase"]
+    description: "Type I (Slow) myosin cross-bridge ATPase turnover rate in vivo"
+    reported_value: 9.5
+    reported_se: 2.0
+    unit: "mM/min"
+    confidence_interval: [6.0, 15.0]
+  Fast_k_ATPase:
+    model_params: ["M_Fast_k_ATPase"]
+    description: "Type II (Fast) myosin cross-bridge ATPase turnover rate in vivo"
+    reported_value: 45.0
+    reported_se: 7.0
+    unit: "mM/min"
+    confidence_interval: [30.0, 60.0]
+  fast_to_slow_atpase_ratio:
+    model_params: ["M_Fast_k_ATPase / M_Slow_k_ATPase"]
+    numerator: "M_Fast_k_ATPase"
+    denominator: "M_Slow_k_ATPase"
+    description: "Ratio of Fast (Type II) to Slow (Type I) myofibrillar ATPase rate (0.41 / 0.10 = 4.1 +/- 0.7)"
+    reported_value: 4.1
+    reported_se: 0.7
+    unit: "dimensionless"
+    confidence_interval: [3.0, 5.5]

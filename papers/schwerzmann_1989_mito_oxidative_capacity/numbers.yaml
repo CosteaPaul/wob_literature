@@ -1,0 +1,24 @@
+paper_id: schwerzmann_1989_mito_oxidative_capacity
+title: "Oxidative capacity of muscle and mitochondria: correlation of physiological, biochemical, and morphometric characteristics"
+authors: "Schwerzmann K, Hoppeler H, Kayar SR, Weibel ER"
+year: 1989
+journal: "Proceedings of the National Academy of Sciences (PNAS), 86(5), 1583-1587"
+doi: "10.1073/pnas.86.5.1583"
+pmid: "2922400"
+url: "https://doi.org/10.1073/pnas.86.5.1583"
+human_verified: false
+
+parameters:
+  intrinsic_mito_unit_rate:
+    model_params: ["M_Slow_v_mito_unit", "M_Fast_v_mito_unit"]
+    description: "Intrinsic maximal ATP synthesis rate per unit mitochondrial volume (derived from 3.1-5.8 mL O2/min/mL mitochondria across slow soleus, fast gracilis, and conditioned muscle)"
+    reported_value: 10.5
+    reported_se: 1.5
+    unit: "mM/min"
+    confidence_interval: [7.5, 14.5]
+
+structural_constraints:
+  - id: intrinsic_mito_unit_invariance_across_all_muscles
+    rule: "Intrinsic mitochondrial kinetics (v_mito_unit, Km_ADP, Km_Pi) are strictly identical across Slow and Fast pools of all muscles (M, M_legs, M_lower_back, M_upper_back, M_arms), so muscle oxidative capacity is directly proportional to mitochondrial volume (N_mito)"
+    criterion: "max_spread == 0.0 across all 10 fiber pools"
+    tolerance: 0.0
