@@ -1,0 +1,150 @@
+paper_id: filipas_2022_pyramidal_vs_polarized
+title: Effects of 16 weeks of pyramidal and polarized training intensity distributions in well-trained endurance runners
+authors: Filipas L, Bonato M, Gallo G, Codella R
+year: 2022
+journal: Scandinavian Journal of Medicine & Science in Sports, 32(3), 498-511
+doi: 10.1111/sms.14101
+pmid: '34792817'
+pmcid: PMC9299127
+url: https://doi.org/10.1111/sms.14101
+human_verified: false
+cohort_baseline:
+  category: trained
+  notes: "60 well-trained male endurance runners analysed (n = 15 per arm; age 37 +/- 6 yr;
+    body mass 65 +/- 3 kg; baseline relative VO2peak 68 +/- 4 mL/kg/min -> VO2_max_scale 1.574;
+    5-km TT ~993 s; >5 sessions/wk, >2 yr experience, following 6-wk familiarization at 250-350 min/wk)."
+  overrides:
+    VO2_max_scale: 1.574
+model_discrepancy:
+  status: open
+  notes: "After introducing relative cardiac headroom (R = VO2_max_scale / VO2_max_basal), adaptation.ant
+    cuts the Filipas 2022 VO2max overshoot in half (+4.3% to +6.4% vs empirical +1.3% to +3.0%) and reproduces
+    both the POL second-half plateau (+0.7% vs 0.0%) and the PYR->POL second-half surge (+2.8% vs +2.7%).
+    Residual gap reflects (1) unknown cohort-level baseline trained reserve R0 after the 6-wk familiarization
+    block and (2) the small 0.3%-0.9% empirical edge of PYR->POL over constant POL (below SDC)."
+parameters:
+  pyr_vo2peak_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_VO2_max_scale_16wk'
+    description: Pyramidal (PYR) 16-wk relative VO2peak fold change (+1.3 +/- 2.2%, n=15, Table 5)
+    reported_value: 1.013
+    reported_se: 0.0057
+    unit: fold_change
+    confidence_interval:
+    - 1.001
+    - 1.025
+  pol_vo2peak_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_POL_VO2_max_scale_16wk'
+    description: Polarized (POL) 16-wk relative VO2peak fold change (+2.1 +/- 3.0%, n=15, Table 5)
+    reported_value: 1.021
+    reported_se: 0.0077
+    unit: fold_change
+    confidence_interval:
+    - 1.004
+    - 1.038
+  pyr_to_pol_vo2peak_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_POL_VO2_max_scale_16wk'
+    description: PYR->POL (Lydiard-like base-to-sharpening) 16-wk relative VO2peak fold change (+3.0 +/- 2.8%, n=15, Table 5)
+    reported_value: 1.030
+    reported_se: 0.0072
+    unit: fold_change
+    confidence_interval:
+    - 1.015
+    - 1.045
+  pol_to_pyr_vo2peak_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_POL_PYR_VO2_max_scale_16wk'
+    description: POL->PYR (reverse) 16-wk relative VO2peak fold change (+3.0 +/- 2.7%, n=15, Table 5)
+    reported_value: 1.030
+    reported_se: 0.0070
+    unit: fold_change
+    confidence_interval:
+    - 1.015
+    - 1.045
+  pol_vo2peak_mid_to_post_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_POL_VO2_max_scale_wk9_16'
+    description: Constant POL second-half (wk 9-16, mid->post) VO2peak fold change (0.0 +/- 1.3% plateau, Table 5)
+    reported_value: 1.000
+    reported_se: 0.0034
+    unit: fold_change
+    confidence_interval:
+    - 0.993
+    - 1.007
+  pyr_to_pol_vo2peak_mid_to_post_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_POL_VO2_max_scale_wk9_16'
+    description: PYR->POL second-half (wk 9-16, mid->post) VO2peak surge upon switching to POL (+2.7 +/- 1.6%, Table 5)
+    reported_value: 1.027
+    reported_se: 0.0041
+    unit: fold_change
+    confidence_interval:
+    - 1.018
+    - 1.036
+  pyr_vbla4_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_Maintained_Power_scale_16wk'
+    description: Pyramidal (PYR) 16-wk velocity at 4 mmol/L lactate (vBLa4) fold change (+0.6 +/- 0.6%, Table 5)
+    reported_value: 1.006
+    reported_se: 0.0015
+    unit: fold_change
+    confidence_interval:
+    - 1.003
+    - 1.009
+  pol_vbla4_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_POL_Maintained_Power_scale_16wk'
+    description: Polarized (POL) 16-wk vBLa4 fold change (+1.2 +/- 1.1%, Table 5)
+    reported_value: 1.012
+    reported_se: 0.0028
+    unit: fold_change
+    confidence_interval:
+    - 1.006
+    - 1.018
+  pyr_to_pol_vbla4_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_POL_Maintained_Power_scale_16wk'
+    description: PYR->POL 16-wk vBLa4 fold change (+1.5 +/- 0.7%, largest of all 4 arms, Table 5)
+    reported_value: 1.015
+    reported_se: 0.0018
+    unit: fold_change
+    confidence_interval:
+    - 1.011
+    - 1.019
+  pol_to_pyr_vbla4_16wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_POL_PYR_Maintained_Power_scale_16wk'
+    description: POL->PYR 16-wk vBLa4 fold change (+0.9 +/- 0.8%, Table 5)
+    reported_value: 1.009
+    reported_se: 0.0021
+    unit: fold_change
+    confidence_interval:
+    - 1.005
+    - 1.013
+structural_constraints:
+- id: pyr_to_pol_beats_constant_and_reverse
+  rule: In well-trained endurance runners over 16 TRIMP-matched weeks (Filipas et al. 2022),
+    transitioning from pyramidal base to polarized sharpening (PYR->POL) produces the largest
+    overall vBLa4 (Maintained_Power_scale) gain across all four arms and matches or exceeds
+    constant POL on VO2peak.
+  criterion: PYR->POL VO2peak >= POL VO2peak and PYR->POL MaintPwr > max(PYR, POL, POL->PYR)
+- id: pol_plateaus_while_pyr_to_pol_surges_second_half
+  rule: During weeks 9-16 (mid->post), switching from PYR to POL produces a substantially larger
+    VO2peak surge (+2.7%) than continuing constant POL (0.0% plateau).
+  criterion: PYR->POL mid->post VO2peak > POL mid->post VO2peak + 0.015
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 68.0
+  sd: 4.0
+  n: 60
+  stratum:
+    sex: male
+    age_range:
+    - 31
+    - 43
+    fitness_cohort: trained
+    condition: pretraining_endurance
+    age_group: middle_aged

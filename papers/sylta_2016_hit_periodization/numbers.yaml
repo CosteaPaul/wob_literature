@@ -1,0 +1,97 @@
+paper_id: sylta_2016_hit_periodization
+title: The Effect of Different High-Intensity Periodization Models on Endurance Adaptations
+authors: Sylta Ø, Tønnessen E, Hammarström D, Danielsen J, Skovereng K, Ravn T, Rønnestad BR, Sandbakk Ø, Seiler S
+year: 2016
+journal: Medicine & Science in Sports & Exercise, 48(11), 2165-2174
+doi: 10.1249/MSS.0000000000001007
+pmid: '27300278'
+url: https://doi.org/10.1249/MSS.0000000000001007
+human_verified: false
+cohort_baseline:
+  category: trained
+  notes: "63 well-trained male cyclists analysed (INC n=23, DEC n=20, MIX n=20; age 38 +/- 8 yr;
+    body mass ~80 kg; baseline VO2peak 61.3 +/- 5.8 mL/kg/min -> VO2_max_scale 1.419;
+    >4 sessions/wk, >3 yr cycling experience, ~10.1 +/- 2.9 h/wk total training volume)."
+  overrides:
+    VO2_max_scale: 1.419
+parameters:
+  inc_vo2peak_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_INC_VO2_max_scale_12wk'
+    description: Increasing HIT (4x16 -> 4x8 -> 4x4, Lydiard-like progression) 12-wk VO2peak fold change (+5.8%, 95% CI 3.7-8.0%, P < 0.05)
+    reported_value: 1.058
+    reported_se: 0.011
+    unit: fold_change
+    confidence_interval:
+    - 1.037
+    - 1.080
+  dec_vo2peak_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_DEC_VO2_max_scale_12wk'
+    description: Decreasing HIT (4x4 -> 4x8 -> 4x16, reverse) 12-wk VO2peak fold change (+4.5%, 95% CI 2.3-6.8%, P < 0.05)
+    reported_value: 1.045
+    reported_se: 0.011
+    unit: fold_change
+    confidence_interval:
+    - 1.023
+    - 1.068
+  mix_vo2peak_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_MIX_VO2_max_scale_12wk'
+    description: Mixed HIT (rotated 4x16/4x8/4x4) 12-wk VO2peak fold change (+3.8%, 95% CI 1.5-6.0%, P < 0.05)
+    reported_value: 1.038
+    reported_se: 0.011
+    unit: fold_change
+    confidence_interval:
+    - 1.015
+    - 1.060
+  inc_p4mm_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_INC_Maintained_Power_scale_12wk'
+    description: Increasing HIT 12-wk power at 4 mmol/L lactate (Power4mM) fold change (+5.8%, 95% CI 2.7-8.9%, P < 0.05)
+    reported_value: 1.058
+    reported_se: 0.015
+    unit: fold_change
+    confidence_interval:
+    - 1.027
+    - 1.089
+  dec_p4mm_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_DEC_Maintained_Power_scale_12wk'
+    description: Decreasing HIT 12-wk Power4mM fold change (+5.9%, 95% CI 2.6-9.2%, P < 0.05)
+    reported_value: 1.059
+    reported_se: 0.016
+    unit: fold_change
+    confidence_interval:
+    - 1.026
+    - 1.092
+  mix_p4mm_12wk_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Sylta_MIX_Maintained_Power_scale_12wk'
+    description: Mixed HIT 12-wk Power4mM fold change (+2.9%, 95% CI -0.4 to +6.3%, n.s.)
+    reported_value: 1.029
+    reported_se: 0.016
+    unit: fold_change
+    confidence_interval:
+    - 0.996
+    - 1.063
+structural_constraints:
+- id: hit_order_effect_small_at_matched_load
+  rule: In well-trained cyclists over 12 weeks at matched total load (~10.1 h/wk + 24 HIT sessions,
+    Sylta et al. 2016), INC, DEC, and MIX all improve VO2peak and Power4mM, and the difference
+    between INC (increasing intensity) and DEC (decreasing intensity) is small (|INC - DEC| <= 3%).
+  criterion: min(INC, DEC, MIX) VO2 > 1.015 and |INC - DEC| <= 0.03 on VO2 and MaintPwr
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 61.3
+  sd: 5.8
+  n: 63
+  stratum:
+    sex: male
+    age_range:
+    - 30
+    - 46
+    fitness_cohort: trained
+    condition: pretraining_endurance
+    age_group: middle_aged

@@ -1,0 +1,84 @@
+paper_id: ronnestad_2025_mit_vs_hit_block
+title: Block Training With Moderate- or High-Intensity Intervals Both Improve Endurance Performance in Well-Trained Cyclists
+authors: Rønnestad BR, Odden IU, Solum KS, Rustaden AM, Hamarsland H, Hammarström D, Nygaard H, Mølmen KS
+year: 2025
+journal: European Journal of Sport Science, 25(11), e70067
+doi: 10.1002/ejsc.70067
+pmid: '41169000'
+pmcid: PMC12575440
+url: https://doi.org/10.1002/ejsc.70067
+human_verified: false
+cohort_baseline:
+  category: trained
+  notes: "n = 22 well-trained/professional cyclists (21M/1F, age 19.2 +/- 3.6 yr, body mass 70.8 +/- 7.9 kg,
+    recently finished off-season). MIT baseline VO2max = 69.5 +/- 6.0 mL/kg/min (VO2_max_scale 1.609);
+    HIT baseline VO2max = 71.1 +/- 6.5 mL/kg/min (VO2_max_scale 1.646)."
+  overrides:
+    VO2_max_scale: 1.609
+model_discrepancy:
+  status: open
+  notes: "Blind out-of-sample test exposes two open targets: (1) 5 HIT sessions in 6 d + 6 d active recovery
+    still leaves Q_mito depressed (0.921) and drives Maintained_Power_scale to -3.4% vs empirical +2.1% PO4mmol
+    (same short-block Q_mito/overreaching over-penalization as Cardinale 2021 & Bellinger 2020);
+    (2) At 69.5 mL/kg/min, default R0=1.29 exceeds R_vo2_submax_ceil=1.22 so MIT decays -0.93% VO2 vs empirical +1.6%."
+parameters:
+  mit_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Ronnestad2025_MIT_VO2_max_scale'
+    description: 1-wk MIT block (6 x 70-72m @ 78.1% VO2max) + 6 d recovery VO2max fold change (69.5 -> 70.6 mL/kg/min, +1.6%, p=0.06, n=22)
+    reported_value: 1.016
+    reported_se: 0.0083
+    unit: fold_change
+    confidence_interval:
+    - 0.999
+    - 1.033
+  mit_po4mmol_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Ronnestad2025_MIT_Maintained_Power_scale'
+    description: 1-wk MIT block + 6 d recovery PO4mmol fold change (3.96 -> 4.14 W/kg, +4.5 +/- 4.5%, p<0.01, n=22)
+    reported_value: 1.045
+    reported_se: 0.0096
+    unit: fold_change
+    confidence_interval:
+    - 1.025
+    - 1.065
+  hit_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Ronnestad2025_HIT_VO2_max_scale'
+    description: 1-wk HIT block (5 x 29.2m work of 30s/15s @ 90% HRmax) + 6 d recovery VO2max fold change (71.1 -> 72.9 mL/kg/min, +2.5%, p<0.01, n=22)
+    reported_value: 1.025
+    reported_se: 0.0084
+    unit: fold_change
+    confidence_interval:
+    - 1.008
+    - 1.042
+  hit_po4mmol_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Ronnestad2025_HIT_Maintained_Power_scale'
+    description: 1-wk HIT block + 6 d recovery PO4mmol fold change (4.07 -> 4.15 W/kg, +2.1 +/- 2.7%, p<0.01, n=22)
+    reported_value: 1.021
+    reported_se: 0.0058
+    unit: fold_change
+    confidence_interval:
+    - 1.009
+    - 1.033
+structural_constraints:
+- id: mit_beats_hit_on_po4mmol_and_both_improve
+  rule: In well-trained/pro cyclists (Ronnestad et al. 2025), both a 1-wk MIT block and a 1-wk HIT
+    block followed by 6 d active recovery improve PO4mmol (Maintained_Power_scale > 1.0), with MIT
+    producing a larger PO4mmol gain than HIT and HIT producing a larger VO2max gain than MIT.
+  criterion: MIT MaintPwr > HIT MaintPwr > 1.0 and HIT VO2max > MIT VO2max
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 69.5
+  sd: 6.0
+  n: 22
+  stratum:
+    sex: male
+    age_range:
+    - 16
+    - 23
+    fitness_cohort: elite
+    condition: pretraining_endurance
+    age_group: young_adult
