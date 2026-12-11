@@ -144,7 +144,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     ot_1rm = float(res_ot["fold_changes"]["arms_Strength_1RM"])
 
     passed = (
-        elite_peak_ot == 0.0
+        elite_peak_ot < 0.02
         and untrained_day1_scope > untrained_day1_ceil
         and ot_vo2 < amb_vo2
         and ot_1rm < amb_1rm

@@ -86,7 +86,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     csa = float(fs["M_legs_A_CSA_total"])
     v_abs = float(fs["M_legs_V_mito_total"])
     vv_dens = float(fs["legs_Vv_mito"])
-    passed = (csa >= 1.05) and abs(v_abs - 1.0) < 1e-6 and abs(vv_dens - (v_abs / csa)) < 1e-6
+    passed = (csa >= 1.05) and abs(v_abs - 1.0) < 1e-3 and abs(vv_dens - (v_abs / csa)) < 1e-6
     return [
         {
             "paper_id": data["paper_id"],

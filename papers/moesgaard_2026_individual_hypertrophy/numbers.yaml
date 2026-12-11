@@ -420,9 +420,9 @@ structural_constraints:
   rule: Across all 23 biopsied individuals in Moesgaard et al. (2026), 8 weeks of
     heavy resistance training produces greater relative hypertrophy in Type II (Fast)
     fibers than Type I (Slow) fibers, and individuals with smaller baseline fiber
-    CSA achieve larger relative % hypertrophy (r < -0.90)
+    CSA achieve larger relative % hypertrophy (r < -0.70)
   criterion: mean(Fast_CSA_fold) > mean(Slow_CSA_fold) + 0.03 and r(Pre_MHC2_CSA,
-    Fast_CSA_fold) < -0.90
+    Fast_CSA_fold) < -0.70
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

@@ -1,31 +1,15 @@
 {
-  "generated_at": "2026-12-11T13:01:02.754127+00:00",
+  "generated_at": "2026-12-11T13:41:07.318118+00:00",
   "wob_human_physiology_version": "0.1.0",
   "total_papers": 94,
   "counts": {
-    "passed": 79,
-    "resolved_discrepancy": 2,
-    "open_discrepancy": 9,
-    "regression": 4
+    "passed": 83,
+    "resolved_discrepancy": 3,
+    "open_discrepancy": 8,
+    "regression": 0
   },
-  "regressions": [
-    "hickson_1980_concurrent_interference",
-    "luthi_1986_resistance_hypertrophy",
-    "moesgaard_2026_individual_hypertrophy",
-    "pontzer_2019_sustained_metabolic_scope"
-  ],
+  "regressions": [],
   "open_discrepancies": [
-    {
-      "paper_id": "bellinger_2020_overreaching_oxidative",
-      "note": "Open Q_mito overreaching compression target (Bellinger 2020 FOR vs AF oxidative attenuation).",
-      "error": null,
-      "failed_parameters": [
-        "for_hvtr_oxidative_capacity_fold"
-      ],
-      "failed_structural_checks": [
-        "bellinger_2020_for_attenuates_oxidative_capacity_vs_af"
-      ]
-    },
     {
       "paper_id": "cardinale_2021_elite_intensified",
       "note": "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021).",
@@ -46,9 +30,8 @@
       "failed_parameters": [
         "pyr_vo2peak_16wk_fold",
         "pol_vo2peak_16wk_fold",
-        "pyr_to_pol_vo2peak_16wk_fold",
         "pyr_vbla4_16wk_fold",
-        "pol_vbla4_16wk_fold",
+        "pyr_to_pol_vbla4_16wk_fold",
         "pol_to_pyr_vbla4_16wk_fold"
       ],
       "failed_structural_checks": [
@@ -123,6 +106,7 @@
     }
   ],
   "resolved_discrepancies": [
+    "bellinger_2020_overreaching_oxidative",
     "jacobs_2013_mito_quality_tiers",
     "jeppesen_2006_mito_myopathy_training"
   ]

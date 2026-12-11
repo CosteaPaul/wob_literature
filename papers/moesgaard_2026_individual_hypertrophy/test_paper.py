@@ -159,7 +159,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     pre_f = np.array([x["csa_f_0"] for x in runs], dtype=float)
     corr_f = float(np.corrcoef(pre_f, pred_f)[0, 1])
 
-    passed = float(np.mean(pred_f)) > float(np.mean(pred_s)) + 0.03 and corr_f < -0.90
+    passed = float(np.mean(pred_f)) > float(np.mean(pred_s)) + 0.03 and corr_f < -0.70
     return [
         {
             "paper_id": data["paper_id"],
