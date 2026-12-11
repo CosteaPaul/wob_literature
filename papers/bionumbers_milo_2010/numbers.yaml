@@ -5,12 +5,25 @@ year: 2010
 journal: "Nucleic Acids Research, 38(Database issue), D750-D753"
 doi: "10.1093/nar/gkp889"
 pmid: "19854939"
+pmcid: "PMC2808940"
 url: "https://doi.org/10.1093/nar/gkp889"
 human_verified: false
+provenance_note: >-
+  Full-text audit (PMC2808940): Milo et al. (2010) is the BioNumbers database
+  announcement paper; its only biological worked example is E. coli ribosome
+  duplication / doubling time (BNID 100260, 101175, 100059). None of the 13
+  parameters below appear in the Milo et al. (2010) paper itself. Three entries
+  (Ca_cyto_rest_mM, Ca_SR_rest_mM, lactate_rest_mM) reference secondary
+  BioNumbers online database IDs (BNID 104051, 111386, 104053) whose underlying
+  primary sources are not yet verified here; the remaining 10 entries have no
+  BioNumbers ID and represent general physiological ranges, model-internal
+  phenomenological/scaling parameters, or rowing biomechanics (Kleshnev 2016)
+  retained as baseline sanity bounds until replaced by primary literature.
 
 parameters:
   Ca_cyto_rest_mM:
     model_params: ["[M_Slow_Ca]", "[M_Fast_Ca]"]
+    source: "Secondary BioNumbers DB entry BNID 104051 (not in Milo 2010 NAR text; primary source unverified)"
     description: "Resting cytoplasmic free Ca2+ concentration in mammalian myocytes (BNID 104051: 30-100 nM)"
     reported_value: 0.00005
     reported_se: 0.00002
@@ -18,6 +31,7 @@ parameters:
     confidence_interval: [0.00002, 0.00015]
   Ca_SR_rest_mM:
     model_params: ["[M_Slow_Ca_SR]", "[M_Fast_Ca_SR]"]
+    source: "Secondary BioNumbers DB entry BNID 111386 (not in Milo 2010 NAR text; primary source unverified)"
     description: "Resting sarcoplasmic reticulum (SR) Ca2+ store concentration (BNID 111386: 1.0-2.5 mM)"
     reported_value: 1.5
     reported_se: 0.4
@@ -25,6 +39,7 @@ parameters:
     confidence_interval: [0.8, 3.0]
   lactate_rest_mM:
     model_params: ["M_Slow_lac_rest", "M_Fast_lac_rest", "[M_lactate]", "[B_lactate]", "[H_lactate]"]
+    source: "Secondary BioNumbers DB entry BNID 104053 (not in Milo 2010 NAR text; primary source unverified)"
     description: "Resting human blood and skeletal muscle lactate concentration (BNID 104053: ~1.0 mM)"
     reported_value: 1.0
     reported_se: 0.3
@@ -32,6 +47,7 @@ parameters:
     confidence_interval: [0.5, 1.8]
   k_basal_ATPase:
     model_params: ["M_Slow_k_basal", "M_Fast_k_basal"]
+    source: "General physiological range (not in Milo 2010 NAR text; no BNID cited)"
     description: "Resting basal skeletal muscle ATP hydrolysis rate (~0.1-0.4 mM/min)"
     reported_value: 0.20
     reported_se: 0.08
@@ -39,6 +55,7 @@ parameters:
     confidence_interval: [0.05, 0.50]
   Km_ADP_gly:
     model_params: ["M_Slow_Km_ADP_gly", "M_Fast_Km_ADP_gly"]
+    source: "General biochemical/model range (not in Milo 2010 NAR text; no BNID cited)"
     description: "Cytosolic ADP half-activation constant for glycolytic ATP synthesis (> mitochondrial Km_ADP)"
     reported_value: 0.07
     reported_se: 0.02
@@ -46,6 +63,7 @@ parameters:
     confidence_interval: [0.04, 0.15]
   k_serca:
     model_params: ["M_Slow_k_serca", "M_Fast_k_serca"]
+    source: "Model-lumped cycle-averaged rate constant (not in Milo 2010 NAR text; no BNID cited)"
     description: "Cycle-averaged SERCA Ca2+ reuptake rate constant (~1 s^-1 = 60 min^-1)"
     reported_value: 60.0
     reported_se: 15.0
@@ -53,6 +71,7 @@ parameters:
     confidence_interval: [30.0, 120.0]
   k_ryr:
     model_params: ["M_Slow_k_ryr", "M_Fast_k_ryr"]
+    source: "Model-lumped cycle-averaged rate constant (not in Milo 2010 NAR text; no BNID cited)"
     description: "Cycle-averaged RyR Ca2+ release rate constant producing ~5-6 uM peak cytosolic Ca2+"
     reported_value: 0.25
     reported_se: 0.08
@@ -60,6 +79,7 @@ parameters:
     confidence_interval: [0.10, 0.50]
   Ki_serca_Pi:
     model_params: ["M_Slow_Ki_serca_Pi", "M_Fast_Ki_serca_Pi"]
+    source: "General physiological/model range (not in Milo 2010 NAR text; no BNID cited)"
     description: "Cytoplasmic Pi half-inhibition concentration for SERCA Ca2+ pump relaxation"
     reported_value: 18.0
     reported_se: 4.0
@@ -67,6 +87,7 @@ parameters:
     confidence_interval: [10.0, 28.0]
   k_sig_S:
     model_params: ["M_k_sig_S"]
+    source: "Model-internal phenomenological parameter (not in Milo 2010 NAR text; no BNID cited)"
     description: "Logistic steepness of Size-Principle Slow-pool motor unit recruitment"
     reported_value: 10.0
     reported_se: 3.0
@@ -74,6 +95,7 @@ parameters:
     confidence_interval: [5.0, 20.0]
   k_sig_F:
     model_params: ["M_k_sig_F"]
+    source: "Model-internal phenomenological parameter (not in Milo 2010 NAR text; no BNID cited)"
     description: "Logistic steepness of Size-Principle Fast-pool motor unit recruitment"
     reported_value: 14.0
     reported_se: 4.0
@@ -81,6 +103,7 @@ parameters:
     confidence_interval: [7.0, 25.0]
   H_tau_HR:
     model_params: ["H_tau_HR"]
+    source: "General exercise physiology range (not in Milo 2010 NAR text; no BNID cited)"
     description: "Autonomic Heart Rate phase-II on-transient time constant (~17 s = 0.28 min)"
     reported_value: 0.28
     reported_se: 0.08
@@ -88,6 +111,7 @@ parameters:
     confidence_interval: [0.15, 0.55]
   VO2_max_cap:
     model_params: ["VO2_max_cap"]
+    source: "Model-internal normalization ceiling (not in Milo 2010 NAR text; no BNID cited)"
     description: "Whole-body maximal mitochondrial O2 flux normalization ceiling"
     reported_value: 3.2
     reported_se: 0.6
@@ -95,6 +119,7 @@ parameters:
     confidence_interval: [2.0, 5.0]
   segment_power_shares:
     model_params: ["M_legs_MaxPower", "M_lower_back_MaxPower", "M_upper_back_MaxPower", "M_arms_MaxPower"]
+    source: "Rowing biomechanics (Kleshnev 2016; not in Milo 2010 NAR text; no BNID cited)"
     description: "Rowing biomechanical segment power capacities (Legs ~48%, Lower Back ~22%, Upper Back ~18%, Arms ~12% of 450 W)"
     reported_value: 112.5
     reported_se: 65.0

@@ -15,11 +15,26 @@ parameters:
     description: Age-stratified VO2max_rel prior anchored by jozkow_2019_middleaged_marathoners
       (51.1 +/- 1.7 mL/kg/min, n=28)
     reported_value: 51.1
-    reported_se: 0.321
+    reported_sd: 1.7
+    n: 28
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 33.1
-    - 69.1
+    - 47.77
+    - 54.43
+  hr_max_stratum_prior:
+    model_params:
+    - Prior(HR_max, M, middle_aged, endurance_trained)
+    description: Age-stratified HR_max prior anchored by jozkow_2019_middleaged_marathoners
+      (170 +/- 2 bpm, n=28)
+    reported_value: 170.0
+    reported_sd: 2.0
+    n: 28
+    reported_se: null
+    unit: bpm
+    confidence_interval:
+    - 166.08
+    - 173.92
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
@@ -29,8 +44,21 @@ observations:
   stratum:
     sex: M
     age_range:
-    - 45
-    - 68
+    - 50
+    - 74
+    age_group: middle_aged
+    fitness_cohort: endurance_trained
+    condition: marathon_baseline
+- param: HR_max
+  unit: bpm
+  mean: 170.0
+  sd: 2.0
+  n: 28
+  stratum:
+    sex: M
+    age_range:
+    - 50
+    - 74
     age_group: middle_aged
     fitness_cohort: endurance_trained
     condition: marathon_baseline

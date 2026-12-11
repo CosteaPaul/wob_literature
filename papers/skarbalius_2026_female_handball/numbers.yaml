@@ -6,26 +6,32 @@ year: 2026
 journal: Sports (Basel), 14(10), 469
 doi: 10.3390/sports14100469
 pmid: '42931606'
+pmcid: PMC13709481
 url: https://doi.org/10.3390/sports14100469
 human_verified: true
+model_discrepancy:
+  status: open
+  notes: "Pooled VO2max_rel prior mean (40.33 mL/kg/min for F, young_adult, recreationally_active) falls below the empirical 95% population spread [40.93, 55.09] (48.01 +/- 3.61 mL/kg/min, n=43) of semi-professional female handball players."
 parameters:
   vo2max_rel_stratum_prior:
     model_params:
     - Prior(VO2max_rel, F, young_adult, recreationally_active)
     description: Age-stratified VO2max_rel prior anchored by skarbalius_2026_female_handball
-      (48.01 +/- 3.61 mL/kg/min, n=45)
+      (48.01 +/- 3.61 mL/kg/min, n=43 in Table 1 out of N=45 squad)
     reported_value: 48.01
-    reported_se: 0.538
+    reported_sd: 3.61
+    n: 43
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 30.0
-    - 66.0
+    - 40.93
+    - 55.09
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 48.01
   sd: 3.61
-  n: 45
+  n: 43
   stratum:
     sex: F
     age_range:
@@ -33,7 +39,7 @@ observations:
     - 32
     age_group: young_adult
     fitness_cohort: recreationally_active
-    condition: baseline
+    condition: treadmill_running
 intervention_status: not_modelable
 intervention_reason: 'observational_longitudinal: 14-season team roster fitness benchmarks
   without controlled training prescription'

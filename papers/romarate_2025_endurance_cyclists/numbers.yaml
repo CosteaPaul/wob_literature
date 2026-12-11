@@ -6,6 +6,7 @@ year: 2025
 journal: European Journal of Sport Science, 25(8), e70025
 doi: 10.1002/ejsc.70025
 pmid: '40694670'
+pmcid: PMC12282674
 url: https://doi.org/10.1002/ejsc.70025
 human_verified: true
 parameters:
@@ -15,11 +16,13 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by romarate_2025_endurance_cyclists
       (60.3 +/- 7.0 mL/kg/min, n=22)
     reported_value: 60.3
-    reported_se: 1.492
+    reported_sd: 7.0
+    n: 22
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 42.3
-    - 78.3
+    - 46.58
+    - 74.02
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

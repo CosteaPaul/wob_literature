@@ -5,8 +5,9 @@ import numpy as np
 from scipy.stats import kstest, norm
 import yaml
 
-from utils.priors import resolve_prior
-from utils.training import (
+from wob_physio.model import load_adaptation_model
+from wob_physio.priors import resolve_prior
+from wob_physio.training import (
     DEFAULT_MEASUREMENT_CV,
     TrainingProgram,
     pit_ks_test,
@@ -41,7 +42,6 @@ def simulate_all_individuals(
 
     When ``mc_samples > 0``, runs Monte Carlo parameter uncertainty propagation per individual.
     """
-    from utils.model import load_adaptation_model
     if r_adapt is None:
         r_adapt = load_adaptation_model()
     prog_hiit = TrainingProgram.from_dict(data["training_programs"]["HIIT_12wk"])
@@ -90,22 +90,33 @@ def simulate_all_individuals(
 
 
 def run_checks(r=None) -> List[Dict[str, Any]]:
-    """Validate per-individual simulations across HIIT 1-7 and RT 1-7."""
+    """Validate per-individual arm outcomes and randomized HIIT vs RT contrasts."""
     data = load_numbers()
     ind_runs = simulate_all_individuals(data)
 
-    hiit_mito_folds = [x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["HIIT"]]
+    hiit_mito_s3_folds = [
+        x["sim"]["fold_changes"]["legs_Vv_mito"]
+        for x in ind_runs["HIIT"]
+        if x["subj"].get("state3_resp_pre") is not None and x["subj"].get("state3_resp_post") is not None
+    ]
     hiit_vo2_folds = [x["sim"]["fold_changes"]["VO2_max_scale"] for x in ind_runs["HIIT"]]
-    rt_csa_folds = [x["sim"]["fold_changes"]["M_legs_A_CSA_total"] for x in ind_runs["RT"]]
+    hiit_1rm_folds = [x["sim"]["fold_changes"]["legs_Strength_1RM"] for x in ind_runs["HIIT"]]
+    hiit_ffm_folds = [x["sim"]["fold_changes"]["WholeBody_FFM_scale"] for x in ind_runs["HIIT"]]
+
+    rt_mito_folds = [x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["RT"]]
+    rt_vo2_folds = [x["sim"]["fold_changes"]["VO2_max_scale"] for x in ind_runs["RT"]]
     rt_1rm_folds = [x["sim"]["fold_changes"]["legs_Strength_1RM"] for x in ind_runs["RT"]]
     rt_ffm_folds = [x["sim"]["fold_changes"]["WholeBody_FFM_scale"] for x in ind_runs["RT"]]
 
     observed_map = {
-        "hiit_individual_mito_fold_12wk": float(np.mean(hiit_mito_folds)),
+        "hiit_individual_mito_fold_12wk": float(np.mean(hiit_mito_s3_folds)),
         "hiit_individual_vo2peak_fold_12wk": float(np.mean(hiit_vo2_folds)),
-        "rt_individual_csa_fold_12wk": float(np.mean(rt_csa_folds)),
         "rt_individual_1rm_strength_fold_12wk": float(np.mean(rt_1rm_folds)),
         "rt_individual_ffm_fold_12wk": float(np.mean(rt_ffm_folds)),
+        "hiit_vs_rt_vo2peak_fold_diff_12wk": float(np.mean(hiit_vo2_folds) - np.mean(rt_vo2_folds)),
+        "hiit_vs_rt_state3_fold_diff_12wk": float(np.mean(hiit_mito_s3_folds) - np.mean(rt_mito_folds)),
+        "hiit_vs_rt_1rm_fold_diff_12wk": float(np.mean(hiit_1rm_folds) - np.mean(rt_1rm_folds)),
+        "hiit_vs_rt_ffm_fold_diff_12wk": float(np.mean(hiit_ffm_folds) - np.mean(rt_ffm_folds)),
     }
 
     records: List[Dict[str, Any]] = []

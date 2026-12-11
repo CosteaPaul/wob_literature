@@ -11,14 +11,29 @@ parameters:
   vo2max_rel_stratum_prior:
     model_params:
     - Prior(VO2max_rel, F, young_adult, endurance_trained)
-    description: Age-stratified VO2max_rel prior anchored by iversen_2025_taekwondo_national
-      (50.5 +/- 4.1 mL/kg/min, n=19)
+    description: Age-stratified female VO2max_rel prior anchored by iversen_2025_taekwondo_national
+      (50.5 +/- 4.1 mL/kg/min, cohort n=19; total VO2max subsample n=21)
     reported_value: 50.5
-    reported_se: 0.941
+    reported_sd: 4.1
+    n: 19
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 32.5
-    - 68.5
+    - 42.46
+    - 58.54
+  vo2max_rel_male_stratum_prior:
+    model_params:
+    - Prior(VO2max_rel, M, young_adult, endurance_trained)
+    description: Age-stratified male VO2max_rel prior anchored by iversen_2025_taekwondo_national
+      (58.8 +/- 7.3 mL/kg/min, cohort n=14; total VO2max subsample n=21)
+    reported_value: 58.8
+    reported_sd: 7.3
+    n: 14
+    reported_se: null
+    unit: mL/kg/min
+    confidence_interval:
+    - 44.49
+    - 73.11
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
@@ -28,7 +43,7 @@ observations:
   stratum:
     sex: F
     age_range:
-    - 18
+    - 16
     - 30
     age_group: young_adult
     fitness_cohort: endurance_trained
@@ -41,7 +56,7 @@ observations:
   stratum:
     sex: M
     age_range:
-    - 18
+    - 16
     - 30
     age_group: young_adult
     fitness_cohort: endurance_trained

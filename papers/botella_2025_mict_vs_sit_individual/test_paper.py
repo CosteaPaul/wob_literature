@@ -5,9 +5,9 @@ import numpy as np
 from scipy.stats import kstest, norm
 import yaml
 
-from utils.model import load_adaptation_model
-from utils.priors import resolve_prior
-from utils.training import (
+from wob_physio.model import load_adaptation_model
+from wob_physio.priors import resolve_prior
+from wob_physio.training import (
     DEFAULT_MEASUREMENT_CV,
     TrainingProgram,
     pit_ks_test,
@@ -128,11 +128,19 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     mict_mito_folds = [x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["MICT"]]
     sit_mito_folds = [x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["SIT"]]
 
+    mict_tt20k = float(grp_runs["MICT"]["fold_changes"]["Maintained_Power_scale"])
+    sit_tt20k = float(grp_runs["SIT"]["fold_changes"]["Maintained_Power_scale"])
+    mict_vo2 = float(grp_runs["MICT"]["fold_changes"]["VO2_max_scale"])
+    sit_vo2 = float(grp_runs["SIT"]["fold_changes"]["VO2_max_scale"])
+
     observed_map = {
         "mict_individual_mitovd_fold_8wk": float(np.mean(mict_mito_folds)),
         "sit_individual_mitovd_fold_8wk": float(np.mean(sit_mito_folds)),
-        "mict_group_20km_tt_power_fold_8wk": float(grp_runs["MICT"]["fold_changes"]["Maintained_Power_scale"]),
-        "sit_group_20km_tt_power_fold_8wk": float(grp_runs["SIT"]["fold_changes"]["Maintained_Power_scale"]),
+        "mict_group_20km_tt_power_fold_8wk": mict_tt20k,
+        "sit_group_20km_tt_power_fold_8wk": sit_tt20k,
+        "mict_vs_sit_20km_tt_power_fold_diff_8wk": mict_tt20k - sit_tt20k,
+        "mict_group_vo2max_fold_8wk": mict_vo2,
+        "sit_group_vo2max_fold_8wk": sit_vo2,
     }
 
     records: List[Dict[str, Any]] = []

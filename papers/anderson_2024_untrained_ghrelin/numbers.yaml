@@ -16,11 +16,13 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by anderson_2024_untrained_ghrelin
       (36.3 +/- 6.4 mL/kg/min, n=8)
     reported_value: 36.3
-    reported_se: 2.263
+    reported_sd: 6.4
+    n: 8
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 18.3
-    - 54.3
+    - 23.76
+    - 48.84
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

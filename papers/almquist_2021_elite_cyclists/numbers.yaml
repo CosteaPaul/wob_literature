@@ -15,11 +15,13 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by almquist_2021_elite_cyclists
       (73.4 +/- 4.0 mL/kg/min, n=12)
     reported_value: 73.4
-    reported_se: 1.155
+    reported_sd: 4.0
+    n: 12
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 55.4
-    - 90.0
+    - 65.56
+    - 81.24
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

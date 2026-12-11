@@ -11,11 +11,29 @@ human_verified: false
 
 model_discrepancy:
   status: "open"
-  notes: "models/adaptation.ant does not yet couple sleep restriction / circadian misalignment to intrinsic mitochondrial respiratory quality (Q_mito) or sarcoplasmic protein synthesis."
+  notes: >-
+    Sleep opportunity (sleep_opportunity_h) is wired into adaptation.ant, but the model does not
+    yet couple sleep restriction / circadian misalignment to intrinsic mitochondrial respiratory
+    quality (legs_Q_mito) or sarcoplasmic protein synthesis (SarcPS). Consequently, the model
+    predicts legs_Q_mito fold = 1.000 in SR (vs 0.820 observed) and 0.990 in SR+EX (vs 0.991
+    observed), failing the randomized SR+EX minus SR rescue contrast (+0.171, 95% CI
+    [0.031, 0.311], P = 0.029) and the structural constraint.
 
 cohort_baseline:
   category: "recreationally_active"
-  notes: "Same n=24 recreationally active young men (n=8/group) as Saner et al. (2020, J Physiol). Baseline (ETF+CI+CII)P respiration: NS 80.8 +/- 14.0, SR 88.4 +/- 24.6, SR+EX 81.2 +/- 18.7 pmol O2/s/mg."
+  notes: >-
+    Same n=24 recreationally active young men (n=8/group, matched via minimization, Table 1) as
+    Saner et al. (2020, J Physiol): NS age 24 +/- 4 yr, height 177 +/- 8 cm, mass 78.7 +/- 13.3 kg,
+    BMI 25.2 +/- 3.6, VO2peak 43.7 +/- 9.7 mL/kg/min, Wpeak 319 +/- 59 W, habitual sleep
+    7:37 +/- 0:45 h:min; SR age 25 +/- 5 yr, height 179 +/- 6 cm, mass 74.5 +/- 11.7 kg,
+    BMI 23.3 +/- 3.0, VO2peak 47.2 +/- 6.7 mL/kg/min, Wpeak 330 +/- 44 W, habitual sleep
+    7:08 +/- 0:44 h:min; SR+EX age 24 +/- 4 yr, height 179 +/- 7 cm, mass 80.2 +/- 9.5 kg,
+    BMI 24.6 +/- 2.5, VO2peak 48.0 +/- 5.0 mL/kg/min, Wpeak 362 +/- 48 W, habitual sleep
+    7:17 +/- 0:39 h:min. Standardized diet: 4.5 g/kg/d CHO, 1.5 g/kg/d protein, 1.0 g/kg/d fat.
+    Actigraphy TST reduced by -220 +/- 8 min (SR vs NS) and -214 +/- 8 min (SR+EX vs NS),
+    P < 0.001. Averaged baseline (mean of Pre-study and Day 3 biopsies, P = 0.831) maximal
+    coupled respiration (ETF+CI+CII)P: NS 80.8 +/- 14.0, SR 88.4 +/- 24.6, SR+EX 81.2 +/- 18.7
+    pmol O2/s/mg (assay CV = 12%).
   overrides: {}
 
 training_programs:
@@ -54,22 +72,79 @@ training_programs:
         progressive_overload: true
 
 parameters:
+  ns_5d_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Saner2021_NS_legs_Q_mito_fold"]
+    description: >-
+      Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after
+      5 nights of 8 h TIB normal sleep (n=8; 80.8 +/- 14.0 -> 72.7 +/- 19.6 pmol O2/s/mg,
+      Post - Pre = -8.1 pmol O2/s/mg, P = 0.122; change SD = 6.94 pmol O2/s/mg back-calculated
+      consistently from reported between-group SDs sqrt(14.2^2 - 12.4^2) = 6.92 and
+      sqrt(13.7^2 - 11.8^2) = 6.96, giving fold SD = 6.94 / 80.8 = 0.086). Pass interval is
+      the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 0.900
+    reported_sd: 0.086
+    n: 8
+    reported_se: null
+    unit: "fold_change"
+    confidence_interval: [0.731, 1.069]
   sr_5d_mito_respiration_fold:
     model_params: ["Dynamic(adaptation.ant): Saner2021_SR_legs_Q_mito_fold"]
-    description: "Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after 5 nights of 4 h TIB sleep restriction (88.4 -> 72.5 pmol O2/s/mg; -18%, P = 0.001)"
+    description: >-
+      Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after
+      5 nights of 4 h TIB sleep restriction (n=8; 88.4 +/- 24.6 -> 72.5 +/- 22.6 pmol O2/s/mg;
+      reported change -15.9 +/- 12.4 pmol O2/s/mg, -18%, 95% CI [-25.6, -6.1], P = 0.001,
+      fold SD = 12.4 / 88.4 = 0.140). Pass interval is the empirical 95% population spread
+      (mean +/- 1.96 SD).
     reported_value: 0.820
-    reported_se: 0.050
+    reported_sd: 0.140
+    n: 8
+    reported_se: null
     unit: "fold_change"
-    confidence_interval: [0.71, 0.93]
+    confidence_interval: [0.546, 1.094]
   sr_ex_5d_mito_respiration_fold:
     model_params: ["Dynamic(adaptation.ant): Saner2021_SR_EX_legs_Q_mito_fold"]
-    description: "Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after 5 nights of 4 h TIB + 3 HIIE sessions (81.2 -> 80.5 pmol O2/s/mg; delta +0.6 +/- 11.8, P = 0.997)"
+    description: >-
+      Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after
+      5 nights of 4 h TIB + 3 HIIE sessions (n=8; 81.2 +/- 18.7 -> 80.5 +/- 24.0 pmol O2/s/mg;
+      Post - Pre = -0.7 +/- 11.8 pmol O2/s/mg, reported in Abstract/CI as Pre - Post =
+      0.6 +/- 11.8, CI [-9.1, 10.4], P = 0.997, fold SD = 11.8 / 81.2 = 0.145). Pass interval
+      is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 0.991
-    reported_se: 0.052
+    reported_sd: 0.145
+    n: 8
+    reported_se: null
     unit: "fold_change"
-    confidence_interval: [0.88, 1.12]
+    confidence_interval: [0.707, 1.275]
+  sr_minus_ns_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Saner2021_SR_minus_NS_legs_Q_mito_fold"]
+    description: >-
+      Within-study randomized contrast in 5-day (ETF+CI+CII)P respiration fold change
+      (SR minus NS: 0.820 - 0.900 = -0.080, n=8/group, between-group SE =
+      sqrt(0.140^2/8 + 0.086^2/8) = 0.058, 95% CI [-0.194, +0.034]; paper reports absolute
+      change diff -7.7 +/- 14.2 pmol O2/s/mg, Bonferroni 95% CI [-21.6, 6.2], P = 0.488).
+    reported_value: -0.080
+    reported_se: 0.058
+    n: 16
+    unit: "fold_diff"
+    confidence_interval: [-0.194, 0.034]
+  sr_ex_minus_sr_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Saner2021_SR_EX_minus_SR_legs_Q_mito_fold"]
+    description: >-
+      Within-study randomized contrast in 5-day (ETF+CI+CII)P respiration fold change
+      (SR+EX minus SR: 0.991 - 0.820 = +0.171, n=8/group, between-group SE =
+      sqrt(0.145^2/8 + 0.140^2/8) = 0.071, 95% CI [+0.031, +0.311]; paper reports absolute
+      change diff +15.2 +/- 17.1 pmol O2/s/mg, Bonferroni 95% CI [1.3, 29.1], P = 0.029).
+    reported_value: 0.171
+    reported_se: 0.071
+    n: 16
+    unit: "fold_diff"
+    confidence_interval: [0.031, 0.311]
 
 structural_constraints:
   - id: saner_2021_sr_impairs_q_mito_and_hiie_rescues
-    rule: "5 nights of 4 h sleep restriction must reduce intrinsic mitochondrial respiratory quality (Q_mito) in sedentary subjects, while 3 HIIE sessions must mitigate the decline"
-    criterion: "SR_Q_mito_fold < 0.92 and SR_EX_Q_mito_fold > SR_Q_mito_fold + 0.08"
+    rule: >-
+      5 nights of 4 h TIB sleep restriction must reduce intrinsic mitochondrial respiratory
+      quality (legs_Q_mito) below baseline (-18%, P = 0.001), while adding 3 HIIE sessions
+      during 4 h TIB must preserve legs_Q_mito significantly above SR (SR+EX - SR = +0.171
+      fold, 95% CI [0.031, 0.311], P = 0.029).
+    criterion: "SR_Q_mito_fold < 0.92 and (SR_EX_Q_mito_fold - SR_Q_mito_fold) >= 0.031"

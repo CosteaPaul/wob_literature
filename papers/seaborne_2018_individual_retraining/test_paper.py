@@ -5,9 +5,9 @@ import numpy as np
 from scipy.stats import kstest, norm
 import yaml
 
-from utils.model import load_adaptation_model
-from utils.priors import resolve_prior
-from utils.training import (
+from wob_physio.model import load_adaptation_model
+from wob_physio.priors import resolve_prior
+from wob_physio.training import (
     DEFAULT_MEASUREMENT_CV,
     TrainingProgram,
     pit_ks_test,
@@ -102,7 +102,6 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     for pkey, obs_val in observed_map.items():
         spec = data["parameters"][pkey]
         lo, hi = float(spec["confidence_interval"][0]), float(spec["confidence_interval"][1])
-        assert lo <= obs_val <= hi, f"{pkey}={obs_val:.4f} outside [{lo}, {hi}]"
         records.append({
             "paper_id": data["paper_id"],
             "doi": data["doi"],
@@ -115,7 +114,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "reported_se": spec["reported_se"],
             "ci_min": lo,
             "ci_max": hi,
-            "passed": True,
+            "passed": lo <= obs_val <= hi,
             "description": spec["description"],
         })
 
@@ -202,8 +201,19 @@ def run_distributional_checks(mc_samples: int = 150, seed: int = 42) -> Dict[str
 
 
 def test_seaborne_2018_individuals():
-    run_checks()
-    run_structural_checks()
+    recs = run_checks()
+    srecs = run_structural_checks()
+    failed = [
+        f"{x['param_key']}={x['model_value']:.4f} outside [{x['ci_min']}, {x['ci_max']}]"
+        for x in recs
+        if not x["passed"]
+    ]
+    sfailed = [
+        f"{s['constraint_id']} failed ({s['observed']})"
+        for s in srecs
+        if not s["passed"]
+    ]
+    assert not failed and not sfailed, "; ".join(failed + sfailed)
 
 
 def test_seaborne_2018_mc_distribution():

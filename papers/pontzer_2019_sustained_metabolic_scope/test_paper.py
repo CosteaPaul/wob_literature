@@ -3,8 +3,8 @@ from pathlib import Path
 from typing import Any, Dict, List
 import yaml
 
-from utils.model import load_adaptation_model
-from utils.training import TrainingProgram, simulate_training_program
+from wob_physio import load_adaptation_model
+from wob_physio.training import TrainingProgram, simulate_training_program
 
 HERE = Path(__file__).resolve().parent
 

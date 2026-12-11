@@ -5,49 +5,124 @@ year: 2018
 journal: "Physiological Reports, 6(18), e13857"
 doi: "10.14814/phy2.13857"
 pmid: "30221839"
+pmcid: "PMC6139713"
 url: "https://doi.org/10.14814/phy2.13857"
 human_verified: false
 
+model_discrepancy:
+  status: "open"
+  notes: >-
+    Deterministic point checks and the structural Q_mito >= 0.95 check pass, but the
+    distributional Monte Carlo check (contained_mass >= 0.85) fails for VO2max fold change
+    (contained_mass = 0.55; model 95% MC PI [1.044, 1.191], MC mean 1.121 vs empirical
+    1.077 +/- 0.087 SD inferred from paired P = 0.011, n = 12) and is slightly below
+    threshold for skeletal muscle CS activity / Vv_mito fold change (contained_mass = 0.82;
+    model 95% MC PI [0.947, 1.460] vs empirical 1.143 +/- 0.183 SD inferred from paired
+    P = 0.027, n = 11). The adaptation model slightly over-predicts VO2max gain (+12.8%
+    deterministic vs +7.7% from tabulated L/min means, +9% in Results text) and
+    under-disperses inter-individual VO2max response variance for 6-wk low-volume HIT in
+    sedentary overweight/obese adults.
+
 cohort_baseline:
-  category: "untrained"
-  notes: "n=12 healthy men and women (baseline VO2max = 2.6 +/- 0.2 L/min) performing 6 weeks of low-volume HIT (3x/wk, 7 x 1 min at ~100% VO2max = 21 min/wk)."
+  category: "sedentary"
+  notes: >-
+    N=12 healthy sedentary overweight/obese adults (5M, 7F; IPAQ < 600 MET-min/wk;
+    age 40 +/- 2 yr [SEM, range 24-50]; BMI 32 +/- 2 kg/m^2; BW 98 +/- 6 kg;
+    LBM 55 +/- 4 kg; body fat 41 +/- 2%; baseline VO2max 2.6 +/- 0.2 L/min =
+    27 +/- 2 mL/kg/min; Loadmax 210 +/- 16 W, Table 1). Post-testing completed
+    3 days after the final training session.
   overrides: {}
 
 training_program:
-  name: "Dohlmann et al. (2018) 6-wk Low-Volume HIT (3x/wk, 7x1 min @ 100% VO2max)"
+  name: "Dohlmann et al. (2018) 6-wk Low-Volume HIT (18 supervised cycling sessions, 7x1 min @ 89-105% W@VO2max)"
   phases:
-    - name: "6-wk Low-Volume HIT"
-      weeks: 6.0
+    - name: "Week 1 ramp (sessions 1-3: 60-95%, 70-95%, 80-95% W@VO2max, mean ~89%)"
+      weeks: 1.0
       modality: "cycling"
       aerobic_sessions_per_week: 3.0
       aerobic_duration_min: 7.0
-      aerobic_intensity: 0.96
+      aerobic_intensity: 0.89
+      progressive_overload: true
+    - name: "Week 2 (sessions 4-6: 95% W@VO2max)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 7.0
+      aerobic_intensity: 0.95
+      progressive_overload: true
+    - name: "Weeks 3-4 (sessions 7-12: 100% W@VO2max)"
+      weeks: 2.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 7.0
+      aerobic_intensity: 1.00
+      progressive_overload: true
+    - name: "Weeks 5-6 (sessions 13-18: 105% W@VO2max, capped at 1.00 in [0,1] model scale)"
+      weeks: 2.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 7.0
+      aerobic_intensity: 1.00
       progressive_overload: true
 
 parameters:
   hit_6wk_vo2max_fold:
     model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_VO2_max_scale_fold"]
-    description: "Systemic VO2max fold change after 6 wk low-volume HIT (2.6 -> 2.8 L/min = 1.077x)"
+    description: >-
+      Systemic VO2max fold change after 6 wk low-volume HIT (2.6 +/- 0.2 -> 2.8 +/- 0.2 L O2/min
+      mean +/- SEM, n=12, paired P=0.011; relative VO2max 27 +/- 2 -> 29 +/- 2 mL/kg/min,
+      P=0.010; Results p. 5 reports +9%). Fold change from tabulated means = 2.8/2.6 = 1.077;
+      paired t_11 = 3.052 gives SE = 0.0252 and empirical population SD = 0.0873.
+      Pass interval is empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.077
-    reported_se: 0.025
+    reported_sd: 0.087
+    n: 12
+    reported_se: null
     unit: "fold_change"
-    confidence_interval: [1.02, 1.14]
+    confidence_interval: [0.906, 1.248]
   hit_6wk_muscle_respiration_fold:
     model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_legs_AeroCap_fold"]
-    description: "Permeabilized-fiber muscle mitochondrial respiration fold change after 6 wk HIT (57 -> 67 pmol O2/mg/s = 1.175x)"
+    description: >-
+      Permeabilized vastus lateralis fiber maximal mitochondrial respiratory capacity
+      (CI + IIP: malate + glutamate + ADP + succinate) fold change after 6 wk HIT
+      (57 +/- 4 -> 67 +/- 4 pmol O2/mg/s mean +/- SEM, n=12, paired P < 0.001, Abstract & Fig. 2C).
+      Exact change SD is not tabulated; P < 0.001 (t_11 > 4.437) implies paired SE < 0.0395
+      and population SD < 0.137, yielding upper-bound 95% population spread [0.907, 1.444].
     reported_value: 1.175
-    reported_se: 0.05
+    reported_sd: null
+    n: 12
+    reported_se: null
     unit: "fold_change"
-    confidence_interval: [1.07, 1.28]
+    confidence_interval: [0.907, 1.444]
+  hit_6wk_cs_activity_fold:
+    model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_legs_Vv_mito_fold"]
+    description: >-
+      Vastus lateralis citrate synthase (CS) activity fold change after 6 wk HIT
+      (119 +/- 9 -> 136 +/- 11 umol/min/g dw mean +/- SEM, n=11, paired P = 0.027, Table 2;
+      note Table 2 header prints mg dw^-1 while Methods p. 4 specifies per gram dw).
+      Fold change = 136/119 = 1.143; paired t_10 = 2.589 gives SE = 0.0552 and empirical
+      population SD = 0.1830. Pass interval is empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.143
+    reported_sd: 0.183
+    n: 11
+    reported_se: null
+    unit: "fold_change"
+    confidence_interval: [0.784, 1.502]
   hit_6wk_intrinsic_mito_quality:
     model_params: ["Dynamic(adaptation.ant): Dohlmann_6wk_legs_Q_mito"]
-    description: "Intrinsic skeletal muscle mitochondrial respiration unchanged after 6 wk low-volume HIT (~1.00x)"
+    description: >-
+      Intrinsic skeletal muscle mitochondrial respiratory capacity (CI + IIP normalized to
+      CS activity, and also to HAD activity) was unchanged after 6 wk low-volume HIT
+      (n=11, n.s., Abstract, Results p. 5 & Fig. 2B/D; exact numeric pre/post values not
+      tabulated in text; ratio of group means (67/57)/(136/119) = 1.029).
     reported_value: 1.00
-    reported_se: 0.05
+    reported_sd: null
+    n: 11
+    reported_se: null
     unit: "fold_change"
     confidence_interval: [0.92, 1.08]
 
 structural_constraints:
   - id: dohlmann_2018_low_volume_hit_preserves_q_mito
-    rule: "Low-volume severe-domain HIT (21 min/wk at ~100% VO2max) increases VO2max and muscle respiration without triggering mitochondrial functional impairment (Q_mito >= 0.95)"
-    criterion: "Q_mito >= 0.95 and VO2_fold >= 1.02 and AeroCap_fold >= 1.07"
+    rule: "Low-volume severe-domain HIT (21 min/wk at 89-105% W@VO2max) increases VO2max, muscle CS activity, and maximal respiration without triggering mitochondrial functional impairment (Q_mito >= 0.95)"
+    criterion: "Q_mito >= 0.95 and VO2_fold >= 1.02 and AeroCap_fold >= 1.07 and Vv_mito_fold >= 1.05"

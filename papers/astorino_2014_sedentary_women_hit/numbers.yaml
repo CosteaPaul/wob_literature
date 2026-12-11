@@ -15,11 +15,13 @@ parameters:
     description: Age-stratified VO2max_rel prior anchored by astorino_2014_sedentary_women_hit
       (30.0 +/- 4.9 mL/kg/min, n=20)
     reported_value: 30.0
-    reported_se: 1.096
+    reported_sd: 4.9
+    n: 20
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 12.0
-    - 48.0
+    - 20.4
+    - 39.6
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

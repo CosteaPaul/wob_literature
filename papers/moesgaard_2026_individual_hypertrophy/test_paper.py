@@ -5,9 +5,9 @@ import numpy as np
 from scipy.stats import kstest, norm
 import yaml
 
-from utils.model import load_adaptation_model
-from utils.priors import resolve_prior
-from utils.training import (
+from wob_physio.model import load_adaptation_model
+from wob_physio.priors import resolve_prior
+from wob_physio.training import (
     DEFAULT_MEASUREMENT_CV,
     TrainingProgram,
     pit_ks_test,

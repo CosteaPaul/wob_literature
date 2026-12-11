@@ -1,4 +1,4 @@
-# Broome SC (2022) — MitoQ supplementation augments acute exercise-induced increases in muscle PGC1α mRNA in untrained middle-aged men
+# Broome SC (2022) — MitoQ supplementation augments acute exercise-induced increases in muscle PGC1α mRNA and improves training-induced increases in peak power independent of mitochondrial content and function in untrained middle-aged men
 
 * **Authors:** Broome SC, Pham T, Braakhuis AJ, Narang R, Wang HW, Hickey AJR, Mitchell CJ, Merry TL
 * **Year:** 2022
@@ -7,8 +7,13 @@
 
 ## Verbatim Abstract
 
-> See PubMed record (35623315) for full abstract.
+> The role of mitochondrial ROS in signalling muscle adaptations to exercise training has not been explored in detail. We investigated the effect of supplementation with the mitochondria-targeted antioxidant MitoQ on a) the skeletal muscle mitochondrial and antioxidant gene transcriptional response to acute high-intensity exercise and b) skeletal muscle mitochondrial content and function following exercise training. In a randomised, double-blind, placebo-controlled, parallel design study, 23 untrained men (age: 44 ± 7 years, VO2peak: 39.6 ± 7.9 ml/kg/min) were randomised to receive either MitoQ (20 mg/d) or a placebo for 10 days before completing a bout of high-intensity interval exercise (cycle ergometer, 10 × 60 s at VO2peak workload with 75 s rest). Blood samples and vastus lateralis muscle biopsies were collected before exercise and immediately and 3 h after exercise. Participants then completed high-intensity interval training (HIIT; 3 sessions per week for 3 weeks) and another blood sample and muscle biopsy were collected. There was no effect of acute exercise or MitoQ on systemic (plasma protein carbonyls and reduced glutathione) or skeletal muscle (mtDNA damage and 4-HNE) oxidative stress biomarkers. Acute exercise-induced increases in skeletal muscle peroxisome proliferator-activated receptor gamma coactivator 1-alpha (PGC1-α) mRNA expression were augmented in the MitoQ group. Despite this, training-induced increases in skeletal muscle mitochondrial content were similar between groups. HIIT-induced increases in VO2peak and 20 km time trial performance were also similar between groups while training-induced increases in peak power achieved during the VO2peak test were augmented in the MitoQ group. These data suggest that training-induced increases in peak power are enhanced following MitoQ supplementation, which may be related to the augmentation of skeletal muscle PGC1α expression following acute exercise. However, these effects do not appear to be related to [truncated in source extraction]
 
-## Population $\dot{V}\text{O}_{2\max}$ Summary
+## Verified Full-Text Summary (Cohort, Methods & Tables)
 
-23 untrained middle-aged men (age 44 +/- 7 y; VO2peak 39.6 +/- 7.9 mL/kg/min).
+- **Cohort (`n = 23`):** Untrained middle-aged men (<2 h/wk physical activity; overall age `44 ± 7` y, `VO2peak = 39.6 ± 7.9 mL/kg/min` in Abstract).
+- **Table 1 (Baseline subgroups):**
+  - Placebo (`n = 11`): age `44 ± 8` y, mass `80.4 ± 16.7` kg, BMI `25.7 ± 3.3` kg/m², `VO2peak = 39.1 ± 7.4` mL/kg/min, PPO `237 ± 46` W.
+  - MitoQ (`n = 12`): age `44 ± 7` y, mass `83.3 ± 13.8` kg, BMI `26.1 ± 2.9` kg/m², `VO2peak = 37.0 ± 7.9` mL/kg/min, PPO `232 ± 34` W.
+- **Methods & Protocol:** Cycle ergometer ramp-incremental `VO2peak` test (60 W + 15 W/min) and 20 km TT. Following 10 d MitoQ (20 mg/d) or placebo, participants completed an acute HIIE bout (`10 × 60 s` at PPO / `75 s` at 30 W; Table 2 5th-interval HR `155 ± 23` vs. `154 ± 18` bpm at `86 ± 13%` vs. `81 ± 10%` `VO2peak`), followed by 3 weeks of HIIT (9 sessions, progressing from 8 to 12 intervals at baseline PPO).
+- **Training Outcomes:** Post-training `VO2peak` increased similarly in both groups (`+9.52 ± 9.21%` placebo vs. `+10.03 ± 11.97%` MitoQ; `p = 0.911`, reported only as % change), while PPO relative gain was larger with MitoQ (`+13.64 ± 4.75` vs. `+8.15 ± 7.01` W, `p = 0.044`). Citrate synthase activity increased similarly across groups (`p = 0.03` time effect) without changes in permeabilized-fiber mitochondrial respiration.

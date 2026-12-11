@@ -14,11 +14,13 @@ parameters:
     description: Age-stratified VO2max_rel prior anchored by burr_2019_middleaged_hict
       (43.0 +/- 6.0 mL/kg/min, n=10)
     reported_value: 43.0
-    reported_se: 1.897
+    reported_sd: 6.0
+    n: 10
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 25.0
-    - 61.0
+    - 31.2
+    - 54.8
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
@@ -28,11 +30,24 @@ observations:
   stratum:
     sex: all
     age_range:
-    - 40
-    - 59
+    - 29
+    - 43
     age_group: middle_aged
     fitness_cohort: recreationally_active
-    condition: baseline
+    condition: treadmill_running_hict
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 43.0
+  sd: 6.0
+  n: 10
+  stratum:
+    sex: all
+    age_range:
+    - 30
+    - 42
+    age_group: middle_aged
+    fitness_cohort: recreationally_active
+    condition: treadmill_running_active_control
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 32.0
@@ -41,11 +56,11 @@ observations:
   stratum:
     sex: all
     age_range:
+    - 32
     - 40
-    - 59
     age_group: middle_aged
     fitness_cohort: sedentary
-    condition: baseline
+    condition: treadmill_running_sedentary_control
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: compares habitual HICT, active, and sedentary
   cohorts with no training intervention'

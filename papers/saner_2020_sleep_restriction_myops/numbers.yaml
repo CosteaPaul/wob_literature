@@ -11,11 +11,23 @@ human_verified: false
 
 model_discrepancy:
   status: "open"
-  notes: "Sleep opportunity is an input, but the model does not expose integrated MyoPS or its suppression after restriction and rescue by HIIE."
+  notes: >-
+    Sleep opportunity (sleep_opportunity_h) is wired into adaptation.ant, but the model does not
+    yet expose an integrated myofibrillar protein synthesis rate (MyoPS_fsr, %/day) or capture
+    the -0.29 %/day (-19%) suppression after 5 nights of 4 h TIB sleep restriction and its
+    +0.37 %/day rescue by 3 HIIE sessions.
 
 cohort_baseline:
   category: "recreationally_active"
-  notes: "n=24 recreationally active young men (n=8/group; age 24-25 yr, VO2peak 43.7-48.0 mL/kg/min, Wpeak 319-362 W; standardized diet 4.5 g/kg CHO, 1.5 g/kg protein)."
+  notes: >-
+    n=24 recreationally active young men (n=8/group; matched for age, BMI, habitual sleep, and
+    VO2peak, Table 1): NS age 24 +/- 4 yr, mass 78.7 +/- 13.3 kg, VO2peak 43.7 +/- 9.7 mL/kg/min,
+    Wpeak 319 +/- 59 W, habitual sleep 457 +/- 45 min; SR age 25 +/- 5 yr, mass 74.5 +/- 11.7 kg,
+    VO2peak 47.2 +/- 6.7 mL/kg/min, Wpeak 330 +/- 44 W, habitual sleep 428 +/- 44 min; SR+EX age
+    24 +/- 4 yr, mass 80.2 +/- 9.5 kg, VO2peak 48.0 +/- 5.0 mL/kg/min, Wpeak 362 +/- 48 W,
+    habitual sleep 437 +/- 39 min. Standardized diet: 4.5 g/kg/d CHO, 1.5 g/kg/d protein,
+    1.0 g/kg/d fat. Actigraphy TST reduced by -219 +/- 8 min (SR vs NS) and -214 +/- 8 min
+    (SR+EX vs NS) during the 5-night intervention.
   overrides: {}
 
 training_programs:
@@ -54,22 +66,84 @@ training_programs:
         progressive_overload: true
 
 parameters:
-  sr_vs_ns_myops_ratio:
-    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_over_NS_MyoPS_ratio"]
-    description: "Ratio of integrated 5-day myofibrillar protein synthesis (MyoPS FSR) in 4 h TIB sleep restriction (1.24 +/- 0.21 %/d) vs 8 h TIB normal sleep (1.53 +/- 0.09 %/d); -19.0%, P = 0.004"
-    reported_value: 0.810
-    reported_se: 0.052
-    unit: "ratio"
-    confidence_interval: [0.71, 0.91]
-  sr_ex_vs_ns_myops_ratio:
-    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_EX_over_NS_MyoPS_ratio"]
-    description: "Ratio of integrated 5-day MyoPS FSR in 4 h TIB + 3 HIIE (1.61 +/- 0.14 %/d) vs 8 h TIB normal sleep (1.53 +/- 0.09 %/d); HIIE rescues MyoPS (P = 0.95 vs NS, P < 0.001 vs SR)"
-    reported_value: 1.052
-    reported_se: 0.039
-    unit: "ratio"
-    confidence_interval: [0.95, 1.16]
+  ns_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_NS_MyoPS_FSR"]
+    description: >-
+      Integrated 5-day myofibrillar protein synthesis fractional synthetic rate (MyoPS FSR)
+      in the Normal Sleep group (8 h TIB/night, n=8; 1.53 +/- 0.09 %/day mean +/- SD,
+      Abstract & Fig. 2). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.53
+    reported_sd: 0.09
+    n: 8
+    reported_se: null
+    unit: "%/day"
+    confidence_interval: [1.354, 1.706]
+  sr_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_MyoPS_FSR"]
+    description: >-
+      Integrated 5-day myofibrillar protein synthesis fractional synthetic rate (MyoPS FSR)
+      in the Sleep Restriction group (4 h TIB/night, n=8; 1.24 +/- 0.21 %/day mean +/- SD,
+      Abstract & Fig. 2). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.24
+    reported_sd: 0.21
+    n: 8
+    reported_se: null
+    unit: "%/day"
+    confidence_interval: [0.828, 1.652]
+  sr_ex_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_EX_MyoPS_FSR"]
+    description: >-
+      Integrated 5-day myofibrillar protein synthesis fractional synthetic rate (MyoPS FSR)
+      in the Sleep Restriction + Exercise group (4 h TIB/night + 3 HIIE sessions, n=8;
+      1.61 +/- 0.14 %/day mean +/- SD, Abstract & Fig. 2). Pass interval is the empirical
+      95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.61
+    reported_sd: 0.14
+    n: 8
+    reported_se: null
+    unit: "%/day"
+    confidence_interval: [1.336, 1.884]
+  sr_minus_ns_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_minus_NS_MyoPS_FSR"]
+    description: >-
+      Within-study randomized contrast in 5-day MyoPS FSR (SR minus NS: 1.24 - 1.53 = -0.29 %/day,
+      n=8/group, between-group SE = sqrt(0.21^2/8 + 0.09^2/8) = 0.081 %/day, unadjusted 95% CI
+      [-0.448, -0.132]; paper reports -0.29 +/- 0.08 %/day, Bonferroni 95% CI [-0.50, -0.09],
+      P = 0.004, Results & Fig. 2).
+    reported_value: -0.29
+    reported_se: 0.081
+    n: 16
+    unit: "%/day"
+    confidence_interval: [-0.448, -0.132]
+  sr_ex_minus_sr_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_EX_minus_SR_MyoPS_FSR"]
+    description: >-
+      Within-study randomized contrast in 5-day MyoPS FSR (SR+EX minus SR: 1.61 - 1.24 = +0.37 %/day,
+      n=8/group, between-group SE = sqrt(0.14^2/8 + 0.21^2/8) = 0.089 %/day, unadjusted 95% CI
+      [0.195, 0.545]; paper reports SR vs SR+EX -0.37 +/- 0.09 %/day, Bonferroni 95% CI
+      [-0.58, -0.17], P < 0.001, Results & Fig. 2).
+    reported_value: 0.37
+    reported_se: 0.089
+    n: 16
+    unit: "%/day"
+    confidence_interval: [0.195, 0.545]
+  sr_ex_minus_ns_myops_fsr:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_EX_minus_NS_MyoPS_FSR"]
+    description: >-
+      Within-study randomized contrast in 5-day MyoPS FSR (SR+EX minus NS: 1.61 - 1.53 = +0.08 %/day,
+      n=8/group, between-group SE = sqrt(0.14^2/8 + 0.09^2/8) = 0.059 %/day, unadjusted 95% CI
+      [-0.035, 0.195]; paper reports 0.08 +/- 0.06 %/day, P = 0.95, Results & Fig. 2).
+    reported_value: 0.08
+    reported_se: 0.059
+    n: 16
+    unit: "%/day"
+    confidence_interval: [-0.035, 0.195]
 
 structural_constraints:
   - id: saner_2020_sr_suppresses_myops_and_hiie_rescues
-    rule: "5 nights of 4 h sleep restriction must suppress MyoPS relative to 8 h normal sleep, while adding 3 HIIE sessions must rescue MyoPS back to normal-sleep levels"
-    criterion: "SR_MyoPS < 0.92 * NS_MyoPS and SR_EX_MyoPS > 0.95 * NS_MyoPS"
+    rule: >-
+      Within-study randomized contrasts: 5 nights of 4 h TIB sleep restriction must suppress
+      integrated MyoPS FSR relative to 8 h TIB normal sleep (-0.29 %/day, P = 0.004), while
+      adding 3 HIIE sessions during 4 h TIB must rescue MyoPS above SR (+0.37 %/day, P < 0.001)
+      and back to NS levels (+0.08 %/day, P = 0.95).
+    criterion: "(SR_MyoPS - NS_MyoPS) <= -0.132 and (SR_EX_MyoPS - SR_MyoPS) >= 0.195 and -0.035 <= (SR_EX_MyoPS - NS_MyoPS) <= 0.195"

@@ -6,6 +6,7 @@ year: 2026
 journal: Acta Physiologica, 242(12), e70331
 doi: 10.1111/apha.70331
 pmid: '42969223'
+pmcid: PMC13725837
 url: https://doi.org/10.1111/apha.70331
 human_verified: true
 parameters:
@@ -15,16 +16,44 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by spahiu_2026_recreational_supine_vo2peak
       (41.87 +/- 4.76 mL/kg/min, n=18)
     reported_value: 41.87
-    reported_se: 1.122
+    reported_sd: 4.76
+    n: 18
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 23.9
-    - 59.9
+    - 32.54
+    - 51.2
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 41.87
   sd: 4.76
+  n: 18
+  stratum:
+    sex: all
+    age_range:
+    - 20
+    - 35
+    fitness_cohort: recreationally_active
+    condition: supine_cycling
+    age_group: young_adult
+- param: HR_rest
+  unit: bpm
+  mean: 70.0
+  sd: 11.0
+  n: 18
+  stratum:
+    sex: all
+    age_range:
+    - 20
+    - 35
+    fitness_cohort: recreationally_active
+    condition: resting_supine
+    age_group: young_adult
+- param: HR_max
+  unit: bpm
+  mean: 179.0
+  sd: 12.7
   n: 18
   stratum:
     sex: all

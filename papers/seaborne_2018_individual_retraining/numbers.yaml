@@ -9,6 +9,9 @@ doi: 10.1038/sdata.2018.213
 pmid: '30375987'
 url: https://doi.org/10.1038/sdata.2018.213
 human_verified: true
+model_discrepancy:
+  status: open
+  notes: "With honest unpadded paired 95% CIs (mean +/- 1.96 SE) from Table 2 individual trajectories, the current adaptation model over-predicts leg mass retention during 7-wk unloading (1.076x vs 1.021x [1.007, 1.034]; Detrain PIT KS p<0.001) and slightly over-predicts 7-wk loading (1.092x vs 1.070x [1.051, 1.089]) and 7-wk reloading (1.162x vs 1.124x [1.099, 1.149]). Note also that the bundled PDF (41598_2019_Article_40787.pdf) is mismatched (Turner et al. 2019, Sci Rep 9:4251) rather than Seaborne et al. 2018 (Sci Data 5:180213)."
 study_quality:
   confidence: trash
   caveat: 'TRASH / NON-BLOCKING: Data descriptor with no Results section; 4 of 8 subjects
@@ -154,37 +157,44 @@ parameters:
     model_params:
     - 'Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_train_fold'
     description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
-      7 wk resistance loading (observed individual mean across n=8: 1.069 +/- 0.010)'
-    reported_value: 1.069
-    reported_se: 0.015
+      7 wk resistance loading (observed paired mean +/- SE across n=8: 1.070 +/- 0.010,
+      SD=0.027; 95% CI [1.051, 1.089])'
+    reported_value: 1.07
+    reported_sd: 0.027
+    reported_se: 0.01
+    n: 8
     unit: fold_change
     confidence_interval:
-    - 1.04
-    - 1.11
+    - 1.051
+    - 1.089
   unloading_7wk_detrain_leg_mass_fold:
     model_params:
     - 'Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_detrain_fold'
     description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
-      7 wk detraining/unloading (observed individual mean across n=8: 1.021 +/- 0.006
-      above baseline)'
+      7 wk detraining/unloading (observed paired mean +/- SE across n=8: 1.021 +/-
+      0.007, SD=0.020; 95% CI [1.007, 1.034])'
     reported_value: 1.021
-    reported_se: 0.015
+    reported_sd: 0.02
+    reported_se: 0.007
+    n: 8
     unit: fold_change
     confidence_interval:
-    - 1.0
-    - 1.08
+    - 1.007
+    - 1.034
   reloading_7wk_retrain_leg_mass_fold:
     model_params:
     - 'Individual(Seaborne2018_n7): M_legs_A_CSA_7wk_retrain_fold'
     description: 'Mean per-individual lower-limb muscle mass / CSA fold change after
-      7 wk retraining/reloading (observed individual mean across n=7: 1.124 +/- 0.012
-      above baseline)'
+      7 wk retraining/reloading (observed paired mean +/- SE across n=7: 1.124 +/- 0.013,
+      SD=0.034; 95% CI [1.099, 1.149])'
     reported_value: 1.124
-    reported_se: 0.02
+    reported_sd: 0.034
+    reported_se: 0.013
+    n: 7
     unit: fold_change
     confidence_interval:
-    - 1.08
-    - 1.17
+    - 1.099
+    - 1.149
 structural_constraints:
 - id: seaborne_2018_every_individual_loading_unloading_reloading_sawtooth
   rule: For every single individual participant in Seaborne et al. (2018), leg muscle

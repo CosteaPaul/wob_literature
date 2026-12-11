@@ -13,19 +13,21 @@ parameters:
     model_params:
     - Prior(VO2max_rel, M, older_adult, untrained)
     description: Age-stratified VO2max_rel prior anchored by sagat_2023_older_adults
-      (30.9 +/- 8.8 mL/kg/min, n=111)
-    reported_value: 30.9
-    reported_se: 0.835
+      Table 1 (30.5 +/- 9.0 mL/kg/min, n=103; abstract reports 30.9 +/- 8.8, n=111)
+    reported_value: 30.5
+    reported_sd: 9.0
+    n: 103
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 12.9
-    - 48.9
+    - 12.86
+    - 48.14
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
-  mean: 30.9
-  sd: 8.8
-  n: 111
+  mean: 30.5
+  sd: 9.0
+  n: 103
   stratum:
     sex: M
     age_range:
@@ -33,12 +35,12 @@ observations:
     - 80
     age_group: older_adult
     fitness_cohort: untrained
-    condition: baseline
+    condition: treadmill
 - param: VO2max_rel
   unit: mL/kg/min
-  mean: 26.3
-  sd: 6.3
-  n: 122
+  mean: 26.9
+  sd: 6.6
+  n: 130
   stratum:
     sex: F
     age_range:
@@ -46,6 +48,6 @@ observations:
     - 80
     age_group: older_adult
     fitness_cohort: untrained
-    condition: baseline
+    condition: treadmill
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: 6MWT VO2max prediction equation in older adults'

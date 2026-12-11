@@ -5,11 +5,23 @@ authors: Moesgaard L, Moreno-Justicia R, Schmalbruch J, Jessen S, Stocks B, Ande
   NR, Nielsen JJ, Yonamine CY, Treebak JT, Bangsbo J, Prats C, Sylow L, Deshmukh AS,
   Hostrup M
 year: 2026
-journal: Nature Communications, 17, 1812
+journal: Nature Communications, 17, 10445
 doi: 10.1038/s41467-026-77275-9
 pmid: '42823422'
+pmcid: PMC13631314
 url: https://doi.org/10.1038/s41467-026-77275-9
 human_verified: true
+model_discrepancy:
+  status: open
+  notes: >-
+    Deterministic point checks (mhc1_slow_csa_8wk_fold, mhc2_fast_csa_8wk_fold),
+    structural checks, all 7 pre-intervention stratum prior PIT KS checks, and all 3
+    per-endpoint post-intervention MC PIT KS checks (MHC1_CSA, MHC2_CSA, LP_1RM) pass,
+    but the pooled post-intervention MC PIT KS test across all 69 observations (23
+    biopsied subjects x 3 endpoints) marginally fails uniformity (KS = 0.1623,
+    p = 0.0468 < 0.05; upper-tail excess at u = 0.930), indicating observed post-training
+    hypertrophy/strength fold changes sit slightly higher in the upper tail than the
+    current wob_human_physiology MC predictive distribution.
 cohort_baseline:
   category: individual_reported
   notes: All 24 participants (12 male, 12 female) are initialized with their own baseline
@@ -394,27 +406,31 @@ parameters:
   mhc1_slow_csa_8wk_fold:
     model_params:
     - 'Individual(Moesgaard2026_n23): M_legs_Slow_A_CSA_8wk_fold'
-    description: Mean per-individual predicted Type I (MHC-I / Slow) fiber CSA fold
-      change across all 23 biopsied subjects (observed individual mean = 1.148 +/-
-      0.043)
-    reported_value: 1.148
-    reported_se: 0.043
+    description: Mean per-individual Type I (MHC-I / Slow) fiber CSA fold change across
+      all 23 biopsied subjects (mean = 1.1703, SD = 0.2325, n = 23; 95% population
+      spread = mean +/- 1.96 SD)
+    reported_value: 1.1703
+    reported_sd: 0.2325
+    n: 23
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.08
-    - 1.24
+    - 0.7145
+    - 1.6261
   mhc2_fast_csa_8wk_fold:
     model_params:
     - 'Individual(Moesgaard2026_n23): M_legs_Fast_A_CSA_8wk_fold'
-    description: Mean per-individual predicted Type II (MHC-II / Fast) fiber CSA fold
-      change across all 23 biopsied subjects (observed individual mean = 1.245 +/-
-      0.052)
-    reported_value: 1.245
-    reported_se: 0.052
+    description: Mean per-individual Type II (MHC-II / Fast) fiber CSA fold change
+      across all 23 biopsied subjects (mean = 1.3101, SD = 0.2813, n = 23; 95% population
+      spread = mean +/- 1.96 SD)
+    reported_value: 1.3101
+    reported_sd: 0.2813
+    n: 23
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.14
-    - 1.34
+    - 0.7587
+    - 1.8615
 structural_constraints:
 - id: moesgaard_2026_fast_over_slow_hypertrophy_and_smaller_baseline_fiber_gain
   rule: Across all 23 biopsied individuals in Moesgaard et al. (2026), 8 weeks of

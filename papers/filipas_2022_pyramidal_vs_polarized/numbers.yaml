@@ -10,119 +10,166 @@ url: https://doi.org/10.1111/sms.14101
 human_verified: false
 cohort_baseline:
   category: trained
-  notes: "60 well-trained male endurance runners analysed (n = 15 per arm; age 37 +/- 6 yr;
-    body mass 65 +/- 3 kg; baseline relative VO2peak 68 +/- 4 mL/kg/min -> VO2_max_scale 1.574;
-    5-km TT ~993 s; >5 sessions/wk, >2 yr experience, following 6-wk familiarization at 250-350 min/wk)."
+  notes: "60 well-trained male endurance runners analysed after 4 dropouts (1 per arm excluded for <90%
+    adherence or missed post-testing; n = 15 per arm; age 37 +/- 6 yr; body mass 64-66 +/- 3 kg across arms;
+    baseline relative VO2peak 68 +/- 4 mL/kg/min -> VO2_max_scale 1.574; absolute VO2peak 4.4-4.5 +/- 0.3-0.4 L/min;
+    vBLa2 16.2-16.4 km/h; vBLa4 17.2-17.4 km/h; 5-km TT 986-998 s; >5 sessions/wk, >2 yr experience,
+    following a 6-wk familiarization at 250-350 min/wk, 6 sessions/wk; Tables 2-3)."
   overrides:
     VO2_max_scale: 1.574
 model_discrepancy:
   status: open
-  notes: "After introducing relative cardiac headroom (R = VO2_max_scale / VO2_max_basal), adaptation.ant
-    cuts the Filipas 2022 VO2max overshoot in half (+4.3% to +6.4% vs empirical +1.3% to +3.0%) and reproduces
-    both the POL second-half plateau (+0.7% vs 0.0%) and the PYR->POL second-half surge (+2.8% vs +2.7%).
-    Residual gap reflects (1) unknown cohort-level baseline trained reserve R0 after the 6-wk familiarization
-    block and (2) the small 0.3%-0.9% empirical edge of PYR->POL over constant POL (below SDC)."
+  notes: "All 10 absolute arm outcomes fall within their empirical 95% population spreads (mean +/- 1.96 SD),
+    and 4-arm MC predictive intervals contain >99% of empirical VO2peak population mass. However, adaptation.ant
+    fails both within-study randomized contrasts and both structural constraints: (1) PYR->POL minus POL
+    mid->post VO2peak surge is +0.0142 vs empirical +0.0270 +/- 0.0053 SE (95% CI [0.0166, 0.0374]; structural
+    criterion >0.015); (2) PYR->POL minus PYR 16-wk vBLa4 (Maintained_Power_scale) contrast is -0.0143 vs
+    empirical +0.0090 +/- 0.0024 SE (95% CI [0.0043, 0.0137]), as the model ranks POL->PYR (1.0182) and
+    PYR (1.0169) above PYR->POL (1.0026) and POL (1.0015), inverting the empirical vBLa4 ordering; and
+    (3) constant POL 16-wk VO2_max_scale (1.0393) slightly exceeds PYR->POL (1.0374)."
 parameters:
   pyr_vo2peak_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_PYR_VO2_max_scale_16wk'
-    description: Pyramidal (PYR) 16-wk relative VO2peak fold change (+1.3 +/- 2.2%, n=15, Table 5)
+    description: Pyramidal (PYR) 16-wk relative VO2peak fold change (+1.3 +/- 2.2% mean +/- SD, d=0.21, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.013
-    reported_se: 0.0057
+    reported_sd: 0.022
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.001
-    - 1.025
+    - 0.9699
+    - 1.0561
   pol_vo2peak_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_POL_VO2_max_scale_16wk'
-    description: Polarized (POL) 16-wk relative VO2peak fold change (+2.1 +/- 3.0%, n=15, Table 5)
+    description: Polarized (POL) 16-wk relative VO2peak fold change (+2.1 +/- 3.0% mean +/- SD, d=0.40, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.021
-    reported_se: 0.0077
+    reported_sd: 0.03
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.004
-    - 1.038
+    - 0.9622
+    - 1.0798
   pyr_to_pol_vo2peak_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_PYR_POL_VO2_max_scale_16wk'
-    description: PYR->POL (Lydiard-like base-to-sharpening) 16-wk relative VO2peak fold change (+3.0 +/- 2.8%, n=15, Table 5)
-    reported_value: 1.030
-    reported_se: 0.0072
+    description: PYR->POL (Lydiard-like base-to-sharpening) 16-wk relative VO2peak fold change (+3.0 +/- 2.8% mean +/- SD, d=0.40, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.03
+    reported_sd: 0.028
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.015
-    - 1.045
+    - 0.9751
+    - 1.0849
   pol_to_pyr_vo2peak_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_POL_PYR_VO2_max_scale_16wk'
-    description: POL->PYR (reverse) 16-wk relative VO2peak fold change (+3.0 +/- 2.7%, n=15, Table 5)
-    reported_value: 1.030
-    reported_se: 0.0070
+    description: POL->PYR (reverse) 16-wk relative VO2peak fold change (+3.0 +/- 2.7% mean +/- SD, d=0.47, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.03
+    reported_sd: 0.027
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.015
-    - 1.045
+    - 0.9771
+    - 1.0829
   pol_vo2peak_mid_to_post_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_POL_VO2_max_scale_wk9_16'
-    description: Constant POL second-half (wk 9-16, mid->post) VO2peak fold change (0.0 +/- 1.3% plateau, Table 5)
-    reported_value: 1.000
-    reported_se: 0.0034
+    description: Constant POL second-half (wk 9-16, mid->post) VO2peak fold change (0.0 +/- 1.3% mean +/- SD, d=0.00 plateau, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.0
+    reported_sd: 0.013
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 0.993
-    - 1.007
+    - 0.9745
+    - 1.0255
   pyr_to_pol_vo2peak_mid_to_post_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_PYR_POL_VO2_max_scale_wk9_16'
-    description: PYR->POL second-half (wk 9-16, mid->post) VO2peak surge upon switching to POL (+2.7 +/- 1.6%, Table 5)
+    description: PYR->POL second-half (wk 9-16, mid->post) VO2peak surge upon switching to POL (+2.7 +/- 1.6% mean +/- SD, d=0.37, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.027
-    reported_se: 0.0041
+    reported_sd: 0.016
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.018
-    - 1.036
+    - 0.9956
+    - 1.0584
   pyr_vbla4_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_PYR_Maintained_Power_scale_16wk'
-    description: Pyramidal (PYR) 16-wk velocity at 4 mmol/L lactate (vBLa4) fold change (+0.6 +/- 0.6%, Table 5)
+    description: Pyramidal (PYR) 16-wk velocity at 4 mmol/L lactate (vBLa4) fold change (+0.6 +/- 0.6% mean +/- SD, d=0.10, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.006
-    reported_se: 0.0015
+    reported_sd: 0.006
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.003
-    - 1.009
+    - 0.9942
+    - 1.0178
   pol_vbla4_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_POL_Maintained_Power_scale_16wk'
-    description: Polarized (POL) 16-wk vBLa4 fold change (+1.2 +/- 1.1%, Table 5)
+    description: Polarized (POL) 16-wk vBLa4 fold change (+1.2 +/- 1.1% mean +/- SD, d=0.25, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.012
-    reported_se: 0.0028
+    reported_sd: 0.011
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.006
-    - 1.018
+    - 0.9904
+    - 1.0336
   pyr_to_pol_vbla4_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_PYR_POL_Maintained_Power_scale_16wk'
-    description: PYR->POL 16-wk vBLa4 fold change (+1.5 +/- 0.7%, largest of all 4 arms, Table 5)
+    description: PYR->POL 16-wk vBLa4 fold change (+1.5 +/- 0.7% mean +/- SD, d=0.22, largest of all 4 arms, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.015
-    reported_se: 0.0018
+    reported_sd: 0.007
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.011
-    - 1.019
+    - 1.0013
+    - 1.0287
   pol_to_pyr_vbla4_16wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Filipas_POL_PYR_Maintained_Power_scale_16wk'
-    description: POL->PYR 16-wk vBLa4 fold change (+0.9 +/- 0.8%, Table 5)
+    description: POL->PYR 16-wk vBLa4 fold change (+0.9 +/- 0.8% mean +/- SD, d=0.15, n=15, Table 5). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.009
-    reported_se: 0.0021
+    reported_sd: 0.008
+    n: 15
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.005
-    - 1.013
+    - 0.9933
+    - 1.0247
+  pyr_to_pol_minus_pol_vo2peak_mid_to_post_diff:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_POL_minus_POL_VO2_max_scale_wk9_16'
+    description: Within-study randomized contrast in second-half (wk 9-16, mid->post) VO2peak fold change (PYR->POL +2.7 +/- 1.6% minus POL 0.0 +/- 1.3%, n=15/arm, diff=+0.0270, between-group SE=0.0053, 95% CI [0.0166, 0.0374], Table 5).
+    reported_value: 0.027
+    reported_se: 0.0053
+    n: 30
+    unit: fold_diff
+    confidence_interval:
+    - 0.0166
+    - 0.0374
+  pyr_to_pol_minus_pyr_vbla4_16wk_diff:
+    model_params:
+    - 'Dynamic(adaptation.ant): Filipas_PYR_POL_minus_PYR_Maintained_Power_scale_16wk'
+    description: Within-study randomized contrast in 16-wk vBLa4 fold change (PYR->POL +1.5 +/- 0.7% minus PYR +0.6 +/- 0.6%, n=15/arm, diff=+0.0090, between-group SE=0.0024, 95% CI [0.0043, 0.0137], Table 5).
+    reported_value: 0.009
+    reported_se: 0.0024
+    n: 30
+    unit: fold_diff
+    confidence_interval:
+    - 0.0043
+    - 0.0137
 structural_constraints:
 - id: pyr_to_pol_beats_constant_and_reverse
   rule: In well-trained endurance runners over 16 TRIMP-matched weeks (Filipas et al. 2022),

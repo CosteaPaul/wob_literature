@@ -14,11 +14,13 @@ parameters:
     description: Age-stratified VO2max_rel prior anchored by howe_2016_endurance_women
       (55.2 +/- 4.3 mL/kg/min, n=15)
     reported_value: 55.2
-    reported_se: 1.11
+    reported_sd: 4.3
+    n: 15
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 37.2
-    - 73.2
+    - 46.77
+    - 63.63
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

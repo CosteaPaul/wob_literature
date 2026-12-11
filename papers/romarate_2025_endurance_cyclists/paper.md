@@ -3,12 +3,14 @@
 * **Authors:** Romarate A, Pinedo-Jauregi A, Feldmann A, Viribay A, Santos-Concejero J
 * **Year:** 2025
 * **Journal:** *European Journal of Sport Science, 25(8), e70025*
-* **DOI:** [10.1002/ejsc.70025](https://doi.org/10.1002/ejsc.70025) (PMID: `40694670`)
+* **DOI:** [10.1002/ejsc.70025](https://doi.org/10.1002/ejsc.70025) (PMID: `40694670`, PMCID: `PMC12282674`)
 
 ## Verbatim Abstract
 
-> See PubMed record for full abstract.
+> The accurate detection of several physiological milestones, such as maximal fat oxidation (MFO), is an important factor for cycling performance and for programming effective and individualised training. However, the procedure to identify the MFO is often too complex and expensive. Near‐infrared spectroscopy (NIRS) technology provides a noninvasive measurement that can be used to detect different physiological variables. The aim of this study was to assess the validity of utilising the muscular oxygen saturation visualisation methodology for the identification of the MFO point in trained cyclists. Twenty‐two recreational endurance‐trained cyclists (19 men and 3 women; age: 27.9 ± 5.4 years; body mass: 69.7 ± 7.1 kg and VO2max: 60.3 ± 7.0 mL/kg/min) performed a submaximal and maximal exhaustion test. All the data were collected on a single day. The validity of the visualisation methodology for the maximal fat oxidation point was analysed against a gas analyser. The detection of maximal fat oxidation (MFO) using the methodology and device employed does not appear to accurately specify the precise point at which MFO occurs (bias = 90 ± 218 s and LOA = 429 s). However, our results indicate that it may be a valid technique for identifying the MFO zone; biases were HR = 4.7 ± 11.9 bpm, VO2 = 1.49 ± 5.7 mL/kg/min and power = 19.5 ± 31.2 W, whereas the concordance coefficients were 0.783, 0.243 and 0.170, respectively. It is not possible to detect MFO using NIRS device. However, it is possible to detect a general zone in which MFO occurs.
 
-## Population $\dot{V}\text{O}_{2\max}$ Summary
+## Verified Full-Text Summary (Cohort, Methods & Tables)
 
-22 recreational endurance-trained cyclists (19 men, 3 women; age 27.9 +/- 5.4 y; VO2max 60.3 +/- 7.0 mL/kg/min).
+* **Cohort:** $N = 22$ recreational endurance-trained cyclists (19 men, 3 women; age $27.9 \pm 5.4\text{ y}$; body mass $69.65 \pm 7.07\text{ kg}$ [rounded $69.7 \pm 7.1\text{ kg}$]; $\dot{V}\text{O}_{2\max}$ $60.3 \pm 6.99\text{ mL/kg/min}$ [rounded $60.3 \pm 7.0$]; $>2\text{ y}$ endurance experience and $>10\text{ h/wk}$ endurance training).
+* **Methods:** Single-day laboratory testing on personal bikes mounted on a Tacx Neo Smart T2800 trainer. Submaximal incremental step test (75 W + 25 W/4 min for women; 100 W + 35 W/4 min for men until $\text{RER} = 1.0$), 15 min rest with 35 g CHO drink, followed by ramp-to-exhaustion $\dot{V}\text{O}_{2\max}$ test (+25–35 W/min) with Ergocard breath-by-breath gas exchange, Polar H10 HR, and vastus lateralis NIRS (Moxy $\text{SmO}_2$).
+* **Table 1 & Results:** Visual $\text{SmO}_2$ breakpoint and segmented regression (Table 1: time bias $42.07 \pm 230.17\text{ s}$, MAPE $61.53\%$; HR bias $1.22 \pm 11.52\text{ bpm}$, LCC $0.78$, MAPE $7.91\%$; $\dot{V}\text{O}_2$ bias $0.52 \pm 5.87\text{ mL/kg/min}$, MAPE $17.16\%$; power bias $7.29 \pm 30.07\text{ W}$, MAPE $18.70\%$) cannot pinpoint the exact MFO time point but identify the general MFO HR/intensity zone.

@@ -5,35 +5,63 @@ year: 2019
 journal: "Science Advances, 5(6), eaaw0341"
 doi: "10.1126/sciadv.aaw0341"
 pmid: "31183404"
+pmcid: "PMC6551185"
 url: "https://doi.org/10.1126/sciadv.aaw0341"
 human_verified: true
 cohort_baseline:
   category: "untrained"
-  notes: "Doubly labeled water (DLW) measurements across multi-week endurance cohorts (RAUSA 20-wk transcontinental runners, Tour de France cyclists, Arctic trekkers) and n=332 adults in Pontzer et al. (2016, Current Biology)."
+  notes: >-
+    Doubly labeled water (DLW) measurements in n=6 Race Across the USA (RAUSA) athletes
+    (5 males 34-73 yr, 1 female 32 yr; 4957 km over 20 wk, ~42.2 km/day, 6 days/wk; n=3
+    completed 20 wk with respirometry RMR and BIA FFM, n=2 completed accelerated 14-wk/100-d
+    schedule, n=1 dropped out at wk 8) combined with published endurance events (0.5-95 d;
+    11-h Ironman 9.4x, 25-h ultramarathon 8.5x, 10-d Arctic trekking 6.6x, 23-d Tour de France
+    4.9x BMR; SusMS vs ln duration r^2=0.98, n=11, P<0.001) and n=29 ad libitum endurance
+    (n=23) plus overfeeding (n=6) studies.
   overrides: {}
 
 parameters:
   habitual_resting_daily_scope_bmr:
     model_params: ["Dynamic(adaptation.ant): Additive_Scope_rest"]
-    description: "Baseline daily metabolic scope (TEE / BMR) at rest / habitual daily living before structured exercise training (Pontzer 2016 / Thurber & Pontzer 2019 Pre-Race = 1.76, range 1.59-1.92 x BMR)"
-    reported_value: 1.68
-    reported_se: 0.08
+    description: >-
+      Pre-Race habitual daily metabolic scope (TEE / RMR) in the n=3 RAUSA runners with
+      measured respirometry RMR (5-day Pre-Race DLW window with 4.0 km/day running): mean
+      1.76 x BMR, exact reported range [1.59, 1.92] x BMR (SD not reported in main text;
+      global habitual daily life across cohorts is <= 2 x BMR, Fig. 1C).
+    reported_value: 1.76
+    reported_sd: null
+    n: 3
+    reported_se: null
     unit: "x_BMR"
-    confidence_interval: [1.55, 1.85]
+    confidence_interval: [1.59, 1.92]
   sustained_metabolic_scope_ceiling_untrained_bmr:
     model_params: ["Dynamic(adaptation.ant): SusMS_ceiling_untrained"]
-    description: "Alimentary and multi-week sustained metabolic scope ceiling (SusMS = TEE / BMR) in untrained/standard humans (~2.50 x BMR asymptote; 2.36 +/- 0.59 x BMR alimentary limit)"
-    reported_value: 2.50
-    reported_se: 0.15
+    description: >-
+      Alimentary sustained energy intake limit across n=29 studies (n=23 ad libitum endurance
+      + n=6 overfeeding studies; 1 kg/day = 5 x BMR ~ 7650 kcal/kg): mean 2.36 +/- 0.59 x BMR
+      (empirical 95% population spread mean +/- 1.96 SD = [1.20, 3.52] x BMR). Reduced major
+      axis regression for zero energy balance gives 95% CI [2.20, 2.35] x BMR (slope -0.17,
+      95% CI [-0.22, -0.13]); SusMS vs duration curve flattens at ~2.5 x BMR (Fig. 1B).
+    reported_value: 2.36
+    reported_sd: 0.59
+    n: 29
+    reported_se: null
     unit: "x_BMR"
-    confidence_interval: [2.25, 2.75]
+    confidence_interval: [1.20, 3.52]
   rausa_metabolic_compensation_scope_reduction_bmr:
     model_params: ["Dynamic(adaptation.ant): Metabolic_Compensation_high_load"]
-    description: "Constrained TEE metabolic compensation (reduction in non-exercise expenditure under high multi-week endurance load: 596 kcal/day, range 400-923 kcal/day ~ 0.32 x BMR)"
-    reported_value: 0.32
-    reported_se: 0.06
+    description: >-
+      Constrained TEE metabolic compensation in n=3 RAUSA Week 20 finishers with measured RMR:
+      observed Week 20 TEE (4906 +/- 864 kcal/day, scope 2.81, range 2.74-2.89, implying mean
+      RMR ~ 1746 kcal/day) was 596 kcal/day lower (exact reported range 400-923 kcal/day) than
+      predicted after accounting for body mass, FFM (42 kcal/day/kg), mileage, and elevation,
+      corresponding to 0.34 x BMR (range [0.23, 0.53] x BMR; SD not reported in main text).
+    reported_value: 0.34
+    reported_sd: null
+    n: 3
+    reported_se: null
     unit: "x_BMR"
-    confidence_interval: [0.22, 0.45]
+    confidence_interval: [0.23, 0.53]
 
 structural_constraints:
   - id: pontzer_2019_elite_vs_untrained_20h_budget_and_overtraining_inversion

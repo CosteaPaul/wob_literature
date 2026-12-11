@@ -7,6 +7,7 @@ year: 2026
 journal: Genes, 17(9), 1133
 doi: 10.3390/genes17091133
 pmid: '42793027'
+pmcid: PMC13606086
 url: https://doi.org/10.3390/genes17091133
 human_verified: true
 parameters:
@@ -16,11 +17,13 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by oncel_2026_elite_runners
       (71.8 +/- 4.9 mL/kg/min, n=20)
     reported_value: 71.8
-    reported_se: 1.096
+    reported_sd: 4.9
+    n: 20
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 53.8
-    - 89.8
+    - 62.2
+    - 81.4
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
@@ -46,6 +49,32 @@ observations:
     - 18
     - 35
     fitness_cohort: elite
+    condition: treadmill_running
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 57.9
+  sd: 3.6
+  n: 20
+  stratum:
+    sex: M
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: recreationally_active
+    condition: treadmill_running
+    age_group: young_adult
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 58.6
+  sd: 5.8
+  n: 20
+  stratum:
+    sex: F
+    age_range:
+    - 18
+    - 35
+    fitness_cohort: recreationally_active
     condition: treadmill_running
     age_group: young_adult
 intervention_status: not_modelable

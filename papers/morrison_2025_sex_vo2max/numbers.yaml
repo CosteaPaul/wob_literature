@@ -6,6 +6,7 @@ year: 2025
 journal: Echo Research and Practice, 12(1), 2
 doi: 10.1186/s44156-024-00066-9
 pmid: '39828701'
+pmcid: PMC11744966
 url: https://doi.org/10.1186/s44156-024-00066-9
 human_verified: true
 parameters:
@@ -13,18 +14,20 @@ parameters:
     model_params:
     - Prior(VO2max_rel, M, endurance_trained)
     description: Stratum-pooled VO2max_rel prior anchored by morrison_2025_sex_vo2max
-      (54.0 +/- 6.0 mL/kg/min, n=42)
-    reported_value: 54.0
-    reported_se: 0.926
+      (53.8 +/- 6.4 mL/kg/min, n=42; Table 1 rounded 54 +/- 6)
+    reported_value: 53.8
+    reported_sd: 6.4
+    n: 42
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 36.0
-    - 72.0
+    - 41.26
+    - 66.34
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
-  mean: 54.0
-  sd: 6.0
+  mean: 53.8
+  sd: 6.4
   n: 42
   stratum:
     sex: M
@@ -36,7 +39,7 @@ observations:
     age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
-  mean: 50.0
+  mean: 50.5
   sd: 7.0
   n: 26
   stratum:
@@ -46,6 +49,32 @@ observations:
     - 50
     fitness_cohort: endurance_trained
     condition: cycling
+    age_group: young_adult
+- param: HR_rest
+  unit: bpm
+  mean: 55.0
+  sd: 9.0
+  n: 42
+  stratum:
+    sex: M
+    age_range:
+    - 20
+    - 50
+    fitness_cohort: endurance_trained
+    condition: resting_supine
+    age_group: young_adult
+- param: HR_rest
+  unit: bpm
+  mean: 57.0
+  sd: 8.0
+  n: 26
+  stratum:
+    sex: F
+    age_range:
+    - 20
+    - 50
+    fitness_cohort: endurance_trained
+    condition: resting_supine
     age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: sex differences in resting echocardiography

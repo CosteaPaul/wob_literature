@@ -9,10 +9,16 @@ endurance runners (n = 60 analysed, baseline VO2peak = 68 +/- 4 mL/kg/min):
 """
 from pathlib import Path
 from typing import Any, Dict, List
+from scipy.stats import norm
 import yaml
 
 from wob_physio.model import load_adaptation_model
-from wob_physio.training import TrainingPhase, TrainingProgram, simulate_training_program
+from wob_physio.training import (
+    TrainingPhase,
+    TrainingProgram,
+    simulate_training_program,
+    simulate_training_program_mc,
+)
 
 HERE = Path(__file__).resolve().parent
 
@@ -126,19 +132,23 @@ def _build_mesocycle(kind: str) -> List[TrainingPhase]:
     raise ValueError(f"Unknown mesocycle kind: {kind!r}")
 
 
-def _simulate_all_arms(data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    cohort_cfg = data.get("cohort_baseline", {})
-    cohort = cohort_cfg.get("category", "trained")
-    overrides = cohort_cfg.get("overrides") or None
-    r_adapt = load_adaptation_model()
+def _build_programs() -> Dict[str, TrainingProgram]:
     pyr = _build_mesocycle("PYR")
     pol = _build_mesocycle("POL")
-    programs = {
+    return {
         "PYR": TrainingProgram(name="Filipas 2022 PYR (16 wk)", phases=pyr + pyr),
         "POL": TrainingProgram(name="Filipas 2022 POL (16 wk)", phases=pol + pol),
         "PYR_POL": TrainingProgram(name="Filipas 2022 PYR->POL (16 wk)", phases=pyr + pol),
         "POL_PYR": TrainingProgram(name="Filipas 2022 POL->PYR (16 wk)", phases=pol + pyr),
     }
+
+
+def _simulate_all_arms(data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    cohort_cfg = data.get("cohort_baseline", {})
+    cohort = cohort_cfg.get("category", "trained")
+    overrides = cohort_cfg.get("overrides") or None
+    r_adapt = load_adaptation_model()
+    programs = _build_programs()
     return {
         arm: simulate_training_program(
             prog,
@@ -161,17 +171,24 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     sims = _simulate_all_arms(data)
 
+    pol_m2p = _mid_to_post_ratio(sims["POL"], "VO2_max_scale")
+    p2p_m2p = _mid_to_post_ratio(sims["PYR_POL"], "VO2_max_scale")
+    pyr_vbla4 = float(sims["PYR"]["fold_changes"]["Maintained_Power_scale"])
+    p2p_vbla4 = float(sims["PYR_POL"]["fold_changes"]["Maintained_Power_scale"])
+
     obs_map = {
         "pyr_vo2peak_16wk_fold": float(sims["PYR"]["fold_changes"]["VO2_max_scale"]),
         "pol_vo2peak_16wk_fold": float(sims["POL"]["fold_changes"]["VO2_max_scale"]),
         "pyr_to_pol_vo2peak_16wk_fold": float(sims["PYR_POL"]["fold_changes"]["VO2_max_scale"]),
         "pol_to_pyr_vo2peak_16wk_fold": float(sims["POL_PYR"]["fold_changes"]["VO2_max_scale"]),
-        "pol_vo2peak_mid_to_post_fold": _mid_to_post_ratio(sims["POL"], "VO2_max_scale"),
-        "pyr_to_pol_vo2peak_mid_to_post_fold": _mid_to_post_ratio(sims["PYR_POL"], "VO2_max_scale"),
-        "pyr_vbla4_16wk_fold": float(sims["PYR"]["fold_changes"]["Maintained_Power_scale"]),
+        "pol_vo2peak_mid_to_post_fold": pol_m2p,
+        "pyr_to_pol_vo2peak_mid_to_post_fold": p2p_m2p,
+        "pyr_vbla4_16wk_fold": pyr_vbla4,
         "pol_vbla4_16wk_fold": float(sims["POL"]["fold_changes"]["Maintained_Power_scale"]),
-        "pyr_to_pol_vbla4_16wk_fold": float(sims["PYR_POL"]["fold_changes"]["Maintained_Power_scale"]),
+        "pyr_to_pol_vbla4_16wk_fold": p2p_vbla4,
         "pol_to_pyr_vbla4_16wk_fold": float(sims["POL_PYR"]["fold_changes"]["Maintained_Power_scale"]),
+        "pyr_to_pol_minus_pol_vo2peak_mid_to_post_diff": p2p_m2p - pol_m2p,
+        "pyr_to_pol_minus_pyr_vbla4_16wk_diff": p2p_vbla4 - pyr_vbla4,
     }
 
     results: List[Dict[str, Any]] = []
@@ -188,7 +205,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "model_value": obs_val,
             "unit": pspec["unit"],
             "reported_value": pspec["reported_value"],
-            "reported_se": pspec["reported_se"],
+            "reported_se": pspec.get("reported_se"),
             "ci_min": plo,
             "ci_max": phi,
             "passed": passed,
@@ -241,6 +258,63 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
             "passed": c2_pass,
         },
     ]
+
+
+def run_distributional_checks(mc_samples: int = 100, seed: int = 42) -> Dict[str, Any]:
+    """Check that the model's 95% Monte Carlo predictive interval contains the empirical
+    population spread (mean +/- SD) reported for 16-week VO2peak fold changes across all four arms.
+    """
+    data = load_numbers()
+    cohort_cfg = data.get("cohort_baseline", {})
+    cohort = cohort_cfg.get("category", "trained")
+    overrides = cohort_cfg.get("overrides") or None
+    programs = _build_programs()
+    meas_cv = {"VO2_max_scale": 0.025}
+
+    arm_param_map = (
+        ("PYR", "pyr_vo2peak_16wk_fold", seed),
+        ("POL", "pol_vo2peak_16wk_fold", seed + 1),
+        ("PYR_POL", "pyr_to_pol_vo2peak_16wk_fold", seed + 2),
+        ("POL_PYR", "pol_to_pyr_vo2peak_16wk_fold", seed + 3),
+    )
+
+    arm_stats: Dict[str, Dict[str, Any]] = {}
+    all_ok = True
+    for arm_key, param_key, arm_seed in arm_param_map:
+        res = simulate_training_program_mc(
+            programs[arm_key],
+            cohort=cohort,
+            initial_state=overrides,
+            n_samples=mc_samples,
+            seed=arm_seed,
+            steps_per_day=1,
+            measurement_cv_spec=meas_cv,
+        )
+        ci = res["mc_fold_ci"]["VO2_max_scale"]
+        spec = data["parameters"][param_key]
+        emp_mean = float(spec["reported_value"])
+        emp_sd = float(spec["reported_sd"])
+        contained_mass = float(
+            norm.cdf(ci["ci95_hi"], loc=emp_mean, scale=emp_sd)
+            - norm.cdf(ci["ci95_lo"], loc=emp_mean, scale=emp_sd)
+        )
+        arm_ok = contained_mass >= 0.85
+        all_ok = all_ok and arm_ok
+        arm_stats[arm_key] = {
+            "mc_mean": float(ci["mean"]),
+            "mc_ci95_lo": float(ci["ci95_lo"]),
+            "mc_ci95_hi": float(ci["ci95_hi"]),
+            "emp_mean": emp_mean,
+            "emp_sd": emp_sd,
+            "contained_mass": contained_mass,
+            "passed": arm_ok,
+        }
+
+    return {
+        "paper_id": data["paper_id"],
+        "arms": arm_stats,
+        "passed": all_ok,
+    }
 
 
 def test_filipas_2022_pyramidal_vs_polarized():

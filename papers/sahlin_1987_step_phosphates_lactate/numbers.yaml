@@ -2,47 +2,245 @@ paper_id: sahlin_1987_step_phosphates_lactate
 title: Redox state and lactate accumulation in human skeletal muscle during dynamic exercise.
 authors: Sahlin K, Katz A, Henriksson J
 year: 1987
-journal: The Biochemical journal, 245(2), 551-6
+journal: The Biochemical journal, 245(2), 551-556
 doi: 10.1042/bj2450551
 pmid: '3663177'
 url: https://doi.org/10.1042/bj2450551
 human_verified: false
+model_discrepancy:
+  status: open
+  notes: >-
+    Two empirical discrepancies against Sahlin et al. (1987) Table 1 & Table 2 (n=10,
+    converted from mmol/kg dry wt via 3.0 L intracellular water/kg dry wt):
+    (1) at 40% VO2max (10 min), model M_legs_Lac_intra is 2.40 mM vs empirical 0.90 +/- 0.63 mM SD
+    (Table 2: 2.7 +/- 0.6 SEM mmol/kg dry wt; 95% spread [0.0, 2.14] mM);
+    (2) at 75% VO2max (10 min), model M_legs_PCr_total is 19.27 mM (-25.9% from rest) vs empirical
+    11.23 +/- 3.06 mM SD (Table 1: 33.7 +/- 2.9 SEM mmol/kg dry wt, -57.4% from rest;
+    95% spread [5.24, 17.22] mM). All other 11 checks and monotonic structural constraints pass.
 parameters:
-  pcr_drop_40pct_vo2max_pct:
+  pcr_40pct_mM:
     model_params:
-    - 'Dynamic: % PCr drop in M_legs after 10 min @ 40% VO2max'
-    description: Percentage decrease in quadriceps PCr after 10 min cycling at 40% VO2max
-    reported_value: 11.0
-    reported_se: 3.0
-    unit: '%'
+    - 'Dynamic: M_legs_PCr_total after 10 min @ 40% VO2max'
+    description: >-
+      Quadriceps intracellular PCr after 10 min cycling at 40% VO2max.
+      Table 1 (p. 553): 70.7 +/- 2.0 mmol/kg dry wt (mean +/- SEM, n=10; SD = 6.32 mmol/kg dw;
+      -10.7% vs rest 79.2 +/- 2.5 mmol/kg dw, abstract states 11%).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 23.57
+    reported_sd: 2.11
+    n: 10
+    reported_se: null
+    unit: mmol/L
     confidence_interval:
-    - 5.0
-    - 18.0
+    - 19.43
+    - 27.70
+  pcr_75pct_mM:
+    model_params:
+    - 'Dynamic: M_legs_PCr_total after 10 min @ 75% VO2max'
+    description: >-
+      Quadriceps intracellular PCr after 10 min cycling at 75% VO2max.
+      Table 1 (p. 553): 33.7 +/- 2.9 mmol/kg dry wt (mean +/- SEM, n=10; SD = 9.17 mmol/kg dw;
+      -57.4% vs rest 79.2 +/- 2.5 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 11.23
+    reported_sd: 3.06
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 5.24
+    - 17.22
+  pcr_100pct_mM:
+    model_params:
+    - 'Dynamic: M_legs_PCr_total at fatigue (4.8 min) @ 100% VO2max'
+    description: >-
+      Quadriceps intracellular PCr at fatigue (4.8 +/- 0.6 min SEM) at 100% VO2max.
+      Table 1 (p. 553): 16.6 +/- 4.9 mmol/kg dry wt (mean +/- SEM, n=10; SD = 15.50 mmol/kg dw;
+      -79.0% vs rest 79.2 +/- 2.5 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD, floored at 0.0.
+    reported_value: 5.53
+    reported_sd: 5.17
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 0.0
+    - 15.66
+  atp_100pct_mM:
+    model_params:
+    - 'Dynamic: M_legs ATP (fiber-weighted) at fatigue (4.8 min) @ 100% VO2max'
+    description: >-
+      Quadriceps intracellular ATP at fatigue (4.8 min) at 100% VO2max.
+      Table 1 (p. 553): 19.9 +/- 0.6 mmol/kg dry wt (mean +/- SEM, n=10; SD = 1.90 mmol/kg dw;
+      vs rest 24.2 +/- 0.4 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 6.63
+    reported_sd: 0.63
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 5.39
+    - 7.87
+  delta_pi_40pct_mM:
+    model_params:
+    - 'Dynamic: M_legs delta Pi (fiber-weighted) after 10 min @ 40% VO2max'
+    description: >-
+      Increase in quadriceps inorganic phosphate (delta Pi) after 10 min at 40% VO2max.
+      Table 1 (p. 553): 9.3 +/- 1.1 mmol/kg dry wt (mean +/- SEM, n=10; SD = 3.48 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 3.10
+    reported_sd: 1.16
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 0.83
+    - 5.37
+  delta_pi_75pct_mM:
+    model_params:
+    - 'Dynamic: M_legs delta Pi (fiber-weighted) after 10 min @ 75% VO2max'
+    description: >-
+      Increase in quadriceps inorganic phosphate (delta Pi) after 10 min at 75% VO2max.
+      Table 1 (p. 553): 42.3 +/- 3.9 mmol/kg dry wt (mean +/- SEM, n=10; SD = 12.33 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 14.10
+    reported_sd: 4.11
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 6.04
+    - 22.16
+  delta_pi_100pct_mM:
+    model_params:
+    - 'Dynamic: M_legs delta Pi (fiber-weighted) at fatigue (4.8 min) @ 100% VO2max'
+    description: >-
+      Increase in quadriceps inorganic phosphate (delta Pi) at fatigue (4.8 min) at 100% VO2max.
+      Table 1 (p. 553): 59.7 +/- 4.0 mmol/kg dry wt (mean +/- SEM, n=10; SD = 12.65 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 19.90
+    reported_sd: 4.22
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 11.64
+    - 28.16
   muscle_lac_40pct_mM:
     model_params:
     - 'Dynamic: M_legs_Lac_intra after 10 min @ 40% VO2max'
-    description: Quadriceps intracellular lactate after 10 min at 40% VO2max (near resting 1-3 mM)
-    reported_value: 1.8
-    reported_se: 0.5
+    description: >-
+      Quadriceps intracellular lactate after 10 min at 40% VO2max (unchanged from rest 1.8 +/- 0.2).
+      Table 2 (p. 554): 2.7 +/- 0.6 mmol/kg dry wt (mean +/- SEM, n=10; SD = 1.90 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD, floored at 0.0.
+    reported_value: 0.90
+    reported_sd: 0.63
+    n: 10
+    reported_se: null
     unit: mmol/L
     confidence_interval:
-    - 0.8
-    - 3.5
-  pcr_drop_100pct_vo2max_pct:
+    - 0.0
+    - 2.14
+  muscle_lac_75pct_mM:
     model_params:
-    - 'Dynamic: % PCr drop in M_legs after 4.8 min @ 100% VO2max'
-    description: Percentage decrease in quadriceps PCr at exhaustion (4.8 min) at 100% VO2max
-    reported_value: 68.0
-    reported_se: 8.0
-    unit: '%'
+    - 'Dynamic: M_legs_Lac_intra after 10 min @ 75% VO2max'
+    description: >-
+      Quadriceps intracellular lactate after 10 min at 75% VO2max.
+      Table 2 (p. 554): 33.5 +/- 5.1 mmol/kg dry wt (mean +/- SEM, n=10; SD = 16.13 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 11.17
+    reported_sd: 5.38
+    n: 10
+    reported_se: null
+    unit: mmol/L
     confidence_interval:
-    - 48.0
-    - 88.0
+    - 0.63
+    - 21.70
+  muscle_lac_100pct_mM:
+    model_params:
+    - 'Dynamic: M_legs_Lac_intra at fatigue (4.8 min) @ 100% VO2max'
+    description: >-
+      Quadriceps intracellular lactate at fatigue (4.8 min) at 100% VO2max.
+      Table 2 (p. 554): 100.0 +/- 5.5 mmol/kg dry wt (mean +/- SEM, n=10; SD = 17.39 mmol/kg dw).
+      Converted to mmol/L intracellular water dividing by 3.0 L/kg dry wt.
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 33.33
+    reported_sd: 5.80
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 21.97
+    - 44.70
+  blood_lac_40pct_mM:
+    model_params:
+    - 'Dynamic: B_lactate after 9-10 min @ 40% VO2max'
+    description: >-
+      Capillary fingertip blood lactate at 40% VO2max (unchanged from rest).
+      Results (p. 552): 1.4 +/- 0.1 mM (mean +/- SEM, n=10; SD = 0.32 mM).
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 1.40
+    reported_sd: 0.32
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 0.78
+    - 2.02
+  blood_lac_75pct_9min_mM:
+    model_params:
+    - 'Dynamic: B_lactate after 9 min @ 75% VO2max'
+    description: >-
+      Capillary fingertip blood lactate at 9 min of 75% VO2max cycling (5 min value was 3.8 +/- 0.5 mM).
+      Results (p. 552): 4.3 +/- 0.6 mM (mean +/- SEM, n=10; SD = 1.90 mM).
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 4.30
+    reported_sd: 1.90
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 0.58
+    - 8.02
+  blood_lac_post5min_mM:
+    model_params:
+    - 'Dynamic: B_lactate 5 min post-fatigue after 100% VO2max'
+    description: >-
+      Capillary fingertip blood lactate 5 min after termination of exhaustive cycling at 100% VO2max.
+      Results (p. 552): 11.3 +/- 0.4 mM (mean +/- SEM, n=10; SD = 1.26 mM).
+      95% population spread = mean +/- 1.96 SD.
+    reported_value: 11.30
+    reported_sd: 1.26
+    n: 10
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 8.82
+    - 13.78
 protocol:
+  sequential: true
+  transition_min: 0.75
+  dur_40_min: 10.0
+  dur_75_min: 10.0
+  dur_100_min: 4.8
+  post_recovery_min: 5.0
   power_40_w: 85.0
-  power_75_w: 165.0
+  power_75_w: 185.0
   power_100_w: 235.0
+  cohort_vo2max_l_min: 4.1
+  cohort_power_100_w: 292.0
+  dry_wt_to_icw_l_per_kg: 3.0
 structural_constraints:
 - id: progressive_pcr_depletion_and_lactate_across_steps
-  rule: PCr(40%) > PCr(75%) > PCr(100%) and Lac(40%) < Lac(75%) < Lac(100%)
-  criterion: Monotonic PCr depletion and intracellular lactate accumulation across 40%, 75%, and 100% VO2max steps
+  rule: PCr(40%) > PCr(75%) > PCr(100%), Lac_m(40%) < Lac_m(75%) < Lac_m(100%), and Lac_b(40%) < Lac_b(75%, 9m) < Lac_b(post 5m)
+  criterion: Monotonic PCr depletion, intracellular muscle lactate accumulation, and blood lactate rise across 40%, 75%, and 100% VO2max sequential steps

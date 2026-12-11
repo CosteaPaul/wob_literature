@@ -16,11 +16,13 @@ parameters:
     description: Stratum-pooled VO2max_rel prior anchored by cerezuela_2018_welltrained_runners
       (60.2 +/- 4.3 mL/kg/min, n=22)
     reported_value: 60.2
-    reported_se: 0.917
+    reported_sd: 4.3
+    n: 22
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 42.2
-    - 78.2
+    - 51.8
+    - 68.6
 observations:
 - param: VO2max_rel
   unit: mL/kg/min

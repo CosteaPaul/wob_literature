@@ -1,6 +1,7 @@
 paper_id: broome_2022_middleaged_untrained
 title: MitoQ supplementation augments acute exercise-induced increases in muscle PGC1α
-  mRNA in untrained middle-aged men
+  mRNA and improves training-induced increases in peak power independent of mitochondrial
+  content and function in untrained middle-aged men
 authors: Broome SC, Pham T, Braakhuis AJ, Narang R, Wang HW, Hickey AJR, Mitchell
   CJ, Merry TL
 year: 2022
@@ -16,11 +17,13 @@ parameters:
     description: Age-stratified VO2max_rel prior anchored by broome_2022_middleaged_untrained
       (39.6 +/- 7.9 mL/kg/min, n=23)
     reported_value: 39.6
-    reported_se: 1.647
+    reported_sd: 7.9
+    n: 23
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 21.6
-    - 57.6
+    - 24.1
+    - 55.1
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
@@ -36,5 +39,6 @@ observations:
     fitness_cohort: untrained
     condition: cycling
 intervention_status: not_modelable
-intervention_reason: 'supplement_trial: 3-wk HIIT + MitoQ antioxidant trial; abstract
-  omits post-training VO2peak mean +/- SD'
+intervention_reason: 'supplement_trial: 3-wk HIIT + MitoQ antioxidant trial; post-training
+  VO2peak reported only as % change (placebo +9.52 +/- 9.21%, MitoQ +10.03 +/- 11.97%),
+  not post-training mean +/- SD'

@@ -1,66 +1,156 @@
 paper_id: scribbans_2014_recreational_lvhit
-title: Fibre-specific responses to endurance and low volume high intensity interval
-  training
-authors: Scribbans TD, Edgett BA, Vorobej K, Mitchell AS, Joanisse SD, Matusiak JB,
-  Parise G, Quadrilatero J, Gurd BJ
+title: "Fibre-Specific Responses to Endurance and Low Volume High Intensity Interval Training: Striking Similarities in Acute and Chronic Adaptation"
+authors: "Scribbans TD, Edgett BA, Vorobej K, Mitchell AS, Joanisse SD, Matusiak JB, Parise G, Quadrilatero J, Gurd BJ"
 year: 2014
-journal: PLoS One, 9(6), e98119
-doi: 10.1371/journal.pone.0098119
-pmid: '24901767'
-url: https://doi.org/10.1371/journal.pone.0098119
+journal: "PLoS One, 9(6), e98119"
+doi: "10.1371/journal.pone.0098119"
+pmid: "24901767"
+pmcid: "PMC4047011"
+url: "https://doi.org/10.1371/journal.pone.0098119"
 human_verified: true
 intervention_status: modelable
+model_discrepancy:
+  status: open
+  notes: >-
+    Under the verified 6-wk 4-min LV-HIT protocol (23 sessions: 8x20s at ~170% VO2peak with 10s
+    unloaded rest = 4.0 min/session; previously mis-encoded as 8.0 min), wob_human_physiology
+    predicts insufficient peripheral and central adaptation in recreationally_active subjects:
+    legs_Vv_mito decreases (0.957x vs p<0.05 SDH increase across Type I/IIA/IIAX-IIX fibres),
+    legs Cap_ratio is flat (1.003x vs p<0.05 capillary density increase), VO2peak fold is 1.046x
+    (vs +13.9% in Results text / 1.137x in Table 3), and the 95% MC predictive interval
+    ([0.978, 1.119]) fails to cover the empirical LV-HIT mean fold change (1.137x).
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    Experiment 2: N=19 recreationally active adults (16M/3F, <=3 h/wk aerobic exercise, no
+    structured training in past 6 mo), VO2peak-matched into END (n=9; age 21 +/- 4 yr;
+    Pre VO2peak 47.6 +/- 8.3 mL/kg/min, Table 3) and LV-HIT (n=10; age 21 +/- 2 yr;
+    Pre VO2peak 48.3 +/- 6.1 mL/kg/min, Table 3). Note: the published Abstract accidentally
+    swapped the END and LV-HIT relative VO2peak labels relative to Table 3 and Results text.
+    Experiment 1 (acute crossover): n=6 recreationally active men (20.7 +/- 3.8 yr;
+    VO2peak 51.9 +/- 5.1 mL/kg/min, Table 1).
+  overrides: {}
+
 training_programs:
   END_6wk:
-    name: "Scribbans et al. (2014) 6-wk Endurance Cycling (4 d/wk, 30 min at ~65% VO2peak)"
+    name: "Scribbans et al. (2014) 6-wk Endurance Cycling (23 sessions, 30 min at ~65% VO2peak)"
     phases:
-      - name: "6-wk END"
-        weeks: 6.0
+      - name: "Wk 1-3 END (4x/wk, 30 min at ~65% VO2peak)"
+        weeks: 3.0
         modality: "cycling"
         aerobic_sessions_per_week: 4.0
         aerobic_duration_min: 30.0
         aerobic_intensity: 0.65
         progressive_overload: false
-  LV_HIT_6wk:
-    name: "Scribbans et al. (2014) 6-wk Low-Volume HIT (4 d/wk, 8x20s at ~170% VO2peak)"
-    phases:
-      - name: "6-wk LV-HIT"
-        weeks: 6.0
+      - name: "Wk 4 END (3x/wk due to Mid VO2peak test; load adjusted)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 30.0
+        aerobic_intensity: 0.65
+        progressive_overload: true
+      - name: "Wk 5-6 END (4x/wk, adjusted load)"
+        weeks: 2.0
         modality: "cycling"
         aerobic_sessions_per_week: 4.0
-        aerobic_duration_min: 8.0
+        aerobic_duration_min: 30.0
+        aerobic_intensity: 0.65
+        progressive_overload: true
+  LV_HIT_6wk:
+    name: "Scribbans et al. (2014) 6-wk Low-Volume HIT (23 sessions, 8x20s/10s = 4 min at ~170% VO2peak)"
+    phases:
+      - name: "Wk 1-3 LV-HIT (4x/wk, 4 min total / 2.67 min work at ~170% VO2peak)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 4.0
         aerobic_intensity: 0.95
         progressive_overload: false
+      - name: "Wk 4 LV-HIT (3x/wk due to Mid VO2peak test; load adjusted)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 4.0
+        aerobic_intensity: 0.95
+        progressive_overload: true
+      - name: "Wk 5-6 LV-HIT (4x/wk, adjusted load)"
+        weeks: 2.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 4.0
+        aerobic_intensity: 0.95
+        progressive_overload: true
+
 parameters:
   vo2max_rel_stratum_prior:
     model_params:
     - Prior(VO2max_rel, all, recreationally_active)
-    description: Stratum-pooled VO2max_rel prior anchored by scribbans_2014_recreational_lvhit
-      (48.1 +/- 7.0 mL/kg/min, n=19)
-    reported_value: 48.1
-    reported_se: 1.606
+    description: >-
+      Baseline relative VO2peak pooled across Experiment 2 Table 3 (END n=9: 47.6 +/- 8.3;
+      LV-HIT n=10: 48.3 +/- 6.1 -> pooled 47.97 +/- 7.03 mL/kg/min, n=19).
+      Pass interval is exact empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 48.0
+    reported_sd: 7.0
+    n: 19
+    reported_se: null
     unit: mL/kg/min
     confidence_interval:
-    - 30.1
-    - 66.1
+    - 34.2
+    - 61.7
   end_6wk_vo2peak_fold:
     model_params: ["Dynamic(adaptation.ant): VO2_max_scale_END_6wk"]
-    description: "6-wk END VO2peak fold change (48.3 -> 55.0 mL/kg/min, n=9)"
-    reported_value: 1.1387
-    reported_se: 0.04
+    description: >-
+      6-wk END relative VO2peak fold change (Table 3, n=9: Pre 47.6 +/- 8.3 -> Mid 50.6 +/- 7.4
+      -> Post 54.6 +/- 7.6 mL/kg/min; ratio of means = 1.147, Results text mean % change = +15.5%,
+      main effect p<0.05). Paired change SD is not tabulated; pass interval uses the unpaired 95%
+      population spread propagated from Table 3 Pre/Post SDs (ratio SD = 0.258).
+    reported_value: 1.147
+    reported_sd: null
+    n: 9
+    reported_se: null
     unit: fold_change
-    confidence_interval: [1.06, 1.22]
+    confidence_interval: [0.642, 1.653]
   lvhit_6wk_vo2peak_fold:
     model_params: ["Dynamic(adaptation.ant): VO2_max_scale_LVHIT_6wk"]
-    description: "6-wk LV-HIT VO2peak fold change (47.9 -> 54.7 mL/kg/min, n=10)"
-    reported_value: 1.1420
-    reported_se: 0.04
+    description: >-
+      6-wk LV-HIT relative VO2peak fold change (Table 3, n=10: Pre 48.3 +/- 6.1 -> Mid 51.8 +/- 6.0
+      -> Post 54.9 +/- 6.2 mL/kg/min; ratio of means = 1.137, Results text mean % change = +13.9%,
+      main effect p<0.05). Paired change SD is not tabulated; pass interval uses the unpaired 95%
+      population spread propagated from Table 3 Pre/Post SDs (ratio SD = 0.193).
+    reported_value: 1.137
+    reported_sd: null
+    n: 10
+    reported_se: null
     unit: fold_change
-    confidence_interval: [1.06, 1.22]
+    confidence_interval: [0.759, 1.514]
+  lvhit_minus_end_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale_LVHIT_minus_END_6wk"]
+    description: >-
+      Within-study VO2peak-matched randomized contrast in 6-wk relative VO2peak fold change
+      (LV-HIT n=10 minus END n=9: 1.137 - 1.147 = -0.011; Results text +13.9% vs +15.5%;
+      no group x time interaction). Between-group SE = 0.105 from unpaired Table 3 ratio SDs
+      (95% CI [-0.217, +0.196]).
+    reported_value: -0.011
+    reported_se: 0.105
+    n: 19
+    unit: fold_diff
+    confidence_interval: [-0.217, 0.196]
+
+structural_constraints:
+  - id: lvhit_4min_increases_vo2_mito_and_capillaries
+    rule: >-
+      6 weeks of 4-min LV-HIT (8x20s at ~170% VO2peak with 10s rest, 23 sessions) in
+      recreationally active adults produces significant (p<0.05) positive gains in VO2peak
+      (+13.9%, Table 3), fibre-specific SDH activity / mitochondrial content across Type I,
+      IIA, and IIAX/IIX fibres (Fig. 3E-F), and whole-muscle capillary density (Fig. 4B),
+      comparable to 30-min END.
+    criterion: "LVHIT_VO2_fold > 1.05 and LVHIT_legs_Vv_mito_fold > 1.02 and LVHIT_legs_Cap_fold > 1.02"
+
 observations:
 - param: VO2max_rel
   unit: mL/kg/min
-  mean: 48.1
+  mean: 48.0
   sd: 7.0
   n: 19
   stratum:

@@ -10,58 +10,84 @@ url: https://doi.org/10.1002/ejsc.70067
 human_verified: false
 cohort_baseline:
   category: trained
-  notes: "n = 22 well-trained/professional cyclists (21M/1F, age 19.2 +/- 3.6 yr, body mass 70.8 +/- 7.9 kg,
-    recently finished off-season). MIT baseline VO2max = 69.5 +/- 6.0 mL/kg/min (VO2_max_scale 1.609);
+  notes: "n = 22 completed (21M/1F; 43 enrolled, 21 withdrew; age 19.2 +/- 3.6 yr, body mass 70.8 +/- 7.9 kg,
+    height 181 +/- 7 cm, competitive history 4.4 +/- 2.7 yr; 11 Level 5 pro, 8 Level 4 well-trained, 3 Level 3 trained;
+    recently finished off-season). Fixed-sequence two-period within-subject design (MIT first, then 55.1 +/- 16.5 d
+    regular training, then HIT). MIT baseline VO2max = 69.5 +/- 6.0 mL/kg/min (VO2_max_scale 1.609);
     HIT baseline VO2max = 71.1 +/- 6.5 mL/kg/min (VO2_max_scale 1.646)."
   overrides:
     VO2_max_scale: 1.609
 model_discrepancy:
   status: open
   notes: "Blind out-of-sample test exposes two open targets: (1) 5 HIT sessions in 6 d + 6 d active recovery
-    still leaves Q_mito depressed (0.921) and drives Maintained_Power_scale to -3.4% vs empirical +2.1% PO4mmol
-    (same short-block Q_mito/overreaching over-penalization as Cardinale 2021 & Bellinger 2020);
-    (2) At 69.5 mL/kg/min, default R0=1.29 exceeds R_vo2_submax_ceil=1.22 so MIT decays -0.93% VO2 vs empirical +1.6%."
+    still leaves Q_mito depressed and drives Maintained_Power_scale to 0.9605 (-3.95%) vs empirical 1.021 +/- 0.027
+    PO4mmol (outside empirical 95% population spread [0.968, 1.074]);
+    (2) Structural direction fails: model predicts HIT VO2max fold (0.9880) < MIT VO2max fold (0.9907) and
+    HIT Maintained_Power_scale (0.9605) < 1.0, whereas empirically both blocks improve PO4mmol (+4.5% MIT vs +2.1% HIT,
+    p=0.03) and HIT significantly improves VO2max (+2.4%, p<0.01). MC distributional checks also fail on
+    mit_vo2max (mass 0.811), hit_vo2max (mass 0.799), and hit_po4mmol (mass 0.672) due to downward drift."
 parameters:
   mit_vo2max_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Ronnestad2025_MIT_VO2_max_scale'
-    description: 1-wk MIT block (6 x 70-72m @ 78.1% VO2max) + 6 d recovery VO2max fold change (69.5 -> 70.6 mL/kg/min, +1.6%, p=0.06, n=22)
+    description: >-
+      1-wk MIT block (6 x 70-72m @ 78.1 +/- 4.4% VO2max) + 6 d recovery VO2max fold change
+      (69.5 +/- 6.0 -> 70.6 +/- 7.0 mL/kg/min, delta +1.1 +/- 2.7 mL/kg/min, +1.6 +/- 3.9%, p=0.06, n=22;
+      Table 3 & Results). Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.016
-    reported_se: 0.0083
+    reported_sd: 0.039
+    n: 22
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 0.999
-    - 1.033
+    - 0.940
+    - 1.092
   mit_po4mmol_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Ronnestad2025_MIT_Maintained_Power_scale'
-    description: 1-wk MIT block + 6 d recovery PO4mmol fold change (3.96 -> 4.14 W/kg, +4.5 +/- 4.5%, p<0.01, n=22)
+    description: >-
+      1-wk MIT block + 6 d recovery PO4mmol fold change (3.96 +/- 0.43 -> 4.14 +/- 0.47 W/kg,
+      delta +0.18 +/- 0.17 W/kg, Abstract +4.5 +/- 4.5%, p<0.01, n=22; Table 3).
+      Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.045
-    reported_se: 0.0096
+    reported_sd: 0.045
+    n: 22
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.025
-    - 1.065
+    - 0.957
+    - 1.133
   hit_vo2max_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Ronnestad2025_HIT_VO2_max_scale'
-    description: 1-wk HIT block (5 x 29.2m work of 30s/15s @ 90% HRmax) + 6 d recovery VO2max fold change (71.1 -> 72.9 mL/kg/min, +2.5%, p<0.01, n=22)
-    reported_value: 1.025
-    reported_se: 0.0084
+    description: >-
+      1-wk HIT block (5 x 5 x 8.75m of 30s/15s = 29.2m high-intensity work/session @ 90.0% HRmax,
+      83.4% session-avg VO2max) + 6 d recovery VO2max fold change (71.1 +/- 6.5 -> 72.9 +/- 7.3 mL/kg/min,
+      delta +1.7 +/- 2.8 mL/kg/min, +2.4 +/- 3.9%, p<0.01, n=22; Table 3 & Results).
+      Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
+    reported_value: 1.024
+    reported_sd: 0.039
+    n: 22
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.008
-    - 1.042
+    - 0.947
+    - 1.101
   hit_po4mmol_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Ronnestad2025_HIT_Maintained_Power_scale'
-    description: 1-wk HIT block + 6 d recovery PO4mmol fold change (4.07 -> 4.15 W/kg, +2.1 +/- 2.7%, p<0.01, n=22)
+    description: >-
+      1-wk HIT block + 6 d recovery PO4mmol fold change (4.07 +/- 0.50 -> 4.15 +/- 0.50 W/kg,
+      delta +0.08 +/- 0.10 W/kg, Abstract +2.1 +/- 2.7%, p<0.01, n=22; Table 3).
+      Pass interval is the empirical 95% population spread (mean +/- 1.96 SD).
     reported_value: 1.021
-    reported_se: 0.0058
+    reported_sd: 0.027
+    n: 22
+    reported_se: null
     unit: fold_change
     confidence_interval:
-    - 1.009
-    - 1.033
+    - 0.968
+    - 1.074
 structural_constraints:
 - id: mit_beats_hit_on_po4mmol_and_both_improve
   rule: In well-trained/pro cyclists (Ronnestad et al. 2025), both a 1-wk MIT block and a 1-wk HIT

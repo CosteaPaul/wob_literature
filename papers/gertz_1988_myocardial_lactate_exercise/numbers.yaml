@@ -2,7 +2,7 @@ paper_id: gertz_1988_myocardial_lactate_exercise
 title: Myocardial substrate utilization during exercise in humans. Dual carbon-labeled carbohydrate isotope experiments.
 authors: Gertz EW, Wisneski JA, Stanley WC, Neese RA
 year: 1988
-journal: The Journal of clinical investigation, 82(6), 2017-25
+journal: The Journal of Clinical Investigation, 82(6), 2017-2025
 doi: 10.1172/JCI113822
 pmid: '3198763'
 url: https://doi.org/10.1172/JCI113822
@@ -11,24 +11,51 @@ parameters:
   resting_blood_lactate_mM:
     model_params:
     - 'Dynamic: [B_lactate] at rest (0 W)'
-    description: Steady-state resting arterial blood lactate concentration
-    reported_value: 0.95
-    reported_se: 0.15
+    description: >-
+      Steady-state resting arterial blood lactate concentration in 12-h fasted trained
+      males (Results p. 2019 & Table III p. 2020: 0.64 +/- 0.03 umol/mL mean +/- SE, n=9;
+      SD = SE * sqrt(9) = 0.09 mmol/L). Pass interval is the empirical 95% population
+      spread (mean +/- 1.96 SD).
+    reported_value: 0.64
+    reported_sd: 0.09
+    n: 9
+    reported_se: null
     unit: mmol/L
     confidence_interval:
-    - 0.65
-    - 1.35
+    - 0.464
+    - 0.816
+  exercise_blood_lactate_mM_5_10min:
+    model_params:
+    - 'Dynamic: [B_lactate] at 5 min of exercise (102 W, 44% VO2max)'
+    description: >-
+      Arterial blood lactate concentration at 5-10 min of supine cycling at 44 +/- 4%
+      VO2max / 102 +/- 15 W (Table III p. 2020: 1.07 +/- 0.22 umol/mL mean +/- SE, n=9,
+      P < 0.01 vs rest; SD = SE * sqrt(9) = 0.66 mmol/L). Pass interval is the empirical
+      95% population spread (mean +/- 1.96 SD, bounded below by 0.0 mmol/L).
+    reported_value: 1.07
+    reported_sd: 0.66
+    n: 9
+    reported_se: null
+    unit: mmol/L
+    confidence_interval:
+    - 0.0
+    - 2.364
   myocardial_lactate_uptake_fold_40pct:
     model_params:
-    - 'Dynamic: J_import(40% VO2max, 5 min) / J_import(rest)'
-    description: Fold increase in myocardial lactate uptake from rest to 5 min of exercise at 40% VO2max (120.4
-      / 34.9)
+    - 'Dynamic: J_import(102 W, 5 min) / J_import(rest)'
+    description: >-
+      Within-subject fold increase in myocardial isotopic lactate uptake from rest
+      (34.9 +/- 6.5 umol/min mean +/- SE, n=9) to 5 min of supine cycling at 44 +/- 4%
+      VO2max / 102 +/- 15 W (120.4 +/- 36.5 umol/min mean +/- SE, n=9, P < 0.005 vs rest;
+      Abstract p. 2017 & Table III p. 2020). Ratio = 120.4 / 34.9 = 3.45; conservative
+      delta-method SE propagated from rest and 5-min SEs = 1.23; 95% CI = ratio +/- 1.96 SE.
     reported_value: 3.45
-    reported_se: 1.05
+    reported_se: 1.23
+    n: 9
     unit: fold
     confidence_interval:
-    - 1.8
-    - 5.1
+    - 1.04
+    - 5.86
 protocol:
-  exercise_40pct_power_w: 90.0
+  exercise_40pct_power_w: 102.0
   duration_min: 5.0

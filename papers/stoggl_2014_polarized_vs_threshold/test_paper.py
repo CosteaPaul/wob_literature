@@ -8,11 +8,17 @@ athletes (VO2peak = 62.6 +/- 7.1 mL/kg/min):
   - HVT  (High-Volume Low-Intensity: 83% LOW, 16% LT, 1% HIGH)
 """
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
+from scipy.stats import norm
 import yaml
 
-from utils.model import load_adaptation_model
-from utils.training import TrainingPhase, TrainingProgram, simulate_training_program
+from wob_physio.model import load_adaptation_model
+from wob_physio.training import (
+    TrainingPhase,
+    TrainingProgram,
+    simulate_training_program,
+    simulate_training_program_mc,
+)
 
 HERE = Path(__file__).resolve().parent
 
@@ -172,22 +178,34 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     sims = _simulate_all_arms(data)
 
+    pol_vo2 = float(sims["POL"]["fold_changes"]["VO2_max_scale"])
+    pol_vp4 = float(sims["POL"]["fold_changes"]["Maintained_Power_scale"])
+    hiit_vo2 = float(sims["HIIT"]["fold_changes"]["VO2_max_scale"])
+    hiit_vp4 = float(sims["HIIT"]["fold_changes"]["Maintained_Power_scale"])
+    thr_vo2 = float(sims["THR"]["fold_changes"]["VO2_max_scale"])
+    thr_vp4 = float(sims["THR"]["fold_changes"]["Maintained_Power_scale"])
+    hvt_vo2 = float(sims["HVT"]["fold_changes"]["VO2_max_scale"])
+    hvt_vp4 = float(sims["HVT"]["fold_changes"]["Maintained_Power_scale"])
+
     obs_map = {
-        "pol_vo2peak_9wk_fold": float(sims["POL"]["fold_changes"]["VO2_max_scale"]),
-        "pol_vp4_9wk_fold": float(sims["POL"]["fold_changes"]["Maintained_Power_scale"]),
-        "hiit_vo2peak_9wk_fold": float(sims["HIIT"]["fold_changes"]["VO2_max_scale"]),
-        "hiit_vp4_9wk_fold": float(sims["HIIT"]["fold_changes"]["Maintained_Power_scale"]),
-        "thr_vo2peak_9wk_fold": float(sims["THR"]["fold_changes"]["VO2_max_scale"]),
-        "thr_vp4_9wk_fold": float(sims["THR"]["fold_changes"]["Maintained_Power_scale"]),
-        "hvt_vo2peak_9wk_fold": float(sims["HVT"]["fold_changes"]["VO2_max_scale"]),
-        "hvt_vp4_9wk_fold": float(sims["HVT"]["fold_changes"]["Maintained_Power_scale"]),
+        "pol_vo2peak_9wk_fold": pol_vo2,
+        "pol_vp4_9wk_fold": pol_vp4,
+        "hiit_vo2peak_9wk_fold": hiit_vo2,
+        "hiit_vp4_9wk_fold": hiit_vp4,
+        "thr_vo2peak_9wk_fold": thr_vo2,
+        "thr_vp4_9wk_fold": thr_vp4,
+        "hvt_vo2peak_9wk_fold": hvt_vo2,
+        "hvt_vp4_9wk_fold": hvt_vp4,
+        "pol_minus_thr_vo2peak_fold": pol_vo2 - thr_vo2,
+        "pol_minus_hvt_vo2peak_fold": pol_vo2 - hvt_vo2,
+        "pol_minus_thr_vp4_fold": pol_vp4 - thr_vp4,
+        "pol_minus_hvt_vp4_fold": pol_vp4 - hvt_vp4,
     }
 
     results: List[Dict[str, Any]] = []
     for pkey, obs_val in obs_map.items():
         pspec = data["parameters"][pkey]
         plo, phi = float(pspec["confidence_interval"][0]), float(pspec["confidence_interval"][1])
-        assert plo <= obs_val <= phi, f"{pkey}={obs_val:.4f} outside [{plo}, {phi}]"
         results.append({
             "paper_id": data["paper_id"],
             "doi": data["doi"],
@@ -197,16 +215,16 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "model_value": obs_val,
             "unit": pspec["unit"],
             "reported_value": pspec["reported_value"],
-            "reported_se": pspec["reported_se"],
+            "reported_se": pspec.get("reported_se"),
             "ci_min": plo,
             "ci_max": phi,
-            "passed": True,
+            "passed": plo <= obs_val <= phi,
             "description": pspec["description"],
         })
     return results
 
 
-def run_structural_checks(r=None) -> List[Tuple[str, bool, str]]:
+def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     sims = _simulate_all_arms(data)
 
@@ -224,10 +242,89 @@ def run_structural_checks(r=None) -> List[Tuple[str, bool, str]]:
         f"VO2peak fold: POL={vo2['POL']:.3f}, HIIT={vo2['HIIT']:.3f}, THR={vo2['THR']:.3f}, HVT={vo2['HVT']:.3f} | "
         f"V/P4 fold: POL={vp4['POL']:.3f}, HIIT={vp4['HIIT']:.3f}, THR={vp4['THR']:.3f}, HVT={vp4['HVT']:.3f}"
     )
-    assert passed, f"Polarized superiority failed: {detail}"
-    return [("polarized_beats_threshold_hiit_and_hvt", passed, detail)]
+    sc = data["structural_constraints"][0]
+    return [
+        {
+            "paper_id": data["paper_id"],
+            "doi": data["doi"],
+            "human_verified": bool(data["human_verified"]),
+            "constraint_id": sc["id"],
+            "rule": sc["rule"],
+            "criterion": sc["criterion"],
+            "observed": detail,
+            "passed": passed,
+        }
+    ]
+
+
+def run_distributional_checks(mc_samples: int = 100, seed: int = 42) -> Dict[str, Any]:
+    """Check that the model's 95% Monte Carlo predictive interval contains the empirical
+    population spread (mean +/- SD) reported across POL, HIIT, THR, and HVT for VO2peak and V/P4.
+    """
+    data = load_numbers()
+    cohort_cfg = data.get("cohort_baseline", {})
+    cohort = cohort_cfg.get("category", "trained")
+    overrides = cohort_cfg.get("overrides") or None
+    programs = _build_stoggl_programs()
+    meas_cv = {"VO2_max_scale": 0.025, "Maintained_Power_scale": 0.025}
+
+    arm_specs = (
+        ("POL", "pol_vo2peak_9wk_fold", "pol_vp4_9wk_fold", seed),
+        ("HIIT", "hiit_vo2peak_9wk_fold", "hiit_vp4_9wk_fold", seed + 1),
+        ("THR", "thr_vo2peak_9wk_fold", "thr_vp4_9wk_fold", seed + 2),
+        ("HVT", "hvt_vo2peak_9wk_fold", "hvt_vp4_9wk_fold", seed + 3),
+    )
+
+    arm_stats: Dict[str, Dict[str, Any]] = {}
+    all_ok = True
+    for arm_name, vo2_key, vp4_key, arm_seed in arm_specs:
+        res = simulate_training_program_mc(
+            programs[arm_name],
+            cohort=cohort,
+            initial_state=overrides,
+            steps_per_day=1,
+            n_samples=mc_samples,
+            seed=arm_seed,
+            measurement_cv_spec=meas_cv,
+        )
+        for var_name, param_key, label in (
+            ("VO2_max_scale", vo2_key, f"{arm_name.lower()}_vo2peak"),
+            ("Maintained_Power_scale", vp4_key, f"{arm_name.lower()}_vp4"),
+        ):
+            ci = res["mc_fold_ci"][var_name]
+            spec = data["parameters"][param_key]
+            emp_mean = float(spec["reported_value"])
+            emp_sd = float(spec["reported_sd"])
+            contained_mass = float(
+                norm.cdf(ci["ci95_hi"], loc=emp_mean, scale=emp_sd)
+                - norm.cdf(ci["ci95_lo"], loc=emp_mean, scale=emp_sd)
+            )
+            arm_ok = contained_mass >= 0.85
+            all_ok = all_ok and arm_ok
+            arm_stats[label] = {
+                "mc_mean": float(ci["mean"]),
+                "mc_ci95_lo": float(ci["ci95_lo"]),
+                "mc_ci95_hi": float(ci["ci95_hi"]),
+                "emp_mean": emp_mean,
+                "emp_sd": emp_sd,
+                "contained_mass": contained_mass,
+                "passed": arm_ok,
+            }
+
+    return {
+        "paper_id": data["paper_id"],
+        "arms": arm_stats,
+        "passed": all_ok,
+    }
 
 
 def test_stoggl_2014_polarized_vs_threshold():
-    run_checks()
-    run_structural_checks()
+    recs = run_checks()
+    srecs = run_structural_checks()
+    failed = [
+        f"{x['param_key']}={x['model_value']:.4f} outside [{x['ci_min']}, {x['ci_max']}]"
+        for x in recs
+        if not x["passed"]
+    ]
+    sfailed = [f"{s['constraint_id']} failed ({s['observed']})" for s in srecs if not s["passed"]]
+    assert not failed and not sfailed, "; ".join(failed + sfailed)

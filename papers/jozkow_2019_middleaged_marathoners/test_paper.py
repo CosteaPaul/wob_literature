@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 import yaml
 
-from utils.priors import resolve_prior
+from wob_physio import resolve_prior
 
 HERE = Path(__file__).resolve().parent
 
@@ -15,12 +15,17 @@ def load_numbers() -> Dict[str, Any]:
 
 def run_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
+    obs_by_param = {obs["param"]: obs for obs in data["observations"]}
+    param_map = {
+        "vo2max_rel_stratum_prior": "VO2max_rel",
+        "hr_max_stratum_prior": "HR_max",
+    }
     records: List[Dict[str, Any]] = []
     for pkey, spec in data["parameters"].items():
-        first = data["observations"][0]
-        st = first["stratum"]
+        obs = obs_by_param[param_map[pkey]]
+        st = obs["stratum"]
         prior = resolve_prior(
-            "VO2max_rel",
+            obs["param"],
             sex=st.get("sex", "all"),
             age_group=st.get("age_group"),
             fitness_cohort=st.get("fitness_cohort", "all"),
@@ -38,7 +43,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "model_value": float(prior.mean),
             "unit": spec["unit"],
             "reported_value": spec["reported_value"],
-            "reported_se": spec["reported_se"],
+            "reported_se": spec.get("reported_se"),
             "ci_min": lo,
             "ci_max": hi,
             "passed": passed,

@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 import yaml
 
-from utils.priors import resolve_prior
+from wob_physio import resolve_prior
 
 HERE = Path(__file__).resolve().parent
 
@@ -38,7 +38,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "model_value": float(prior.mean),
             "unit": spec["unit"],
             "reported_value": spec["reported_value"],
-            "reported_se": spec["reported_se"],
+            "reported_se": spec.get("reported_se"),
             "ci_min": lo,
             "ci_max": hi,
             "passed": passed,
