@@ -112,12 +112,12 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 
 | Paper | Model Parameter | Model Value | Reported (± SE) | Pass Interval | Unit | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `almquist_2021_elite_cyclists` | `Prior(VO2max_rel, M, elite)` | `69.9` | `73.4 ± 1.155` | `[55.4, 90.0]` | mL/kg/min | ✅ |
-| `anderson_2024_untrained_ghrelin` | `Prior(VO2max_rel, M, untrained)` | `38.31` | `36.3 ± 2.263` | `[18.3, 54.3]` | mL/kg/min | ✅ |
-| `astorino_2014_sedentary_women_hit` | `Prior(VO2max_rel, F, young_adult, sedentary)` | `30.34` | `30.0 ± 1.096` | `[12.0, 48.0]` | mL/kg/min | ✅ |
-| `ballard_2016_middleaged_active` | `Prior(VO2max_rel, all, middle_aged, recreationally_active)` | `41.48` | `43.1 ± 1.124` | `[25.1, 61.1]` | mL/kg/min | ✅ |
-| `baur_2019_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `55.5 ± 1.2` | `[37.5, 73.5]` | mL/kg/min | ✅ |
-| `begum_2000_older_master_athletes` | `Prior(VO2max_rel, M, older_adult, endurance_trained)` | `44.6` | `50.0 ± 1.581` | `[32.0, 68.0]` | mL/kg/min | ✅ |
+| `almquist_2021_elite_cyclists` | `Prior(VO2max_rel, M, elite)` | `73.64` | `73.4 ± 1.155` | `[55.4, 90.0]` | mL/kg/min | ✅ |
+| `anderson_2024_untrained_ghrelin` | `Prior(VO2max_rel, M, untrained)` | `40.2` | `36.3 ± 2.263` | `[18.3, 54.3]` | mL/kg/min | ✅ |
+| `astorino_2014_sedentary_women_hit` | `Prior(VO2max_rel, F, young_adult, sedentary)` | `29.3` | `30.0 ± 1.096` | `[12.0, 48.0]` | mL/kg/min | ✅ |
+| `ballard_2016_middleaged_active` | `Prior(VO2max_rel, all, middle_aged, recreationally_active)` | `39.77` | `43.1 ± 1.124` | `[25.1, 61.1]` | mL/kg/min | ✅ |
+| `baur_2019_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `62.17` | `55.5 ± 1.2` | `[37.5, 73.5]` | mL/kg/min | ✅ |
+| `begum_2000_older_master_athletes` | `Prior(VO2max_rel, M, older_adult, endurance_trained)` | `45.71` | `50.0 ± 1.581` | `[32.0, 68.0]` | mL/kg/min | ✅ |
 | `bellinger_2020_overreaching_oxidative` | `Dynamic(adaptation.ant): Bellinger_AF_HVTr_over_NormTr_legs_AeroCap` | `1.056` | `1.151 ± 0.03` | `[1.05, 1.25]` | fold_change | ✅ |
 | `bellinger_2020_overreaching_oxidative` | `Dynamic(adaptation.ant): Bellinger_FOR_HVTr_over_NormTr_legs_AeroCap` | `1.081` | `1.0 ± 0.05` | `[0.75, 1.05]` | fold_change | 🎯 |
 | `beneke_1996_mlss_domains` | `M_MaxPower` | `450` | `416.8 ± 46.2` | `[360.0, 480.0]` | W | ✅ |
@@ -175,25 +175,25 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `brooks_2018_lactate_shuttle` | `k_mct4` | `0.4` | `0.25 ± 0.08` | `[0.1, 0.5]` | min^-1 | ✅ |
 | `brooks_2018_lactate_shuttle` | `k_mct1` | `0.55` | `0.35 ± 0.1` | `[0.15, 0.65]` | min^-1 | ✅ |
 | `brooks_2018_lactate_shuttle` | `H_k_clear` | `0.35` | `0.3 ± 0.08` | `[0.15, 0.6]` | min^-1 | ✅ |
-| `broome_2022_middleaged_untrained` | `Prior(VO2max_rel, M, middle_aged, untrained)` | `38.31` | `39.6 ± 1.647` | `[21.6, 57.6]` | mL/kg/min | ✅ |
-| `buga_2022_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `61.9 ± 2.306` | `[43.9, 79.9]` | mL/kg/min | ✅ |
-| `burr_2019_middleaged_hict` | `Prior(VO2max_rel, all, middle_aged, recreationally_active)` | `41.48` | `43.0 ± 1.897` | `[25.0, 61.0]` | mL/kg/min | ✅ |
+| `broome_2022_middleaged_untrained` | `Prior(VO2max_rel, M, middle_aged, untrained)` | `37.76` | `39.6 ± 1.647` | `[21.6, 57.6]` | mL/kg/min | ✅ |
+| `buga_2022_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `62.17` | `61.9 ± 2.306` | `[43.9, 79.9]` | mL/kg/min | ✅ |
+| `burr_2019_middleaged_hict` | `Prior(VO2max_rel, all, middle_aged, recreationally_active)` | `39.77` | `43.0 ± 1.897` | `[25.0, 61.0]` | mL/kg/min | ✅ |
 | `cardinale_2021_elite_intensified` | `Dynamic(adaptation.ant): Cardinale_4wk_legs_AeroCap_fold` | `1.163` | `0.8 ± 0.06` | `[0.68, 0.92]` | fold_change | 🎯 |
 | `cardinale_2021_elite_intensified` | `Dynamic(adaptation.ant): Cardinale_4wk_legs_Vv_mito_fold` | `1.126` | `1.11 ± 0.05` | `[1.01, 1.21]` | fold_change | ✅ |
 | `cardinale_2021_elite_intensified` | `Dynamic(adaptation.ant): Cardinale_4wk_VO2_max_scale_fold` | `0.9857` | `1.05 ± 0.01` | `[1.02, 1.08]` | fold_change | 🎯 |
 | `cardinale_2021_elite_intensified` | `Dynamic(adaptation.ant): Cardinale_4wk_Maintained_Power_scale_fold` | `1.006` | `1.05 ± 0.01` | `[1.02, 1.08]` | fold_change | 🎯 |
 | `casey_1996_creatine_sprint_atp` | `[M_Fast_PCr] + [M_Fast_Cr]` | `35.75` | `37.9 ± 2.5` | `[32.0, 43.0]` | mmol/L | ✅ |
 | `casey_1996_creatine_sprint_atp` | `Dynamic: 100 * (dATP_placebo - dATP_Cr) / dATP_placebo` | `36.84` | `30.7 ± 12.2` | `[12.0, 52.0]` | % | ✅ |
-| `cerezuela_2018_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `60.2 ± 0.917` | `[42.2, 78.2]` | mL/kg/min | ✅ |
+| `cerezuela_2018_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `62.75` | `60.2 ± 0.917` | `[42.2, 78.2]` | mL/kg/min | ✅ |
 | `coyle_1988_fiber_type_lactate_step` | `M_legs_alpha_slow` | `0.5` | `0.5 ± 0.06` | `[0.38, 0.68]` | fraction | ✅ |
 | `coyle_1988_fiber_type_lactate_step` | `Dynamic: [B_lactate](alpha_slow=0.469) / [B_lactate](alpha_slow=0.667) at submaximal cycling` | `2.432` | `2.0 ± 0.35` | `[1.3, 2.8]` | ratio | ✅ |
-| `dai_2025_elite_rowers` | `Prior(VO2max_rel, M, elite)` | `69.9` | `64.5 ± 1.114` | `[46.5, 82.5]` | mL/kg/min | ✅ |
-| `decroix_2017_welltrained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `63.0 ± 1.01` | `[45.0, 81.0]` | mL/kg/min | ✅ |
-| `delcoso_2009_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `61.0 ± 3.024` | `[43.0, 79.0]` | mL/kg/min | ✅ |
+| `dai_2025_elite_rowers` | `Prior(VO2max_rel, M, elite)` | `74.32` | `64.5 ± 1.114` | `[46.5, 82.5]` | mL/kg/min | ✅ |
+| `decroix_2017_welltrained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.94` | `63.0 ± 1.01` | `[45.0, 81.0]` | mL/kg/min | ✅ |
+| `delcoso_2009_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `62.17` | `61.0 ± 3.024` | `[43.0, 79.0]` | mL/kg/min | ✅ |
 | `dohlmann_2018_hit_intrinsic_mito` | `Dynamic(adaptation.ant): Dohlmann_6wk_VO2_max_scale_fold` | `1.113` | `1.077 ± 0.025` | `[1.02, 1.14]` | fold_change | ✅ |
 | `dohlmann_2018_hit_intrinsic_mito` | `Dynamic(adaptation.ant): Dohlmann_6wk_legs_AeroCap_fold` | `1.132` | `1.175 ± 0.05` | `[1.07, 1.28]` | fold_change | ✅ |
 | `dohlmann_2018_hit_intrinsic_mito` | `Dynamic(adaptation.ant): Dohlmann_6wk_legs_Q_mito` | `0.9928` | `1.0 ± 0.05` | `[0.92, 1.08]` | fold_change | ✅ |
-| `edvardsen_2011_fit_women` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `52.87` | `55.9 ± 1.395` | `[37.9, 73.9]` | mL/kg/min | ✅ |
+| `edvardsen_2011_fit_women` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `50.27` | `55.9 ± 1.395` | `[37.9, 73.9]` | mL/kg/min | ✅ |
 | `filipas_2022_pyramidal_vs_polarized` | `Dynamic(adaptation.ant): Filipas_PYR_VO2_max_scale_16wk` | `1.031` | `1.013 ± 0.0057` | `[1.001, 1.025]` | fold_change | 🎯 |
 | `filipas_2022_pyramidal_vs_polarized` | `Dynamic(adaptation.ant): Filipas_POL_VO2_max_scale_16wk` | `1.052` | `1.021 ± 0.0077` | `[1.004, 1.038]` | fold_change | 🎯 |
 | `filipas_2022_pyramidal_vs_polarized` | `Dynamic(adaptation.ant): Filipas_PYR_POL_VO2_max_scale_16wk` | `1.048` | `1.03 ± 0.0072` | `[1.015, 1.045]` | fold_change | 🎯 |
@@ -207,7 +207,7 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `flockhart_2021_excessive_hiit` | `Dynamic(adaptation.ant): Flockhart_ET_legs_AeroCap_fold` | `0.7134` | `0.6 ± 0.06` | `[0.45, 0.78]` | fold_change | ✅ |
 | `flockhart_2021_excessive_hiit` | `Dynamic(adaptation.ant): Flockhart_RE_over_ET_legs_AeroCap_ratio` | `1.538` | `1.67 ± 0.18` | `[1.25, 2.15]` | ratio | ✅ |
 | `flockhart_2021_excessive_hiit` | `Dynamic(adaptation.ant): Flockhart_ET_Overtraining_load` | `0.6226` | `0.5 ± 0.15` | `[0.2, 2.0]` | au | ✅ |
-| `friedmann_2007_endurance_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `67.4 ± 0.896` | `[49.4, 85.4]` | mL/kg/min | ✅ |
+| `friedmann_2007_endurance_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `62.75` | `67.4 ± 0.896` | `[49.4, 85.4]` | mL/kg/min | ✅ |
 | `gertz_1988_myocardial_lactate_exercise` | `Dynamic: [B_lactate] at rest (0 W)` | `0.8142` | `0.95 ± 0.15` | `[0.65, 1.35]` | mmol/L | ✅ |
 | `gertz_1988_myocardial_lactate_exercise` | `Dynamic: J_import(40% VO2max, 5 min) / J_import(rest)` | `2.076` | `3.45 ± 1.05` | `[1.8, 5.1]` | fold | ✅ |
 | `granata_2016_sit_vs_hiit_mict` | `Dynamic(adaptation.ant): GranataSIT_4wk_legs_AeroCap_fold` | `0.9402` | `1.25 ± 0.06` | `[1.13, 1.37]` | fold_change | 🎯 |
@@ -228,12 +228,12 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `haseler_1999_fio2_pcr_recovery` | `Dynamic: passive PCr recovery tau (FiO2 = 0.10, trained muscle)` | `41` | `33.5 ± 4.1` | `[25.0, 42.5]` | s | ✅ |
 | `hausswirth_2014_overreaching_sleep` | `Dynamic(adaptation.ant): Hausswirth_FOR_Sleep_eff_rel_change` | `-0.02039` | `-0.016 ± 0.0023` | `[-0.028, -0.004]` | rel_change | ✅ |
 | `hausswirth_2014_overreaching_sleep` | `Dynamic(adaptation.ant): Hausswirth_FOR_Sleep_duration_rel_change` | `-0.04017` | `-0.079 ± 0.0223` | `[-0.14, -0.02]` | rel_change | ✅ |
-| `heinonen_2026_recreational_cardiac_gu` | `Prior(VO2max_rel, M, recreationally_active)` | `52.88` | `54.0 ± 2.449` | `[36.0, 72.0]` | mL/kg/min | ✅ |
+| `heinonen_2026_recreational_cardiac_gu` | `Prior(VO2max_rel, M, recreationally_active)` | `51.7` | `54.0 ± 2.449` | `[36.0, 72.0]` | mL/kg/min | ✅ |
 | `henriksson_1977_mito_timecourse` | `Dynamic(adaptation.ant): legs_Vv_mito_8wk` | `1.401` | `1.335 ± 0.06` | `[1.24, 1.44]` | fold_change | ✅ |
 | `henriksson_1977_mito_timecourse` | `Dynamic(adaptation.ant): VO2_max_scale_8wk` | `1.141` | `1.19 ± 0.04` | `[1.12, 1.26]` | fold_change | ✅ |
 | `henriksson_1977_mito_timecourse` | `Dynamic(adaptation.ant): legs_Vv_mito_6wk_detrain` | `1.026` | `1.0 ± 0.05` | `[0.95, 1.08]` | fold_change | ✅ |
 | `henriksson_1977_mito_timecourse` | `Dynamic(adaptation.ant): VO2_max_scale_6wk_detrain` | `1.123` | `1.16 ± 0.04` | `[1.1, 1.22]` | fold_change | ✅ |
-| `herbert_2021_older_sedentary_vs_lex` | `Prior(VO2max_rel, M, older_adult, sedentary)` | `27` | `27.0 ± 1.455` | `[12.0, 45.0]` | mL/kg/min | ✅ |
+| `herbert_2021_older_sedentary_vs_lex` | `Prior(VO2max_rel, M, older_adult, sedentary)` | `25.6` | `27.0 ± 1.455` | `[12.0, 45.0]` | mL/kg/min | ✅ |
 | `hickson_1980_concurrent_interference` | `Dynamic(adaptation.ant): Hickson_E_VO2max_fold` | `1.247` | `1.225 ± 0.03` | `[1.14, 1.32]` | fold_change | ✅ |
 | `hickson_1980_concurrent_interference` | `Dynamic(adaptation.ant): Hickson_SE_VO2max_fold` | `1.247` | `1.225 ± 0.03` | `[1.13, 1.32]` | fold_change | ✅ |
 | `hickson_1980_concurrent_interference` | `Dynamic(adaptation.ant): Hickson_S_VO2max_fold` | `0.9998` | `1.0 ± 0.015` | `[0.96, 1.04]` | fold_change | ✅ |
@@ -244,8 +244,8 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `hoppeler_1985_mito_morphometry` | `Dynamic(adaptation.ant): Maintained_Power_scale_6wk` | `1.293` | `1.33 ± 0.06` | `[1.24, 1.42]` | fold_change | ✅ |
 | `howald_1985_fiber_ultrastructure` | `Dynamic(adaptation.ant): M_legs_Slow_V_mito_6wk` | `1.383` | `1.35 ± 0.06` | `[1.25, 1.45]` | fold_change | ✅ |
 | `howald_1985_fiber_ultrastructure` | `Dynamic(adaptation.ant): M_legs_Fast_V_mito_6wk` | `1.56` | `1.48 ± 0.08` | `[1.35, 1.6]` | fold_change | ✅ |
-| `howe_2016_endurance_women` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `52.87` | `55.2 ± 1.11` | `[37.2, 73.2]` | mL/kg/min | ✅ |
-| `iversen_2025_taekwondo_national` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `52.87` | `50.5 ± 0.941` | `[32.5, 68.5]` | mL/kg/min | ✅ |
+| `howe_2016_endurance_women` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `50.27` | `55.2 ± 1.11` | `[37.2, 73.2]` | mL/kg/min | ✅ |
+| `iversen_2025_taekwondo_national` | `Prior(VO2max_rel, F, young_adult, endurance_trained)` | `50.27` | `50.5 ± 0.941` | `[32.5, 68.5]` | mL/kg/min | ✅ |
 | `jacobs_2013_mito_quality_tiers` | `CohortBaseline(training.py): elite_over_recreationally_active_VO2_max_scale` | `1.37` | `1.51 ± 0.06` | `[1.35, 1.67]` | ratio | ✅ |
 | `jacobs_2013_mito_quality_tiers` | `CohortBaseline(training.py): elite_over_recreationally_active_V_mito` | `1.435` | `1.81 ± 0.25` | `[1.35, 2.3]` | ratio | ✅ |
 | `jacobs_2013_mito_quality_tiers` | `CohortBaseline(training.py): elite_over_recreationally_active_Q_mito` | `1.216` | `1.25 ± 0.08` | `[1.08, 1.45]` | ratio | ✅ |
@@ -257,12 +257,12 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `jeppesen_2006_mito_myopathy_training` | `Dynamic(adaptation.ant): Jeppesen_Healthy_12wk_VO2_max_scale_fold` | `1.159` | `1.17 ± 0.03` | `[1.1, 1.24]` | fold_change | ✅ |
 | `jeppesen_2006_mito_myopathy_training` | `Dynamic(adaptation.ant): Jeppesen_Healthy_12wk_legs_Vv_mito_fold` | `1.471` | `1.65 ± 0.12` | `[1.4, 1.9]` | fold_change | ✅ |
 | `jeppesen_2006_mito_myopathy_training` | `Dynamic(adaptation.ant): Jeppesen_Decond_8wk_legs_Vv_mito_fold` | `1.097` | `1.0 ± 0.08` | `[0.92, 1.15]` | fold_change | ✅ |
-| `jin_2025_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `67.4 ± 1.006` | `[49.4, 85.4]` | mL/kg/min | ✅ |
+| `jin_2025_welltrained_runners` | `Prior(VO2max_rel, M, endurance_trained)` | `63.33` | `67.4 ± 1.006` | `[49.4, 85.4]` | mL/kg/min | ✅ |
 | `jones_2008_31p_mrs_critical_power` | `Dynamic: M_legs_PCr_total (% baseline) at 20 min @ 0.90 * P_CP` | `76.82` | `68.0 ± 11.0` | `[55.0, 90.0]` | % baseline | ✅ |
 | `jones_2008_31p_mrs_critical_power` | `Dynamic: M_legs_Pi_total (% baseline) at 20 min @ 0.90 * P_CP` | `402.1` | `314.0 ± 108.0` | `[150.0, 530.0]` | % baseline | ✅ |
 | `jones_2008_31p_mrs_critical_power` | `Dynamic: M_legs_PCr_total (% baseline) at 15 min @ 1.10 * P_CP` | `39.36` | `26.0 ± 16.0` | `[10.0, 52.0]` | % baseline | ✅ |
-| `jones_2020_recreational_hiit` | `Prior(VO2max_rel, all, recreationally_active)` | `50.45` | `38.82 ± 2.529` | `[20.8, 56.8]` | mL/kg/min | ✅ |
-| `jozkow_2019_middleaged_marathoners` | `Prior(VO2max_rel, M, middle_aged, endurance_trained)` | `51.1` | `51.1 ± 0.321` | `[33.1, 69.1]` | mL/kg/min | ✅ |
+| `jones_2020_recreational_hiit` | `Prior(VO2max_rel, all, recreationally_active)` | `46.36` | `38.82 ± 2.529` | `[20.8, 56.8]` | mL/kg/min | ✅ |
+| `jozkow_2019_middleaged_marathoners` | `Prior(VO2max_rel, M, middle_aged, endurance_trained)` | `53.69` | `51.1 ± 0.321` | `[33.1, 69.1]` | mL/kg/min | ✅ |
 | `kemp_2007_31p_mrs` | `[M_Slow_ATP]` | `8` | `8.2 ± 0.4` | `[7.4, 9.0]` | mmol/L | ✅ |
 | `kemp_2007_31p_mrs` | `[M_Fast_ATP]` | `8` | `8.2 ± 0.4` | `[7.4, 9.0]` | mmol/L | ✅ |
 | `kemp_2007_31p_mrs` | `[M_Slow_PCr]` | `26` | `26.0 ± 2.0` | `[22.0, 35.0]` | mmol/L | ✅ |
@@ -283,18 +283,18 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `kemp_2007_31p_mrs` | `M_Fast_k_ck_f / M_Fast_k_ck_r` | `200` | `133.3 ± 25.0` | `[80.0, 220.0]` | dimensionless | ✅ |
 | `killer_2017_intensified_sleep` | `Dynamic(adaptation.ant): Killer_IT9d_Sleep_eff_delta_pp` | `-1.662` | `-5.3 ± 1.9` | `[-9.5, -1.5]` | percentage_points | ✅ |
 | `killer_2017_intensified_sleep` | `Dynamic(adaptation.ant): Killer_IT9d_PctSleepTime_delta_pp` | `-3.239` | `-5.4 ± 0.75` | `[-8.0, -2.5]` | percentage_points | ✅ |
-| `liao_2019_welltrained_triathletes` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `59.4 ± 0.443` | `[41.4, 77.4]` | mL/kg/min | ✅ |
+| `liao_2019_welltrained_triathletes` | `Prior(VO2max_rel, M, endurance_trained)` | `63.33` | `59.4 ± 0.443` | `[41.4, 77.4]` | mL/kg/min | ✅ |
 | `luthi_1986_resistance_hypertrophy` | `Dynamic(adaptation.ant): M_legs_A_CSA_total_6wk_resist` | `1.109` | `1.092 ± 0.03` | `[1.05, 1.15]` | fold_change | ✅ |
 | `luthi_1986_resistance_hypertrophy` | `Dynamic(adaptation.ant): M_legs_V_mito_total_6wk_resist` | `1` | `1.0 ± 0.03` | `[0.95, 1.05]` | fold_change | ✅ |
 | `luthi_1986_resistance_hypertrophy` | `Dynamic(adaptation.ant): legs_Vv_mito_6wk_resist` | `0.9014` | `0.904 ± 0.03` | `[0.86, 0.95]` | fold_change | ✅ |
-| `macinnis_2019_trained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `71.0 ± 1.768` | `[53.0, 89.0]` | mL/kg/min | ✅ |
+| `macinnis_2019_trained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `62.75` | `71.0 ± 1.768` | `[53.0, 89.0]` | mL/kg/min | ✅ |
 | `mannion_1997_erector_spinae` | `M_lower_back_alpha_slow` | `0.72` | `0.7 ± 0.05` | `[0.64, 0.78]` | fraction | ✅ |
-| `mcmahon_2019_elite_female_hockey` | `Prior(VO2max_rel, F, young_adult, elite)` | `61.48` | `57.5 ± 1.376` | `[39.5, 75.5]` | mL/kg/min | ✅ |
+| `mcmahon_2019_elite_female_hockey` | `Prior(VO2max_rel, F, young_adult, elite)` | `59.27` | `57.5 ± 1.376` | `[39.5, 75.5]` | mL/kg/min | ✅ |
 | `moesgaard_2026_individual_hypertrophy` | `Individual(Moesgaard2026_n23): M_legs_Slow_A_CSA_8wk_fold` | `1.163` | `1.148 ± 0.043` | `[1.08, 1.24]` | fold_change | ✅ |
 | `moesgaard_2026_individual_hypertrophy` | `Individual(Moesgaard2026_n23): M_legs_Fast_A_CSA_8wk_fold` | `1.221` | `1.245 ± 0.052` | `[1.14, 1.34]` | fold_change | ✅ |
-| `morrison_2025_sex_vo2max` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `54.0 ± 0.926` | `[36.0, 72.0]` | mL/kg/min | ✅ |
-| `oncel_2026_elite_runners` | `Prior(VO2max_rel, M, elite)` | `69.9` | `71.8 ± 1.096` | `[53.8, 89.8]` | mL/kg/min | ✅ |
-| `parcell_2004_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `59.5 ± 1.194` | `[41.5, 77.5]` | mL/kg/min | ✅ |
+| `morrison_2025_sex_vo2max` | `Prior(VO2max_rel, M, endurance_trained)` | `59.75` | `54.0 ± 0.926` | `[36.0, 72.0]` | mL/kg/min | ✅ |
+| `oncel_2026_elite_runners` | `Prior(VO2max_rel, M, elite)` | `73.64` | `71.8 ± 1.096` | `[53.8, 89.8]` | mL/kg/min | ✅ |
+| `parcell_2004_endurance_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `62.17` | `59.5 ± 1.194` | `[41.5, 77.5]` | mL/kg/min | ✅ |
 | `pataky_2025_hiit_vs_rt_individual` | `Individual(Pataky2025_HIIT_n7): legs_Vv_mito_12wk_fold` | `1.371` | `1.52 ± 0.1` | `[1.32, 1.75]` | fold_change | ✅ |
 | `pataky_2025_hiit_vs_rt_individual` | `Individual(Pataky2025_HIIT_n7): VO2_max_scale_12wk_fold` | `1.166` | `1.183 ± 0.055` | `[1.1, 1.28]` | fold_change | ✅ |
 | `pataky_2025_hiit_vs_rt_individual` | `Individual(Pataky2025_RT_n5): M_legs_A_CSA_total_12wk_fold` | `1.171` | `1.15 ± 0.05` | `[1.08, 1.24]` | fold_change | ✅ |
@@ -306,12 +306,12 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `pontzer_2019_sustained_metabolic_scope` | `Dynamic(adaptation.ant): Additive_Scope_rest` | `1.6` | `1.68 ± 0.08` | `[1.55, 1.85]` | x_BMR | ✅ |
 | `pontzer_2019_sustained_metabolic_scope` | `Dynamic(adaptation.ant): SusMS_ceiling_untrained` | `2.5` | `2.5 ± 0.15` | `[2.25, 2.75]` | x_BMR | ✅ |
 | `pontzer_2019_sustained_metabolic_scope` | `Dynamic(adaptation.ant): Metabolic_Compensation_high_load` | `0.2681` | `0.32 ± 0.06` | `[0.22, 0.45]` | x_BMR | ✅ |
-| `romarate_2025_endurance_cyclists` | `Prior(VO2max_rel, all, endurance_trained)` | `57.17` | `60.3 ± 1.492` | `[42.3, 78.3]` | mL/kg/min | ✅ |
+| `romarate_2025_endurance_cyclists` | `Prior(VO2max_rel, all, endurance_trained)` | `56.68` | `60.3 ± 1.492` | `[42.3, 78.3]` | mL/kg/min | ✅ |
 | `ronnestad_2025_mit_vs_hit_block` | `Dynamic(adaptation.ant): Ronnestad2025_MIT_VO2_max_scale` | `0.9907` | `1.016 ± 0.0083` | `[0.999, 1.033]` | fold_change | 🎯 |
 | `ronnestad_2025_mit_vs_hit_block` | `Dynamic(adaptation.ant): Ronnestad2025_MIT_Maintained_Power_scale` | `1.008` | `1.045 ± 0.0096` | `[1.025, 1.065]` | fold_change | 🎯 |
 | `ronnestad_2025_mit_vs_hit_block` | `Dynamic(adaptation.ant): Ronnestad2025_HIT_VO2_max_scale` | `0.999` | `1.025 ± 0.0084` | `[1.008, 1.042]` | fold_change | 🎯 |
 | `ronnestad_2025_mit_vs_hit_block` | `Dynamic(adaptation.ant): Ronnestad2025_HIT_Maintained_Power_scale` | `0.9739` | `1.021 ± 0.0058` | `[1.009, 1.033]` | fold_change | 🎯 |
-| `sagat_2023_older_adults` | `Prior(VO2max_rel, M, older_adult, untrained)` | `29.22` | `30.9 ± 0.835` | `[12.9, 48.9]` | mL/kg/min | ✅ |
+| `sagat_2023_older_adults` | `Prior(VO2max_rel, M, older_adult, untrained)` | `31.05` | `30.9 ± 0.835` | `[12.9, 48.9]` | mL/kg/min | ✅ |
 | `sahlin_1987_step_phosphates_lactate` | `Dynamic: % PCr drop in M_legs after 10 min @ 40% VO2max` | `9.878` | `11.0 ± 3.0` | `[5.0, 18.0]` | % | ✅ |
 | `sahlin_1987_step_phosphates_lactate` | `Dynamic: M_legs_Lac_intra after 10 min @ 40% VO2max` | `2.402` | `1.8 ± 0.5` | `[0.8, 3.5]` | mmol/L | ✅ |
 | `sahlin_1987_step_phosphates_lactate` | `Dynamic: % PCr drop in M_legs after 4.8 min @ 100% VO2max` | `63.14` | `68.0 ± 8.0` | `[48.0, 88.0]` | % | ✅ |
@@ -328,13 +328,13 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `schiaffino_2011_fiber_types` | `M_upper_back_alpha_slow` | `0.55` | `0.55 ± 0.06` | `[0.45, 0.65]` | fraction | ✅ |
 | `schiaffino_2011_fiber_types` | `M_arms_alpha_slow` | `0.42` | `0.42 ± 0.05` | `[0.35, 0.48]` | fraction | ✅ |
 | `schiaffino_2011_fiber_types` | `M_Slow_N_mito / M_Fast_N_mito` | `2.986` | `3.0 ± 0.5` | `[2.3, 4.2]` | dimensionless | ✅ |
-| `schipper_2025_recreational_endurance` | `Prior(VO2max_rel, all, recreationally_active)` | `50.45` | `53.1 ± 0.742` | `[35.1, 71.1]` | mL/kg/min | ✅ |
+| `schipper_2025_recreational_endurance` | `Prior(VO2max_rel, all, recreationally_active)` | `46.18` | `53.1 ± 0.742` | `[35.1, 71.1]` | mL/kg/min | ✅ |
 | `schwerzmann_1989_mito_oxidative_capacity` | `M_Slow_v_mito_unit` | `14` | `10.5 ± 1.5` | `[7.5, 14.5]` | mM/min | ✅ |
 | `schwerzmann_1989_mito_oxidative_capacity` | `M_Fast_v_mito_unit` | `14` | `10.5 ± 1.5` | `[7.5, 14.5]` | mM/min | ✅ |
 | `schytz_2024_cristae_invariance` | `Cohort(recreationally_active): V_mito` | `1.15` | `1.18 ± 0.08` | `[1.08, 1.3]` | fold_change | ✅ |
 | `schytz_2024_cristae_invariance` | `Cohort(trained): V_mito` | `1.45` | `1.45 ± 0.12` | `[1.3, 1.65]` | fold_change | ✅ |
 | `schytz_2024_cristae_invariance` | `Cohort(elite): V_mito` | `1.65` | `1.68 ± 0.15` | `[1.5, 1.9]` | fold_change | ✅ |
-| `scribbans_2014_recreational_lvhit` | `Prior(VO2max_rel, all, recreationally_active)` | `50.45` | `48.1 ± 1.606` | `[30.1, 66.1]` | mL/kg/min | ✅ |
+| `scribbans_2014_recreational_lvhit` | `Prior(VO2max_rel, all, recreationally_active)` | `46.78` | `48.1 ± 1.606` | `[30.1, 66.1]` | mL/kg/min | ✅ |
 | `seaborne_2018_individual_retraining` | `Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_train_fold` | `1.093` | `1.069 ± 0.015` | `[1.04, 1.11]` | fold_change | ✅ |
 | `seaborne_2018_individual_retraining` | `Individual(Seaborne2018_n8): M_legs_A_CSA_7wk_detrain_fold` | `1.076` | `1.021 ± 0.015` | `[1.0, 1.08]` | fold_change | ✅ |
 | `seaborne_2018_individual_retraining` | `Individual(Seaborne2018_n7): M_legs_A_CSA_7wk_retrain_fold` | `1.163` | `1.124 ± 0.02` | `[1.08, 1.17]` | fold_change | ✅ |
@@ -343,10 +343,10 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `sjogaard_1982_muscle_fluid_spaces` | `Dynamic: M_legs_Lac_intra after 3x3 min @ 120% P_VO2max` | `28.58` | `30.6 ± 3.5` | `[21.0, 39.0]` | mmol/L | ✅ |
 | `sjogaard_1982_muscle_fluid_spaces` | `Dynamic: [M_legs_lactate] after 3x3 min @ 120% P_VO2max` | `16.77` | `13.6 ± 2.2` | `[9.0, 20.0]` | mmol/L | ✅ |
 | `sjogaard_1982_muscle_fluid_spaces` | `Dynamic: M_legs_Lac_intra / [M_legs_lactate]` | `1.704` | `2.25 ± 0.3` | `[1.55, 2.9]` | dimensionless | ✅ |
-| `skarbalius_2026_female_handball` | `Prior(VO2max_rel, F, young_adult, recreationally_active)` | `48.01` | `48.01 ± 0.538` | `[30.0, 66.0]` | mL/kg/min | ✅ |
+| `skarbalius_2026_female_handball` | `Prior(VO2max_rel, F, young_adult, recreationally_active)` | `40.35` | `48.01 ± 0.538` | `[30.0, 66.0]` | mL/kg/min | ✅ |
 | `skein_2011_sleep_deprivation_glycogen` | `Dynamic(adaptation.ant): Skein2011_SDEP2_over_CONT2_Glycogen_ratio` | `1` | `0.763 ± 0.085` | `[0.62, 0.91]` | ratio | 🎯 |
-| `spahiu_2026_recreational_supine_vo2peak` | `Prior(VO2max_rel, all, recreationally_active)` | `50.45` | `41.87 ± 1.122` | `[23.9, 59.9]` | mL/kg/min | ✅ |
-| `steele_2021_sedentary_vs_trained` | `Prior(VO2max_rel, M, sedentary)` | `39.82` | `39.9 ± 1.455` | `[21.9, 57.9]` | mL/kg/min | ✅ |
+| `spahiu_2026_recreational_supine_vo2peak` | `Prior(VO2max_rel, all, recreationally_active)` | `46.18` | `41.87 ± 1.122` | `[23.9, 59.9]` | mL/kg/min | ✅ |
+| `steele_2021_sedentary_vs_trained` | `Prior(VO2max_rel, M, sedentary)` | `37.31` | `39.9 ± 1.455` | `[21.9, 57.9]` | mL/kg/min | ✅ |
 | `stienen_1996_fiber_atpase` | `M_Slow_k_ATPase` | `9.5` | `9.5 ± 2.0` | `[6.0, 15.0]` | mM/min | ✅ |
 | `stienen_1996_fiber_atpase` | `M_Fast_k_ATPase` | `48` | `45.0 ± 7.0` | `[30.0, 60.0]` | mM/min | ✅ |
 | `stienen_1996_fiber_atpase` | `M_Fast_k_ATPase / M_Slow_k_ATPase` | `5.053` | `4.1 ± 0.7` | `[3.0, 5.5]` | dimensionless | ✅ |
@@ -360,26 +360,26 @@ Evaluated against `wob-human-physiology` (`0.1.0`).
 | `stoggl_2014_polarized_vs_threshold` | `Dynamic(adaptation.ant): THR_Maintained_Power_scale_9wk` | `1.023` | `1.014 ± 0.015` | `[0.94, 1.05]` | fold_change | ✅ |
 | `stoggl_2014_polarized_vs_threshold` | `Dynamic(adaptation.ant): HVT_VO2_max_scale_9wk` | `0.9868` | `1.01 ± 0.02` | `[0.96, 1.06]` | fold_change | ✅ |
 | `stoggl_2014_polarized_vs_threshold` | `Dynamic(adaptation.ant): HVT_Maintained_Power_scale_9wk` | `1.034` | `1.012 ± 0.02` | `[0.95, 1.06]` | fold_change | ✅ |
-| `sunderland_2011_trained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `61.1 ± 1.697` | `[43.1, 79.1]` | mL/kg/min | ✅ |
+| `sunderland_2011_trained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `58.67` | `61.1 ± 1.697` | `[43.1, 79.1]` | mL/kg/min | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_INC_VO2_max_scale_12wk` | `1.068` | `1.058 ± 0.011` | `[1.037, 1.08]` | fold_change | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_DEC_VO2_max_scale_12wk` | `1.05` | `1.045 ± 0.011` | `[1.023, 1.068]` | fold_change | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_MIX_VO2_max_scale_12wk` | `1.059` | `1.038 ± 0.011` | `[1.015, 1.06]` | fold_change | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_INC_Maintained_Power_scale_12wk` | `1.054` | `1.058 ± 0.015` | `[1.027, 1.089]` | fold_change | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_DEC_Maintained_Power_scale_12wk` | `1.071` | `1.059 ± 0.016` | `[1.026, 1.092]` | fold_change | ✅ |
 | `sylta_2016_hit_periodization` | `Dynamic(adaptation.ant): Sylta_MIX_Maintained_Power_scale_12wk` | `1.061` | `1.029 ± 0.016` | `[0.996, 1.063]` | fold_change | ✅ |
-| `thum_2017_recreational_hiit` | `Prior(VO2max_rel, all, recreationally_active)` | `50.45` | `41.4 ± 1.184` | `[23.4, 59.4]` | mL/kg/min | ✅ |
+| `thum_2017_recreational_hiit` | `Prior(VO2max_rel, all, recreationally_active)` | `45.26` | `41.4 ± 1.184` | `[23.4, 59.4]` | mL/kg/min | ✅ |
 | `timmons_1998_dca_pdh_activation` | `M_Slow_PDHa_basal` | `0.25` | `0.25 ± 0.05` | `[0.15, 0.38]` | fraction | ✅ |
 | `timmons_1998_dca_pdh_activation` | `M_Fast_PDHa_basal` | `0.25` | `0.25 ± 0.05` | `[0.15, 0.38]` | fraction | ✅ |
 | `timmons_1998_dca_pdh_activation` | `Dynamic: PDHa_rest(DCA) / PDHa_rest(Control)` | `3.2` | `3.0 ± 0.4` | `[2.4, 3.9]` | fold | ✅ |
 | `timmons_1998_dca_pdh_activation` | `Dynamic: dPCr_8min(DCA) / dPCr_8min(Control)` | `0.9974` | `1.0 ± 0.08` | `[0.85, 1.15]` | ratio | ✅ |
-| `vancutsem_2019_endurance_athletes` | `Prior(VO2max_rel, all, endurance_trained)` | `57.17` | `61.0 ± 1.732` | `[43.0, 79.0]` | mL/kg/min | ✅ |
-| `vasquez_2021_welltrained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `61.48` | `70.3 ± 1.703` | `[52.3, 88.3]` | mL/kg/min | ✅ |
-| `venckunas_2019_untrained_vs_cyclists` | `Prior(VO2max_rel, M, untrained)` | `45.36` | `42.4 ± 1.739` | `[24.4, 60.4]` | mL/kg/min | ✅ |
+| `vancutsem_2019_endurance_athletes` | `Prior(VO2max_rel, all, endurance_trained)` | `56.68` | `61.0 ± 1.732` | `[43.0, 79.0]` | mL/kg/min | ✅ |
+| `vasquez_2021_welltrained_cyclists` | `Prior(VO2max_rel, M, endurance_trained)` | `62.17` | `70.3 ± 1.703` | `[52.3, 88.3]` | mL/kg/min | ✅ |
+| `venckunas_2019_untrained_vs_cyclists` | `Prior(VO2max_rel, M, untrained)` | `45.92` | `42.4 ± 1.739` | `[24.4, 60.4]` | mL/kg/min | ✅ |
 | `wilmore_2001_heritage_hr_bp` | `H_HR_rest` | `60` | `65.4 ± 0.4` | `[55.0, 75.0]` | bpm | ✅ |
 | `wilmore_2001_heritage_hr_bp` | `H_HR_max` | `194` | `192.4 ± 0.6` | `[182.0, 202.0]` | bpm | ✅ |
 | `wilmore_2001_heritage_hr_bp` | `Dynamic(adaptation.ant): VO2_max_scale_20wk` | `1.172` | `1.174 ± 0.004` | `[1.07, 1.28]` | fold_change | ✅ |
 | `wilmore_2001_heritage_hr_bp` | `Dynamic(main.ant): HR_50W_pre` | `114.9` | `120.2 ± 0.8` | `[105.0, 135.0]` | bpm | ✅ |
-| `wood_2016_masters_vs_active` | `Prior(VO2max_rel, all, middle_aged, endurance_trained)` | `51.1` | `55.0 ± 2.5` | `[37.0, 73.0]` | mL/kg/min | ✅ |
+| `wood_2016_masters_vs_active` | `Prior(VO2max_rel, all, middle_aged, endurance_trained)` | `49.11` | `55.0 ± 2.5` | `[37.0, 73.0]` | mL/kg/min | ✅ |
 | `yeo_2008_train_low_glycogen` | `Dynamic(adaptation.ant): Yeo2008_Low_over_High_Vv_mito_ratio` | `0.9922` | `1.15 ± 0.05` | `[1.04, 1.3]` | ratio | 🎯 |
 
 ## 3. Structural & Mechanistic Invariance Constraints
