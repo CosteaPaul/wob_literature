@@ -1,0 +1,56 @@
+paper_id: skein_2011_sleep_deprivation_glycogen
+title: "Intermittent-sprint performance and muscle glycogen after 30 h of sleep deprivation"
+authors: "Skein M, Duffield R, Edge J, Short MJ, Mündel T"
+year: 2011
+journal: "Medicine & Science in Sports & Exercise, 43(7), 1301-1311"
+doi: "10.1249/MSS.0b013e31820abc5a"
+pmid: "21200339"
+url: "https://doi.org/10.1249/MSS.0b013e31820abc5a"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: "models/adaptation.ant does not yet couple sleep deprivation / sleep debt to daily glycogen resynthesis (k_glyc_refill) or neuromuscular voluntary activation (Neural_drive)."
+
+cohort_baseline:
+  category: "trained"
+  notes: "n=10 male team-sport athletes in a randomized crossover (CONT normal sleep vs SDEP 30 h sleep deprivation between two consecutive 80-min run + intermittent-sprint days)."
+  overrides: {}
+
+training_programs:
+  CONT_8h:
+    name: "Skein 2011 Control (80-min Day-1 session + normal 8 h overnight sleep)"
+    sleep_opportunity_h: 8.0
+    phases:
+      - name: "Day-1 Graded Run + Intermittent Sprint + Overnight Recovery"
+        weeks: 0.1429
+        modality: "running"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 80.0
+        aerobic_intensity: 0.85
+        progressive_overload: true
+  SDEP_0h:
+    name: "Skein 2011 Sleep Deprivation (80-min Day-1 session + 0 h overnight sleep)"
+    sleep_opportunity_h: 0.0
+    phases:
+      - name: "Day-1 Graded Run + Intermittent Sprint + 30 h Sleep Deprivation"
+        weeks: 0.1429
+        modality: "running"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 80.0
+        aerobic_intensity: 0.85
+        progressive_overload: true
+
+parameters:
+  sdep_vs_cont_day2_glycogen_ratio:
+    model_params: ["Dynamic(adaptation.ant): Skein2011_SDEP2_over_CONT2_Glycogen_ratio"]
+    description: "Ratio of Day-2 pre-exercise muscle glycogen after 30 h sleep deprivation (209 +/- 60 mmol/kg dw) vs normal overnight sleep (274 +/- 54 mmol/kg dw); -23.7%, P = 0.05"
+    reported_value: 0.763
+    reported_se: 0.085
+    unit: "ratio"
+    confidence_interval: [0.62, 0.91]
+
+structural_constraints:
+  - id: skein_2011_sleep_deprivation_impairs_day2_glycogen
+    rule: "30 h of total sleep deprivation between consecutive glycolytic exercise days must reduce Day-2 pre-exercise muscle glycogen relative to normal sleep"
+    criterion: "SDEP2_Glycogen < 0.90 * CONT2_Glycogen"

@@ -1,0 +1,53 @@
+paper_id: killer_2017_intensified_sleep
+title: "Evidence of disturbed sleep and mood state in well-trained athletes during short-term intensified training with and without a high carbohydrate nutritional intervention"
+authors: "Killer SC, Svendsen IS, Jeukendrup AE, Gleeson M"
+year: 2017
+journal: "Journal of Sports Sciences, 35(14), 1402-1410"
+doi: "10.1080/02640414.2015.1085589"
+pmid: "26406911"
+url: "https://doi.org/10.1080/02640414.2015.1085589"
+human_verified: false
+
+cohort_baseline:
+  category: "elite"
+  notes: "n=13 highly-trained male cyclists (age 25 +/- 6 yr, VO2max 72 +/- 5 mL/kg/min). Exact daily training hours/intensities not in abstract; representative 9-day intensified cycling block used until full-text PDF verification."
+  overrides: {}
+
+training_program:
+  name: "Killer et al. (2017) 9-day Intensified Cycling Block"
+  phases:
+    - name: "Baseline Normal Training (7 d)"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 6.0
+      aerobic_duration_min: 90.0
+      aerobic_intensity: 0.72
+      progressive_overload: true
+    - name: "Intensified Training Block (9 d)"
+      weeks: 1.2857
+      modality: "cycling"
+      aerobic_sessions_per_week: 7.0
+      aerobic_duration_min: 150.0
+      aerobic_intensity: 0.84
+      progressive_overload: true
+
+parameters:
+  it_9d_sleep_efficiency_drop_pp:
+    model_params: ["Dynamic(adaptation.ant): Killer_IT9d_Sleep_eff_delta_pp"]
+    description: "Absolute drop in actigraphy sleep efficiency (percentage points) over 9 days of intensified cycling (83.1 +/- 5.3% -> 77.8 +/- 8.6%, p < 0.05)"
+    reported_value: -5.3
+    reported_se: 1.9
+    unit: "percentage_points"
+    confidence_interval: [-9.5, -1.5]
+  it_9d_pct_sleep_time_drop_pp:
+    model_params: ["Dynamic(adaptation.ant): Killer_IT9d_PctSleepTime_delta_pp"]
+    description: "Absolute drop in percentage sleep time over 9 days of intensified cycling (87.9 +/- 1.5% -> 82.5 +/- 2.3%, p < 0.05) despite time in bed increasing (456 -> 509 min)"
+    reported_value: -5.4
+    reported_se: 0.75
+    unit: "percentage_points"
+    confidence_interval: [-8.0, -2.5]
+
+structural_constraints:
+  - id: killer_2017_intensified_training_sleep_efficiency_drop
+    rule: "9 days of intensified cycling in elite cyclists must reduce sleep efficiency below baseline even when time in bed is not restricted"
+    criterion: "SE_IT9d < SE_base - 1.5pp"

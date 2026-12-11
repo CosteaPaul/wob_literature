@@ -1,0 +1,75 @@
+paper_id: saner_2021_sleep_restriction_mito
+title: "Exercise mitigates sleep-loss-induced changes in glucose tolerance, mitochondrial function, sarcoplasmic protein synthesis, and diurnal rhythms"
+authors: "Saner NJ, Lee MJ, Kuang J, Pitchford NW, Roach GD, Garnham A, Genders AJ, Stokes T, Schroder EA, Huo Z, Esser KA, Phillips SM, Bishop DJ, Bartlett JD"
+year: 2021
+journal: "Molecular Metabolism, 43, 101110"
+doi: "10.1016/j.molmet.2020.101110"
+pmid: "33137489"
+pmcid: "PMC7704425"
+url: "https://doi.org/10.1016/j.molmet.2020.101110"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: "models/adaptation.ant does not yet couple sleep restriction / circadian misalignment to intrinsic mitochondrial respiratory quality (Q_mito) or sarcoplasmic protein synthesis."
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "Same n=24 recreationally active young men (n=8/group) as Saner et al. (2020, J Physiol). Baseline (ETF+CI+CII)P respiration: NS 80.8 +/- 14.0, SR 88.4 +/- 24.6, SR+EX 81.2 +/- 18.7 pmol O2/s/mg."
+  overrides: {}
+
+training_programs:
+  NS_8h:
+    name: "Saner 2021 Normal Sleep (5 nights 8 h TIB, no exercise)"
+    sleep_opportunity_h: 8.0
+    phases:
+      - name: "5-night NS"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 0.0
+        aerobic_duration_min: 0.0
+        aerobic_intensity: 0.0
+        progressive_overload: true
+  SR_4h:
+    name: "Saner 2021 Sleep Restriction (5 nights 4 h TIB, no exercise)"
+    sleep_opportunity_h: 4.0
+    phases:
+      - name: "5-night SR"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 0.0
+        aerobic_duration_min: 0.0
+        aerobic_intensity: 0.0
+        progressive_overload: true
+  SR_EX_4h_HIIE:
+    name: "Saner 2021 Sleep Restriction + 3 HIIE (5 nights 4 h TIB, 3x 10x60s @ 90% Wpeak)"
+    sleep_opportunity_h: 4.0
+    phases:
+      - name: "5-night SR + 3 HIIE"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.2
+        aerobic_duration_min: 22.5
+        aerobic_intensity: 0.90
+        progressive_overload: true
+
+parameters:
+  sr_5d_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Saner2021_SR_legs_Q_mito_fold"]
+    description: "Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after 5 nights of 4 h TIB sleep restriction (88.4 -> 72.5 pmol O2/s/mg; -18%, P = 0.001)"
+    reported_value: 0.820
+    reported_se: 0.050
+    unit: "fold_change"
+    confidence_interval: [0.71, 0.93]
+  sr_ex_5d_mito_respiration_fold:
+    model_params: ["Dynamic(adaptation.ant): Saner2021_SR_EX_legs_Q_mito_fold"]
+    description: "Post/pre fold change in maximal coupled mitochondrial respiration (ETF+CI+CII)P after 5 nights of 4 h TIB + 3 HIIE sessions (81.2 -> 80.5 pmol O2/s/mg; delta +0.6 +/- 11.8, P = 0.997)"
+    reported_value: 0.991
+    reported_se: 0.052
+    unit: "fold_change"
+    confidence_interval: [0.88, 1.12]
+
+structural_constraints:
+  - id: saner_2021_sr_impairs_q_mito_and_hiie_rescues
+    rule: "5 nights of 4 h sleep restriction must reduce intrinsic mitochondrial respiratory quality (Q_mito) in sedentary subjects, while 3 HIIE sessions must mitigate the decline"
+    criterion: "SR_Q_mito_fold < 0.92 and SR_EX_Q_mito_fold > SR_Q_mito_fold + 0.08"

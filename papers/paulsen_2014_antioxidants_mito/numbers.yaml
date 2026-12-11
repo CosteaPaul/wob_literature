@@ -1,0 +1,67 @@
+paper_id: paulsen_2014_antioxidants_mito
+title: "Vitamin C and E supplementation hampers cellular adaptation to endurance training in humans: a double-blind, randomised, controlled trial"
+authors: "Paulsen G, Cumming KT, Holden G, Hallén J, Rønnestad BR, Sveen O, Skaug A, Paur I, Bastani NE, Østgaard HN, Buer C, Midttun M, Freuchen F, Wiig H, Ulseth ET, Garthe I, Blomhoff R, Benestad HB, Raastad T"
+year: 2014
+journal: "The Journal of Physiology, 592(8), 1887-1901"
+doi: "10.1113/jphysiol.2013.267419"
+pmid: "24492839"
+pmcid: "PMC4001759"
+url: "https://doi.org/10.1113/jphysiol.2013.267419"
+human_verified: false
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "N=54 young men and women randomized to daily 1000 mg Vit C + 235 mg Vit E vs placebo during 11 weeks of endurance training (3-4 sessions/wk mix of HIIT and continuous)."
+  overrides: {}
+
+training_programs:
+  placebo:
+    name: "Paulsen 2014 Placebo (11-wk Endurance Training)"
+    antioxidant_supp: 0.0
+    phases:
+      - name: "11-wk Endurance"
+        weeks: 11.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.5
+        aerobic_duration_min: 45.0
+        aerobic_intensity: 0.82
+        progressive_overload: true
+  vit_ce:
+    name: "Paulsen 2014 Vitamin C+E (11-wk Endurance + 1000mg C / 235mg E)"
+    antioxidant_supp: 1.0
+    phases:
+      - name: "11-wk Endurance + Vit C+E"
+        weeks: 11.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.5
+        aerobic_duration_min: 45.0
+        aerobic_intensity: 0.82
+        progressive_overload: true
+
+parameters:
+  placebo_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Paulsen_Placebo_VO2max_fold"]
+    description: "11-week VO2max fold change in Placebo group (+8% +/- 5%)"
+    reported_value: 1.08
+    reported_se: 0.010
+    unit: "fold_change"
+    confidence_interval: [1.03, 1.15]
+  vit_ce_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Paulsen_VitCE_VO2max_fold"]
+    description: "11-week VO2max fold change in Vitamin C+E group (+8% +/- 5%, identical to placebo)"
+    reported_value: 1.08
+    reported_se: 0.010
+    unit: "fold_change"
+    confidence_interval: [1.03, 1.15]
+  vit_ce_over_placebo_mito_gain_ratio:
+    model_params: ["Dynamic(adaptation.ant): Paulsen_VitCE_over_Placebo_Vv_mito_gain_ratio"]
+    description: "Ratio of mitochondrial biogenesis gain in Vit C+E vs Placebo (COX4 -13% vs +59%, PGC-1a -13% vs +19%, P <= 0.03; strongly blunted <= 0.50)"
+    reported_value: 0.20
+    reported_se: 0.15
+    unit: "ratio"
+    confidence_interval: [-0.25, 0.55]
+
+structural_constraints:
+  - id: paulsen_2014_antioxidants_blunt_mito_not_vo2max
+    rule: "High-dose Vitamin C+E supplementation must substantially blunt peripheral mitochondrial biogenesis (Vv_mito gain) while leaving central VO2max gain essentially unchanged"
+    criterion: "VitCE_mito_gain < 0.55 * Placebo_mito_gain and abs(VitCE_VO2_fold - Placebo_VO2_fold) < 0.02"

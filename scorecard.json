@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-09T15:54:40.810489+00:00",
+  "generated_at": "2026-12-11T08:02:25.486505+00:00",
   "wob_human_physiology_version": "0.1.0",
-  "total_papers": 71,
+  "total_papers": 82,
   "counts": {
-    "passed": 66,
-    "resolved_discrepancy": 0,
-    "open_discrepancy": 5,
+    "passed": 71,
+    "resolved_discrepancy": 3,
+    "open_discrepancy": 8,
     "regression": 0
   },
   "regressions": [],
   "open_discrepancies": [
     {
-      "paper_id": "bellinger_2020_overreaching_oxidative",
-      "note": "Open Q_mito overreaching compression target (Bellinger 2020 FOR vs AF oxidative attenuation).",
+      "paper_id": "cardinale_2021_elite_intensified",
+      "note": "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021).",
       "error": null
     },
     {
-      "paper_id": "cardinale_2021_elite_intensified",
-      "note": "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021).",
+      "paper_id": "filipas_2022_pyramidal_vs_polarized",
+      "note": "After introducing relative cardiac headroom (R = VO2_max_scale / VO2_max_basal), adaptation.ant cuts the Filipas 2022 VO2max overshoot in half (+4.3% to +6.4% vs empirical +1.3% to +3.0%) and reproduces both the POL second-half plateau (+0.7% vs 0.0%) and the PYR->POL second-half surge (+2.8% vs +2.7%). Residual gap reflects (1) unknown cohort-level baseline trained reserve R0 after the 6-wk familiarization block and (2) the small 0.3%-0.9% empirical edge of PYR->POL over constant POL (below SDC).",
       "error": null
     },
     {
@@ -26,15 +26,34 @@
       "error": null
     },
     {
-      "paper_id": "jacobs_2013_mito_quality_tiers",
-      "note": "Open chronic intrinsic mitochondrial quality (Q_mito > 1.0 in elite vs active) target (Jacobs 2013).",
+      "paper_id": "ronnestad_2025_mit_vs_hit_block",
+      "note": "Blind out-of-sample test exposes two open targets: (1) 5 HIT sessions in 6 d + 6 d active recovery still leaves Q_mito depressed (0.921) and drives Maintained_Power_scale to -3.4% vs empirical +2.1% PO4mmol (same short-block Q_mito/overreaching over-penalization as Cardinale 2021 & Bellinger 2020); (2) At 69.5 mL/kg/min, default R0=1.29 exceeds R_vo2_submax_ceil=1.22 so MIT decays -0.93% VO2 vs empirical +1.6%.",
       "error": null
     },
     {
-      "paper_id": "jeppesen_2006_mito_myopathy_training",
-      "note": "Open clinical mtDNA myopathy baseline Q_mito << 1.0 compression target (Jeppesen 2006).",
+      "paper_id": "saner_2020_sleep_restriction_myops",
+      "note": "models/adaptation.ant does not yet accept sleep_opportunity_h or model sleep-restriction suppression of basal MyoPS (-19% in 5d 4h TIB) and its local rescue by 3 HIIE sessions.",
+      "error": null
+    },
+    {
+      "paper_id": "saner_2021_sleep_restriction_mito",
+      "note": "models/adaptation.ant does not yet couple sleep restriction / circadian misalignment to intrinsic mitochondrial respiratory quality (Q_mito) or sarcoplasmic protein synthesis.",
+      "error": null
+    },
+    {
+      "paper_id": "skein_2011_sleep_deprivation_glycogen",
+      "note": "models/adaptation.ant does not yet couple sleep deprivation / sleep debt to daily glycogen resynthesis (k_glyc_refill) or neuromuscular voluntary activation (Neural_drive).",
+      "error": "KeyError: 'Glycogen'"
+    },
+    {
+      "paper_id": "yeo_2008_train_low_glycogen",
+      "note": "models/adaptation.ant couples low Glycogen only to punitive Overtraining_load and lacks the positive AMPK glycogen-binding-subunit biogenesis boost required to reproduce higher mitochondrial enzyme gains (CS +20%, beta-HAD +28%) in Train-Low vs Train-High.",
       "error": null
     }
   ],
-  "resolved_discrepancies": []
+  "resolved_discrepancies": [
+    "bellinger_2020_overreaching_oxidative",
+    "jacobs_2013_mito_quality_tiers",
+    "jeppesen_2006_mito_myopathy_training"
+  ]
 }

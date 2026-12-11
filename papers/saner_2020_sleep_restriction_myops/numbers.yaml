@@ -1,0 +1,75 @@
+paper_id: saner_2020_sleep_restriction_myops
+title: "The effect of sleep restriction, with or without high-intensity interval exercise, on myofibrillar protein synthesis in healthy young men"
+authors: "Saner NJ, Lee MJ, Pitchford NW, Kuang J, Roach GD, Garnham A, Stokes T, Phillips SM, Bishop DJ, Bartlett JD"
+year: 2020
+journal: "The Journal of Physiology, 598(8), 1523-1536"
+doi: "10.1113/JP278828"
+pmid: "32078168"
+pmcid: "PMC7217042"
+url: "https://doi.org/10.1113/JP278828"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: "models/adaptation.ant does not yet accept sleep_opportunity_h or model sleep-restriction suppression of basal MyoPS (-19% in 5d 4h TIB) and its local rescue by 3 HIIE sessions."
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: "n=24 recreationally active young men (n=8/group; age 24-25 yr, VO2peak 43.7-48.0 mL/kg/min, Wpeak 319-362 W; standardized diet 4.5 g/kg CHO, 1.5 g/kg protein)."
+  overrides: {}
+
+training_programs:
+  NS_8h:
+    name: "Saner 2020 Normal Sleep (5 nights 8 h TIB, no exercise)"
+    sleep_opportunity_h: 8.0
+    phases:
+      - name: "5-night NS"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 0.0
+        aerobic_duration_min: 0.0
+        aerobic_intensity: 0.0
+        progressive_overload: true
+  SR_4h:
+    name: "Saner 2020 Sleep Restriction (5 nights 4 h TIB, no exercise)"
+    sleep_opportunity_h: 4.0
+    phases:
+      - name: "5-night SR"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 0.0
+        aerobic_duration_min: 0.0
+        aerobic_intensity: 0.0
+        progressive_overload: true
+  SR_EX_4h_HIIE:
+    name: "Saner 2020 Sleep Restriction + 3 HIIE (5 nights 4 h TIB, 3x 10x60s @ 90% Wpeak)"
+    sleep_opportunity_h: 4.0
+    phases:
+      - name: "5-night SR + 3 HIIE"
+        weeks: 0.7143
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.2
+        aerobic_duration_min: 22.5
+        aerobic_intensity: 0.90
+        progressive_overload: true
+
+parameters:
+  sr_vs_ns_myops_ratio:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_over_NS_MyoPS_ratio"]
+    description: "Ratio of integrated 5-day myofibrillar protein synthesis (MyoPS FSR) in 4 h TIB sleep restriction (1.24 +/- 0.21 %/d) vs 8 h TIB normal sleep (1.53 +/- 0.09 %/d); -19.0%, P = 0.004"
+    reported_value: 0.810
+    reported_se: 0.052
+    unit: "ratio"
+    confidence_interval: [0.71, 0.91]
+  sr_ex_vs_ns_myops_ratio:
+    model_params: ["Dynamic(adaptation.ant): Saner2020_SR_EX_over_NS_MyoPS_ratio"]
+    description: "Ratio of integrated 5-day MyoPS FSR in 4 h TIB + 3 HIIE (1.61 +/- 0.14 %/d) vs 8 h TIB normal sleep (1.53 +/- 0.09 %/d); HIIE rescues MyoPS (P = 0.95 vs NS, P < 0.001 vs SR)"
+    reported_value: 1.052
+    reported_se: 0.039
+    unit: "ratio"
+    confidence_interval: [0.95, 1.16]
+
+structural_constraints:
+  - id: saner_2020_sr_suppresses_myops_and_hiie_rescues
+    rule: "5 nights of 4 h sleep restriction must suppress MyoPS relative to 8 h normal sleep, while adding 3 HIIE sessions must rescue MyoPS back to normal-sleep levels"
+    criterion: "SR_MyoPS < 0.92 * NS_MyoPS and SR_EX_MyoPS > 0.95 * NS_MyoPS"

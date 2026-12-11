@@ -1,0 +1,56 @@
+paper_id: yeo_2008_train_low_glycogen
+title: "Skeletal muscle adaptation and performance responses to once a day versus twice every second day endurance training regimens"
+authors: "Yeo WK, Paton CD, Garnham AP, Burke LM, Carey AL, Hawley JA"
+year: 2008
+journal: "Journal of Applied Physiology, 105(5), 1462-1470"
+doi: "10.1152/japplphysiol.90882.2008"
+pmid: "18772325"
+url: "https://doi.org/10.1152/japplphysiol.90882.2008"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: "models/adaptation.ant couples low Glycogen only to punitive Overtraining_load and lacks the positive AMPK glycogen-binding-subunit biogenesis boost required to reproduce higher mitochondrial enzyme gains (CS +20%, beta-HAD +28%) in Train-Low vs Train-High."
+
+cohort_baseline:
+  category: "trained"
+  notes: "N=14 endurance-trained cyclists/triathletes (n=7 High once-daily vs n=7 Low twice-every-second-day, 3 wk). Low performed HIT 1-2 h after 100-min AT with depleted muscle glycogen."
+  overrides: {}
+
+training_programs:
+  train_high:
+    name: "Yeo 2008 Train-High (3 wk daily alternating AT & HIT, normal glycogen refill)"
+    k_glyc_refill: 0.72
+    phases:
+      - name: "3-wk High"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 70.0
+        aerobic_intensity: 0.80
+        progressive_overload: true
+  train_low:
+    name: "Yeo 2008 Train-Low (3 wk twice-every-2nd-day, low glycogen availability)"
+    k_glyc_refill: 0.40
+    phases:
+      - name: "3-wk Low"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 70.0
+        aerobic_intensity: 0.80
+        progressive_overload: true
+
+parameters:
+  low_over_high_mito_fold_ratio:
+    model_params: ["Dynamic(adaptation.ant): Yeo2008_Low_over_High_Vv_mito_ratio"]
+    description: "Ratio of post-training mitochondrial enzyme/density fold change in Train-Low vs Train-High (CS +20% and beta-HAD +28% increased only in Low, P < 0.05)"
+    reported_value: 1.15
+    reported_se: 0.05
+    unit: "ratio"
+    confidence_interval: [1.04, 1.30]
+
+structural_constraints:
+  - id: yeo_2008_train_low_enhances_mito_biogenesis
+    rule: "Training with low muscle glycogen availability (Train-Low) must enhance mitochondrial biogenesis relative to matched-work Train-High"
+    criterion: "Low_Vv_mito_fold > High_Vv_mito_fold"

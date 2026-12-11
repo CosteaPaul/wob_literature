@@ -1,0 +1,60 @@
+paper_id: hausswirth_2014_overreaching_sleep
+title: "Evidence of disturbed sleep and increased illness in overreached endurance athletes"
+authors: "Hausswirth C, Louis J, Aubry A, Bonnet G, Duffield R, Le Meur Y"
+year: 2014
+journal: "Medicine & Science in Sports & Exercise, 46(5), 1036-1045"
+doi: "10.1249/MSS.0000000000000177"
+pmid: "24091995"
+url: "https://doi.org/10.1249/MSS.0000000000000177"
+human_verified: false
+
+cohort_baseline:
+  category: "trained"
+  notes: "n=27 trained male triathletes (overload n=18: 9 F-OR, 9 AF; CTL n=9). Baseline age/mass/VO2max and exact overload hours not in abstract; representative triathlete overload protocol used until full-text PDF verification."
+  overrides: {}
+
+training_program:
+  name: "Hausswirth et al. (2014) 6-wk Triathlete Overload (1 wk Base -> 3 wk Overload -> 2 wk Taper)"
+  phases:
+    - name: "Wk1 Moderate Base"
+      weeks: 1.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 6.0
+      aerobic_duration_min: 75.0
+      aerobic_intensity: 0.74
+      progressive_overload: true
+    - name: "Wk2-4 High-Volume Overload (F-OR)"
+      weeks: 3.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 10.0
+      aerobic_duration_min: 105.0
+      aerobic_intensity: 0.82
+      progressive_overload: true
+    - name: "Wk5-6 Recovery Taper"
+      weeks: 2.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 5.0
+      aerobic_duration_min: 50.0
+      aerobic_intensity: 0.72
+      progressive_overload: true
+
+parameters:
+  for_overload_sleep_efficiency_rel_change:
+    model_params: ["Dynamic(adaptation.ant): Hausswirth_FOR_Sleep_eff_rel_change"]
+    description: "Relative change in actigraphy sleep efficiency (SE) in functionally overreached (F-OR, n=9) triathletes after 3-wk overload (-1.6% +/- 0.7%, P < 0.05)"
+    reported_value: -0.016
+    reported_se: 0.0023
+    unit: "rel_change"
+    confidence_interval: [-0.028, -0.004]
+  for_overload_sleep_duration_rel_change:
+    model_params: ["Dynamic(adaptation.ant): Hausswirth_FOR_Sleep_duration_rel_change"]
+    description: "Relative change in actigraphy sleep duration (SD) in functionally overreached (F-OR, n=9) triathletes after 3-wk overload (-7.9% +/- 6.7%, P < 0.05)"
+    reported_value: -0.079
+    reported_se: 0.0223
+    unit: "rel_change"
+    confidence_interval: [-0.140, -0.020]
+
+structural_constraints:
+  - id: hausswirth_2014_for_sleep_drop_and_taper_rebound
+    rule: "Functional overreaching during 3-wk overload must reduce sleep efficiency below baseline and rebound during the 2-wk taper"
+    criterion: "SE_overload < SE_base and SE_taper > SE_overload"

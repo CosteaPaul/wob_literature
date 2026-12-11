@@ -1,0 +1,74 @@
+paper_id: hickson_1980_concurrent_interference
+title: "Interference of strength development by simultaneously training for strength and endurance"
+authors: "Hickson RC"
+year: 1980
+journal: "European Journal of Applied Physiology and Occupational Physiology, 45(2-3), 255-263"
+doi: "10.1007/BF00421333"
+pmid: "7193134"
+url: "https://doi.org/10.1007/BF00421333"
+human_verified: false
+
+cohort_baseline:
+  category: "untrained"
+  notes: "Three parallel groups (S, E, S+E) over 10 weeks. Exact N and 1RM kg values are in the paywalled full text; VO2max gains (+20% treadmill, +25% cycling in E and S+E; 0% in S) and S+E strength blunting are verified from the abstract."
+  overrides: {}
+
+training_programs:
+  S_only:
+    name: "Hickson 1980 Strength-only (5 d/wk heavy leg RT, 10 wk)"
+    phases:
+      - name: "S Wk1-10"
+        weeks: 10.0
+        modality: "rest"
+        resistance_load: {legs: 0.85}
+        resistance_sets_norm: {legs: 1.67}
+  E_only:
+    name: "Hickson 1980 Endurance-only (6 d/wk x 35 min avg cycling intervals + running, 10 wk)"
+    phases:
+      - name: "E Wk1-10"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 35.0
+        aerobic_intensity: 0.85
+        progressive_overload: true
+  SE_concurrent:
+    name: "Hickson 1980 Concurrent S+E (exact sum of S and E, 10 wk)"
+    phases:
+      - name: "S+E Wk1-10"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 35.0
+        aerobic_intensity: 0.85
+        progressive_overload: true
+        resistance_load: {legs: 0.85}
+        resistance_sets_norm: {legs: 1.67}
+
+parameters:
+  e_only_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Hickson_E_VO2max_fold"]
+    description: "10-week VO2max fold change in Endurance-only group (+20% treadmill to +25% cycling)"
+    reported_value: 1.225
+    reported_se: 0.030
+    unit: "fold_change"
+    confidence_interval: [1.14, 1.32]
+  se_concurrent_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Hickson_SE_VO2max_fold"]
+    description: "10-week VO2max fold change in Concurrent S+E group (+20% treadmill to +25% cycling, unimpaired vs E)"
+    reported_value: 1.225
+    reported_se: 0.030
+    unit: "fold_change"
+    confidence_interval: [1.13, 1.32]
+  s_only_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Hickson_S_VO2max_fold"]
+    description: "10-week VO2max fold change in Strength-only group (no increase, ~1.00x)"
+    reported_value: 1.000
+    reported_se: 0.015
+    unit: "fold_change"
+    confidence_interval: [0.96, 1.04]
+
+structural_constraints:
+  - id: hickson_1980_asymmetric_interference
+    rule: "Concurrent S+E must substantially blunt 10-week 1RM leg strength gain relative to S-only while preserving VO2max gain near E-only"
+    criterion: "SE_1RM_gain < 0.80 * S_1RM_gain and abs(SE_VO2_fold - E_VO2_fold) < 0.04"
