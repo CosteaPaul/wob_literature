@@ -10,7 +10,7 @@ human_verified: false
 
 model_discrepancy:
   status: "open"
-  notes: "models/adaptation.ant does not yet couple sleep deprivation / sleep debt to daily glycogen resynthesis (k_glyc_refill) or neuromuscular voluntary activation (Neural_drive)."
+  notes: "The model does not couple sleep deprivation to glycogen resynthesis. Running currently falls back to rowing muscle shares, so this protocol is only an approximation."
 
 cohort_baseline:
   category: "trained"

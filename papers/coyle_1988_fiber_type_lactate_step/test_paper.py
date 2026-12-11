@@ -71,3 +71,22 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
 
 def test_coyle_1988():
     run_checks()
+
+
+def test_fixed_vo2max_does_not_remove_fiber_type_lactate_spread():
+    from wob_physio.acute import AcuteStep, simulate_acute_mc
+
+    proto = load_numbers()["protocol"]
+    result = simulate_acute_mc(
+        [AcuteStep(proto["submax_power_w"], 15.0)],
+        {
+            "VO2_max_cap": [proto["vo2max_cap_L_min"]] * 2,
+            "M_legs_mito_scale": [proto["trained_mito_scale"]] * 2,
+            "M_lower_back_mito_scale": [proto["trained_mito_scale"]] * 2,
+            "M_upper_back_mito_scale": [proto["trained_mito_scale"]] * 2,
+            "M_arms_mito_scale": [proto["trained_mito_scale"]] * 2,
+            "M_legs_alpha_slow": [proto["alpha_slow_low"], proto["alpha_slow_high"]],
+        },
+    )
+    low, high = result["samples"][:, 0, 0]
+    assert low > high

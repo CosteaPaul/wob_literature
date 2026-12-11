@@ -1,20 +1,12 @@
 """Self-contained literature tests for Beneke & von Duvillard (1996)."""
 from pathlib import Path
+import os
 from typing import Any, Dict, List
-import pandas as pd
 import yaml
 
 from utils.model import load_global_model
 
-try:
-    from utils.model import simulate_stroke_fatigue
-    from utils.myo_rowing import RowingController, athlete_force_ceiling, build_rowing_model
-    _HAS_BIOMECH = True
-except ImportError:
-    _HAS_BIOMECH = False
-
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
 
 
 def load_numbers() -> Dict[str, Any]:
@@ -22,8 +14,8 @@ def load_numbers() -> Dict[str, Any]:
         return yaml.safe_load(f)
 
 
-def run_checks(r=None, rowing_cache: dict = None) -> List[Dict[str, Any]]:
-    """Validate rowing MLSS parameters, sub-MLSS steady state, and supramaximal Rate-48 blow-up."""
+def run_checks(r=None) -> List[Dict[str, Any]]:
+    """Validate the physiology parameters; the optional rowing checks run separately."""
     data = load_numbers()
     if r is None:
         r = load_global_model()
@@ -56,18 +48,25 @@ def run_checks(r=None, rowing_cache: dict = None) -> List[Dict[str, Any]]:
                 "description": spec["description"],
             })
 
-    if not _HAS_BIOMECH:
-        return results
+    return results
 
+
+def run_rowing_checks(sports_root: Path) -> None:
+    """Run the optional MuJoCo checks against an explicitly supplied sports repository."""
+    import pandas as pd
+    from utils.model import simulate_stroke_fatigue
+    from utils.myo_rowing import RowingController, athlete_force_ceiling, build_rowing_model
+
+    data = load_numbers()
+    rowing_cache: dict = {}
     for proto_name, proto in data["protocols"].items():
         athlete_rel = proto["athlete"]
-        if rowing_cache is not None and athlete_rel in rowing_cache:
+        if athlete_rel in rowing_cache:
             model, servos, info, caps = rowing_cache[athlete_rel]
         else:
-            model, servos, info = build_rowing_model(athlete=str(ROOT / athlete_rel))
+            model, servos, info = build_rowing_model(athlete=str(sports_root / athlete_rel))
             caps = athlete_force_ceiling(model, info)
-            if rowing_cache is not None:
-                rowing_cache[athlete_rel] = (model, servos, info, caps)
+            rowing_cache[athlete_rel] = (model, servos, info, caps)
 
         ctl = RowingController(
             model,
@@ -88,8 +87,16 @@ def run_checks(r=None, rowing_cache: dict = None) -> List[Dict[str, Any]]:
                 f"[beneke_1996_mlss_domains::{proto_name}] Stroke {chk['stroke']} {chk['metric']}={val:.2f} "
                 f"outside [{lo}, {hi}]"
             )
-    return results
 
 
 def test_beneke_1996():
     run_checks()
+
+
+def test_beneke_1996_rowing():
+    import pytest
+
+    sports_root = os.environ.get("WOB_SPORTS_ROOT")
+    if not sports_root:
+        pytest.skip("Optional MuJoCo test requires WOB_SPORTS_ROOT")
+    run_rowing_checks(Path(sports_root))

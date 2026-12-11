@@ -11,7 +11,7 @@ human_verified: false
 
 model_discrepancy:
   status: "open"
-  notes: "models/adaptation.ant does not yet accept sleep_opportunity_h or model sleep-restriction suppression of basal MyoPS (-19% in 5d 4h TIB) and its local rescue by 3 HIIE sessions."
+  notes: "Sleep opportunity is an input, but the model does not expose integrated MyoPS or its suppression after restriction and rescue by HIIE."
 
 cohort_baseline:
   category: "recreationally_active"

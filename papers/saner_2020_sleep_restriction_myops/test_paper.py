@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 import yaml
 
+from wob_physio.model import load_adaptation_model
 from wob_physio.training import TrainingProgram, simulate_training_program
 
 HERE = Path(__file__).resolve().parent
@@ -19,42 +20,34 @@ def load_numbers() -> Dict[str, Any]:
 
 
 def _simulate_group(group_cfg: Dict[str, Any], cohort: str):
-    clean_cfg = {k: v for k, v in group_cfg.items() if k != "sleep_opportunity_h"}
-    prog = TrainingProgram.from_dict(clean_cfg)
-    sleep_h = group_cfg.get("sleep_opportunity_h")
-    init_overrides = {}
-    res = simulate_training_program(prog, cohort=cohort, initial_state=init_overrides or None)
-    # Detect whether the model exposes sleep_opportunity_h / MyoPS_rel
-    final_state = res["final_state"]
-    if sleep_h is not None and "sleep_opportunity_h" in final_state:
-        res = simulate_training_program(
-            prog,
-            cohort=cohort,
-            initial_state={"sleep_opportunity_h": float(sleep_h)},
-        )
-    return res
+    prog = TrainingProgram.from_dict(group_cfg)
+    return simulate_training_program(prog, cohort=cohort)
 
 
 def run_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     cohort = data.get("cohort_baseline", {}).get("category", "recreationally_active")
     progs = data["training_programs"]
+    r_adapt = load_adaptation_model()
+    available = set(r_adapt.getGlobalParameterIds()) | set(r_adapt.getFloatingSpeciesIds())
+    assert "MyoPS_rel" in available, (
+        "Model does not expose the integrated myofibrillar protein synthesis observable"
+    )
 
-    res_ns = _simulate_group(progs["NS_8h"], cohort)
-    res_sr = _simulate_group(progs["SR_4h"], cohort)
-    res_srex = _simulate_group(progs["SR_EX_4h_HIIE"], cohort)
+    results = [
+        simulate_training_program(
+            TrainingProgram.from_dict(progs[name]), r_adapt=r_adapt,
+            cohort=cohort, tracked_keys=("MyoPS_rel",),
+        )
+        for name in ("NS_8h", "SR_4h", "SR_EX_4h_HIIE")
+    ]
 
-    st_ns = res_ns["final_state"]
-    st_sr = res_sr["final_state"]
-    st_srex = res_srex["final_state"]
+    st_ns, st_sr, st_srex = (res["final_state"] for res in results)
 
-    if "MyoPS_rel" in st_ns and "MyoPS_rel" in st_sr and "MyoPS_rel" in st_srex:
-        ns_val = max(1e-6, float(st_ns["MyoPS_rel"]))
-        sr_ratio = float(st_sr["MyoPS_rel"]) / ns_val
-        srex_ratio = float(st_srex["MyoPS_rel"]) / ns_val
-    else:
-        sr_ratio = 1.0
-        srex_ratio = 1.0
+    ns_val = float(st_ns["MyoPS_rel"])
+    assert ns_val > 0, "Normal-sleep MyoPS must be positive"
+    sr_ratio = float(st_sr["MyoPS_rel"]) / ns_val
+    srex_ratio = float(st_srex["MyoPS_rel"]) / ns_val
 
     observed_map = {
         "sr_vs_ns_myops_ratio": sr_ratio,
@@ -108,3 +101,9 @@ def test_saner_2020():
     failed = [f"{x['param_key']}={x['model_value']:.4f} outside [{x['ci_min']}, {x['ci_max']}]" for x in recs if not x["passed"]]
     sfailed = [f"{s['constraint_id']} failed ({s['observed']})" for s in srecs if not s["passed"]]
     assert not failed and not sfailed, "; ".join(failed + sfailed)
+
+
+def test_sleep_opportunity_reaches_model():
+    progs = load_numbers()["training_programs"]
+    assert _simulate_group(progs["NS_8h"], "recreationally_active")["final_state"]["sleep_opportunity_h"] == 8.0
+    assert _simulate_group(progs["SR_4h"], "recreationally_active")["final_state"]["sleep_opportunity_h"] == 4.0

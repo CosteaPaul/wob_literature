@@ -19,17 +19,8 @@ def load_numbers() -> Dict[str, Any]:
 
 
 def _simulate_group(group_cfg: Dict[str, Any], cohort: str):
-    clean_cfg = {k: v for k, v in group_cfg.items() if k != "sleep_opportunity_h"}
-    prog = TrainingProgram.from_dict(clean_cfg)
-    sleep_h = group_cfg.get("sleep_opportunity_h")
-    res = simulate_training_program(prog, cohort=cohort)
-    if sleep_h is not None and "sleep_opportunity_h" in res["final_state"]:
-        res = simulate_training_program(
-            prog,
-            cohort=cohort,
-            initial_state={"sleep_opportunity_h": float(sleep_h)},
-        )
-    return res
+    prog = TrainingProgram.from_dict(group_cfg)
+    return simulate_training_program(prog, cohort=cohort)
 
 
 def run_checks(r=None) -> List[Dict[str, Any]]:
@@ -96,3 +87,9 @@ def test_saner_2021():
     failed = [f"{x['param_key']}={x['model_value']:.4f} outside [{x['ci_min']}, {x['ci_max']}]" for x in recs if not x["passed"]]
     sfailed = [f"{s['constraint_id']} failed ({s['observed']})" for s in srecs if not s["passed"]]
     assert not failed and not sfailed, "; ".join(failed + sfailed)
+
+
+def test_sleep_opportunity_reaches_model():
+    progs = load_numbers()["training_programs"]
+    assert _simulate_group(progs["NS_8h"], "recreationally_active")["final_state"]["sleep_opportunity_h"] == 8.0
+    assert _simulate_group(progs["SR_4h"], "recreationally_active")["final_state"]["sleep_opportunity_h"] == 4.0

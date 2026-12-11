@@ -12,4 +12,4 @@
 ## Key Details Used in Our Model
 
 1. **Pure `alpha_slow` Perturbation at Equal $\dot{V}\text{O}_{2\max}$ (`4.8 L/min`):**
-   * Competitive cyclists matched for $\dot{V}\text{O}_{2\max}$ ($4.6\text{–}5.0\;\text{L/min}$) and mitochondrial enzyme activity diverge sharply in submaximal blood lactate and lactate threshold solely due to vastus lateralis `%Type I` fiber share ($66.7 \pm 5.2\%$ in Group H vs. $46.9 \pm 3.8\%$ in Group L).
+   * Competitive cyclists matched for $\dot{V}\text{O}_{2\max}$ ($4.6\text{–}5.0\;\text{L/min}$) and with similar mitochondrial enzyme activity differed in submaximal blood lactate, lactate threshold, and vastus lateralis `%Type I` fiber share ($66.7 \pm 5.2\%$ in Group H vs. $46.9 \pm 3.8\%$ in Group L). The model test isolates fiber share; the study does not establish it as the sole cause.

@@ -16,3 +16,9 @@
 2. **Sub-MLSS vs. Supramaximal Rowing Domains:**
    * Below MLSS (`24 SPM, 50% Leg Activation`, $\sim 252\;\text{W}$), blood lactate stays $\le 3.1\;\text{mM}$, heart rate stabilizes in the aerobic zone ($130\text{–}168\;\text{bpm}$), and leg fractional power stays $\ge 0.80$ over 200 strokes.
    * Well above maximal aerobic power (`48 SPM, 100% Leg Activation`, $\sim 684\;\text{W}$), the athlete is buffered by PCr through stroke 15 ($\ge 0.70$ fractional power) and blows up by stroke 40 ($\le 0.25$ fractional power).
+
+The literature scorecard checks only the model parameters. The rowing protocols are
+separate optional biomechanical checks, not measurements from this paper. Run them
+explicitly with `WOB_SPORTS_ROOT` pointing to the sports repository.
+Run pytest from that repository so its `utils` package is imported. These optional
+checks are not part of the physiology-only scorecard.
