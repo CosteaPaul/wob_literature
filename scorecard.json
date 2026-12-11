@@ -1,15 +1,20 @@
 {
-  "generated_at": "2026-12-11T08:02:25.486505+00:00",
+  "generated_at": "2026-12-11T11:07:31.613033+00:00",
   "wob_human_physiology_version": "0.1.0",
-  "total_papers": 82,
+  "total_papers": 94,
   "counts": {
-    "passed": 71,
-    "resolved_discrepancy": 3,
-    "open_discrepancy": 8,
+    "passed": 83,
+    "resolved_discrepancy": 2,
+    "open_discrepancy": 9,
     "regression": 0
   },
   "regressions": [],
   "open_discrepancies": [
+    {
+      "paper_id": "bellinger_2020_overreaching_oxidative",
+      "note": "Open Q_mito overreaching compression target (Bellinger 2020 FOR vs AF oxidative attenuation).",
+      "error": null
+    },
     {
       "paper_id": "cardinale_2021_elite_intensified",
       "note": "Open Q_mito supercompensation / intensified HIIT compression target (Cardinale 2021).",
@@ -52,7 +57,6 @@
     }
   ],
   "resolved_discrepancies": [
-    "bellinger_2020_overreaching_oxidative",
     "jacobs_2013_mito_quality_tiers",
     "jeppesen_2006_mito_myopathy_training"
   ]

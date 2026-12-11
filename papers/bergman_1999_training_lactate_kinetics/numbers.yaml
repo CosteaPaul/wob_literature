@@ -1,0 +1,49 @@
+paper_id: bergman_1999_training_lactate_kinetics
+title: Active muscle and whole body lactate kinetics after endurance training in men.
+authors: Bergman BC, Wolfel EE, Butterfield GE, Lopaschuk GD, Casazza GA, Horning MA, Brooks GA
+year: 1999
+journal: 'Journal of applied physiology (Bethesda, Md. : 1985), 87(5), 1684-96'
+doi: 10.1152/jappl.1999.87.5.1684
+pmid: '10562610'
+url: https://doi.org/10.1152/jappl.1999.87.5.1684
+human_verified: false
+parameters:
+  abt_lactate_reduction_pct:
+    model_params:
+    - 'Dynamic: % drop in [B_lactate] post-training at same absolute 65% pre-VO2peak power'
+    description: Percentage decrease in arterial lactate at the same absolute workload (ABT) after 9-wk endurance
+      training
+    reported_value: 41.0
+    reported_se: 8.0
+    unit: '%'
+    confidence_interval:
+    - 25.0
+    - 68.0
+  rlt_lactate_reduction_pct:
+    model_params:
+    - 'Dynamic: % drop in [B_lactate] post-training at 65% post-VO2peak power'
+    description: Percentage decrease in arterial lactate at the same relative intensity (65% post-training VO2peak,
+      RLT)
+    reported_value: 21.0
+    reported_se: 6.0
+    unit: '%'
+    confidence_interval:
+    - 8.0
+    - 38.0
+training_program:
+  name: Bergman 1999 9-wk 5d/wk 60min @ 75% VO2peak
+  phases:
+  - name: 9-wk Endurance Cycling
+    weeks: 9.0
+    modality: cycling
+    aerobic_sessions_per_week: 5.0
+    aerobic_duration_min: 60.0
+    aerobic_intensity: 0.75
+    progressive_overload: true
+protocol:
+  pre_65pct_power_w: 115.0
+structural_constraints:
+- id: training_lowers_lactate_at_both_absolute_and_relative_65pct
+  rule: B_lac(Post, ABT) < B_lac(Post, RLT) < B_lac(Pre, 65%)
+  criterion: 9-wk endurance training lowers arterial blood lactate at both absolute (ABT) and higher relative 65%
+    VO2peak (RLT) workloads

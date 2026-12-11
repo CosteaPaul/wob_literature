@@ -1,0 +1,45 @@
+paper_id: jones_2008_31p_mrs_critical_power
+title: Muscle metabolic responses to exercise above and below the "critical power" assessed using 31P-MRS.
+authors: Jones AM, Wilkerson DP, DiMenna F, Fulford J, Poole DC
+year: 2008
+journal: American journal of physiology. Regulatory, integrative and comparative physiology, 294(2), R585-93
+doi: 10.1152/ajpregu.00731.2007
+pmid: '18056980'
+url: https://doi.org/10.1152/ajpregu.00731.2007
+human_verified: false
+parameters:
+  sub_cp_end_pcr_pct_baseline:
+    model_params:
+    - 'Dynamic: M_legs_PCr_total (% baseline) at 20 min @ 0.90 * P_CP'
+    description: End-exercise [PCr] (% of resting baseline) after 20 min at 10% below Critical Power
+    reported_value: 68.0
+    reported_se: 11.0
+    unit: '% baseline'
+    confidence_interval:
+    - 55.0
+    - 90.0
+  sub_cp_end_pi_pct_baseline:
+    model_params:
+    - 'Dynamic: M_legs_Pi_total (% baseline) at 20 min @ 0.90 * P_CP'
+    description: End-exercise [Pi] (% of resting baseline) after 20 min at 10% below Critical Power
+    reported_value: 314.0
+    reported_se: 108.0
+    unit: '% baseline'
+    confidence_interval:
+    - 150.0
+    - 530.0
+  supra_cp_end_pcr_pct_baseline:
+    model_params:
+    - 'Dynamic: M_legs_PCr_total (% baseline) at 15 min @ 1.10 * P_CP'
+    description: End-exercise [PCr] (% of resting baseline) at ~14.7 min exhaustion at 10% above Critical Power
+    reported_value: 26.0
+    reported_se: 16.0
+    unit: '% baseline'
+    confidence_interval:
+    - 10.0
+    - 52.0
+structural_constraints:
+- id: critical_power_phosphate_steady_state_bifurcation
+  rule: '|PCr_20m - PCr_3m|_<CP < 3% and (PCr_3m - PCr_15m)_>CP > 15%'
+  criterion: Below CP (-10%) achieves stable [PCr] between 3 and 20 min, whereas above CP (+10%) exhibits progressive
+    [PCr] depletion

@@ -1,0 +1,61 @@
+paper_id: haseler_1999_fio2_pcr_recovery
+title: Skeletal muscle phosphocreatine recovery in exercise-trained humans is dependent on O2 availability.
+authors: Haseler LJ, Hogan MC, Richardson RS
+year: 1999
+journal: 'Journal of applied physiology (Bethesda, Md. : 1985), 86(6), 2013-8'
+doi: 10.1152/jappl.1999.86.6.2013
+pmid: '10368368'
+url: https://doi.org/10.1152/jappl.1999.86.6.2013
+human_verified: false
+parameters:
+  O2_sat_normox:
+    model_params:
+    - O2_sat_normox
+    description: Normoxic cellular O2 saturation relative to hyperoxic Vmax (tau_hyperox / tau_normox = 20.0 / 25.0)
+    reported_value: 0.8
+    reported_se: 0.06
+    unit: fraction
+    confidence_interval:
+    - 0.7
+    - 0.9
+  tau_pcr_hyperoxia_s:
+    model_params:
+    - 'Dynamic: passive PCr recovery tau (FiO2 = 1.00, trained muscle)'
+    description: PCr recovery time constant in hyperoxia (100% O2)
+    reported_value: 20.0
+    reported_se: 1.8
+    unit: s
+    confidence_interval:
+    - 15.5
+    - 25.5
+  tau_pcr_normoxia_s:
+    model_params:
+    - 'Dynamic: passive PCr recovery tau (FiO2 = 0.21, trained muscle)'
+    description: PCr recovery time constant in normoxia (21% O2)
+    reported_value: 25.0
+    reported_se: 2.7
+    unit: s
+    confidence_interval:
+    - 19.0
+    - 31.5
+  tau_pcr_hypoxia_s:
+    model_params:
+    - 'Dynamic: passive PCr recovery tau (FiO2 = 0.10, trained muscle)'
+    description: PCr recovery time constant in hypoxia (10% O2)
+    reported_value: 33.5
+    reported_se: 4.1
+    unit: s
+    confidence_interval:
+    - 25.0
+    - 42.5
+protocol:
+  trained_mito_scale: 1.75
+  post_exercise_pcr_mM: 15.0
+  fio2_mod_map:
+    hyperoxia: 1.25
+    normoxia: 1.0
+    hypoxia: 0.74
+structural_constraints:
+- id: fio2_monotonic_pcr_recovery_ordering
+  rule: tau_PCr(hyperoxia) < tau_PCr(normoxia) < tau_PCr(hypoxia)
+  criterion: Strict monotonic ordering of passive PCr resynthesis time constant with inspired O2

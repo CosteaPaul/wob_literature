@@ -1,0 +1,43 @@
+paper_id: halestrap_2000_mct4_efflux
+title: Characterisation of human monocarboxylate transporter 4 substantiates its role in lactic acid efflux from
+  skeletal muscle.
+authors: Manning Fox JE, Meredith D, Halestrap AP
+year: 2000
+journal: The Journal of physiology, 529 Pt 2(Pt 2), 285-93
+doi: 10.1111/j.1469-7793.2000.00285.x
+pmid: '11101640'
+url: https://doi.org/10.1111/j.1469-7793.2000.00285.x
+human_verified: false
+parameters:
+  Km_MCT1:
+    model_params:
+    - M_Km_MCT1
+    - M_legs_Km_MCT1
+    description: Sarcolemmal MCT1 Michaelis constant for L-lactate in Slow oxidative fibers
+    reported_value: 4.4
+    reported_se: 0.6
+    unit: mmol/L
+    confidence_interval:
+    - 3.0
+    - 6.0
+  Km_MCT4:
+    model_params:
+    - M_Km_MCT4
+    - M_legs_Km_MCT4
+    description: Sarcolemmal MCT4 Michaelis constant for L-lactate in Fast glycolytic fibers
+    reported_value: 28.0
+    reported_se: 3.5
+    unit: mmol/L
+    confidence_interval:
+    - 20.0
+    - 36.0
+  mct4_to_mct1_km_ratio:
+    model_params:
+    - M_legs_Km_MCT4 / M_legs_Km_MCT1
+    description: Ratio of MCT4 to MCT1 L-lactate Km (~6.4x)
+    reported_value: 6.36
+    reported_se: 1.0
+    unit: dimensionless
+    confidence_interval:
+    - 4.5
+    - 9.5

@@ -1,0 +1,34 @@
+paper_id: gertz_1988_myocardial_lactate_exercise
+title: Myocardial substrate utilization during exercise in humans. Dual carbon-labeled carbohydrate isotope experiments.
+authors: Gertz EW, Wisneski JA, Stanley WC, Neese RA
+year: 1988
+journal: The Journal of clinical investigation, 82(6), 2017-25
+doi: 10.1172/JCI113822
+pmid: '3198763'
+url: https://doi.org/10.1172/JCI113822
+human_verified: false
+parameters:
+  resting_blood_lactate_mM:
+    model_params:
+    - 'Dynamic: [B_lactate] at rest (0 W)'
+    description: Steady-state resting arterial blood lactate concentration
+    reported_value: 0.95
+    reported_se: 0.15
+    unit: mmol/L
+    confidence_interval:
+    - 0.65
+    - 1.35
+  myocardial_lactate_uptake_fold_40pct:
+    model_params:
+    - 'Dynamic: J_import(40% VO2max, 5 min) / J_import(rest)'
+    description: Fold increase in myocardial lactate uptake from rest to 5 min of exercise at 40% VO2max (120.4
+      / 34.9)
+    reported_value: 3.45
+    reported_se: 1.05
+    unit: fold
+    confidence_interval:
+    - 1.8
+    - 5.1
+protocol:
+  exercise_40pct_power_w: 90.0
+  duration_min: 5.0

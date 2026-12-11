@@ -1,0 +1,37 @@
+paper_id: coyle_1988_fiber_type_lactate_step
+title: Determinants of endurance in well-trained cyclists.
+authors: Coyle EF, Coggan AR, Hopper MK, Walters TJ
+year: 1988
+journal: 'Journal of applied physiology (Bethesda, Md. : 1985), 64(6), 2622-30'
+doi: 10.1152/jappl.1988.64.6.2622
+pmid: '3403447'
+url: https://doi.org/10.1152/jappl.1988.64.6.2622
+human_verified: false
+parameters:
+  legs_alpha_slow_reference:
+    model_params:
+    - M_legs_alpha_slow
+    description: Baseline vastus lateralis Type I slow-twitch fiber fraction
+    reported_value: 0.5
+    reported_se: 0.06
+    unit: fraction
+    confidence_interval:
+    - 0.38
+    - 0.68
+  group_L_over_H_blood_lactate_ratio:
+    model_params:
+    - 'Dynamic: [B_lactate](alpha_slow=0.469) / [B_lactate](alpha_slow=0.667) at submaximal cycling'
+    description: Higher submaximal blood lactate in Low-%Type-I (46.9%) vs High-%Type-I (66.7%) cyclists at matched
+      VO2max
+    reported_value: 2.0
+    reported_se: 0.35
+    unit: ratio
+    confidence_interval:
+    - 1.3
+    - 2.8
+protocol:
+  vo2max_cap_L_min: 4.8
+  trained_mito_scale: 1.55
+  alpha_slow_low: 0.469
+  alpha_slow_high: 0.667
+  submax_power_w: 255.0

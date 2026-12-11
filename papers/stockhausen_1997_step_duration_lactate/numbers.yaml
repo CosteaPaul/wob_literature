@@ -1,0 +1,40 @@
+paper_id: stockhausen_1997_step_duration_lactate
+title: Stage duration and increase of work load in incremental testing on a cycle ergometer.
+authors: Stockhausen W, Grathwohl D, Bürklin C, Spranz P, Keul J
+year: 1997
+journal: European journal of applied physiology and occupational physiology, 76(4), 295-301
+doi: 10.1007/s004210050251
+pmid: '9349642'
+url: https://doi.org/10.1007/s004210050251
+human_verified: false
+parameters:
+  f_blood_to_musc:
+    model_params:
+    - f_blood_to_musc
+    description: Effective systemic blood/ECF distribution volume relative to active muscle intracellular water
+      (~5 L / 18 L)
+    reported_value: 0.28
+    reported_se: 0.05
+    unit: L blood / L muscle water
+    confidence_interval:
+    - 0.18
+    - 0.42
+  p4mM_overestimation_short_vs_long_step_W:
+    model_params:
+    - 'Dynamic: P_4mM(3-min steps) - P_4mM(8-min steps)'
+    description: Upward shift in apparent 4 mM blood lactate power on 3-min vs 8-min incremental steps
+    reported_value: 24.0
+    reported_se: 7.0
+    unit: W
+    confidence_interval:
+    - 10.0
+    - 42.0
+protocol:
+  step_powers_w:
+  - 100.0
+  - 130.0
+  - 160.0
+  - 190.0
+  - 220.0
+  short_step_min: 3.0
+  long_step_min: 8.0

@@ -1,0 +1,53 @@
+paper_id: timmons_1998_dca_pdh_activation
+title: Substrate availability limits human skeletal muscle oxidative ATP regeneration at the onset of ischemic exercise.
+authors: Timmons JA, Gustafsson T, Sundberg CJ, Jansson E, Hultman E, Kaijser L, Chwalbinska-Moneta J, Constantin-Teodosiu
+  D, Macdonald IA, Greenhaff PL
+year: 1998
+journal: The Journal of clinical investigation, 101(1), 79-85
+doi: 10.1172/JCI1146
+pmid: '9421469'
+url: https://doi.org/10.1172/JCI1146
+human_verified: false
+parameters:
+  PDHa_basal:
+    model_params:
+    - M_Slow_PDHa_basal
+    - M_Fast_PDHa_basal
+    description: Resting active fraction of pyruvate dehydrogenase complex (PDHa)
+    reported_value: 0.25
+    reported_se: 0.05
+    unit: fraction
+    confidence_interval:
+    - 0.15
+    - 0.38
+  dca_resting_pdha_fold:
+    model_params:
+    - 'Dynamic: PDHa_rest(DCA) / PDHa_rest(Control)'
+    description: Fold increase in resting muscle PDHa activation status after dichloroacetate infusion
+    reported_value: 3.0
+    reported_se: 0.4
+    unit: fold
+    confidence_interval:
+    - 2.4
+    - 3.9
+  exhaustion_8min_pcr_convergence_ratio:
+    model_params:
+    - 'Dynamic: dPCr_8min(DCA) / dPCr_8min(Control)'
+    description: Ratio of 8-min end-exercise PCr degradation (DCA / Control -> ~1.0 convergence)
+    reported_value: 1.0
+    reported_se: 0.08
+    unit: ratio
+    confidence_interval:
+    - 0.85
+    - 1.15
+protocol:
+  ischemic_o2_avail: 0.64
+  leg_power_w: 103.0
+  early_min: 2.5
+  end_min: 8.0
+structural_constraints:
+- id: dca_spares_early_pcr_and_lactate_then_converges
+  rule: dPCr_early(DCA) < dPCr_early(Ctrl) and dLac_early(DCA) < dLac_early(Ctrl) and |1 - dPCr_8m(DCA)/dPCr_8m(Ctrl)|
+    < 0.12
+  criterion: DCA reduces early (2.5 min) PCr breakdown and lactate accumulation during ischemic exercise, then converges
+    by 8 min

@@ -1,0 +1,42 @@
+paper_id: jeneson_1996_adp_cooperativity
+title: The signal transduction function for oxidative phosphorylation is at least second order in ADP.
+authors: Jeneson JA, Wiseman RW, Westerhoff HV, Kushmerick MJ
+year: 1996
+journal: The Journal of biological chemistry, 271(45), 27995-8
+doi: 10.1074/jbc.271.45.27995
+pmid: '8910406'
+url: https://doi.org/10.1074/jbc.271.45.27995
+human_verified: false
+parameters:
+  n_H_ADP:
+    model_params:
+    - M_Slow_n_H_ADP
+    - M_Fast_n_H_ADP
+    description: Hill cooperativity exponent of mitochondrial oxidative phosphorylation wrt cytosolic [ADP]
+    reported_value: 2.0
+    reported_se: 0.15
+    unit: dimensionless
+    confidence_interval:
+    - 1.8
+    - 2.5
+  Km_ADP:
+    model_params:
+    - M_Slow_Km_ADP
+    - M_Fast_Km_ADP
+    description: Cytosolic [ADP] half-saturation constant for mitochondrial respiration
+    reported_value: 0.03
+    reported_se: 0.005
+    unit: mmol/L
+    confidence_interval:
+    - 0.02
+    - 0.045
+  apparent_hill_slope_in_vivo:
+    model_params:
+    - 'Dynamic: Hill plot slope of J_mito vs [ADP] (24-80 uM)'
+    description: Apparent kinetic order of oxidative ATP synthesis across physiological [ADP]
+    reported_value: 2.15
+    reported_se: 0.2
+    unit: dimensionless
+    confidence_interval:
+    - 1.85
+    - 2.6

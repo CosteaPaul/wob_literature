@@ -1,0 +1,57 @@
+paper_id: sjogaard_1982_muscle_fluid_spaces
+title: Extra- and intracellular water spaces in muscles of man at rest and with dynamic exercise.
+authors: Sjøgaard G, Saltin B
+year: 1982
+journal: The American journal of physiology, 243(3), R271-80
+doi: 10.1152/ajpregu.1982.243.3.R271
+pmid: '7114288'
+url: https://doi.org/10.1152/ajpregu.1982.243.3.R271
+human_verified: false
+parameters:
+  f_interstitial:
+    model_params:
+    - M_f_interstitial
+    - M_legs_f_interstitial
+    description: Ratio of muscle extracellular/interstitial water to intracellular water (0.12 at rest to 0.20 in
+      intense exercise)
+    reported_value: 0.16
+    reported_se: 0.025
+    unit: L H2Oe / L H2Oi
+    confidence_interval:
+    - 0.11
+    - 0.22
+  vl_intracellular_lactate_120pct_mM:
+    model_params:
+    - 'Dynamic: M_legs_Lac_intra after 3x3 min @ 120% P_VO2max'
+    description: Vastus lateralis intracellular lactate concentration after 3 x 3 min at 120% VO2max
+    reported_value: 30.6
+    reported_se: 3.5
+    unit: mmol/L
+    confidence_interval:
+    - 21.0
+    - 39.0
+  vl_interstitial_lactate_120pct_mM:
+    model_params:
+    - 'Dynamic: [M_legs_lactate] after 3x3 min @ 120% P_VO2max'
+    description: Vastus lateralis extracellular/interstitial lactate concentration after 3 x 3 min at 120% VO2max
+    reported_value: 13.6
+    reported_se: 2.2
+    unit: mmol/L
+    confidence_interval:
+    - 9.0
+    - 20.0
+  intra_to_interstitial_lactate_ratio:
+    model_params:
+    - 'Dynamic: M_legs_Lac_intra / [M_legs_lactate]'
+    description: Concentration gradient of lactate from intracellular to extracellular space (~2:1)
+    reported_value: 2.25
+    reported_se: 0.3
+    unit: dimensionless
+    confidence_interval:
+    - 1.55
+    - 2.9
+protocol:
+  bout_power_w: 270.0
+  bout_min: 3.0
+  rest_min: 1.5
+  n_bouts: 3

@@ -1,0 +1,38 @@
+paper_id: casey_1996_creatine_sprint_atp
+title: Creatine ingestion favorably affects performance and muscle metabolism during maximal exercise in humans.
+authors: Casey A, Constantin-Teodosiu D, Howell S, Hultman E, Greenhaff PL
+year: 1996
+journal: The American journal of physiology, 271(1 Pt 1), E31-7
+doi: 10.1152/ajpendo.1996.271.1.E31
+pmid: '8760078'
+url: https://doi.org/10.1152/ajpendo.1996.271.1.E31
+human_verified: false
+parameters:
+  resting_total_creatine_mM:
+    model_params:
+    - '[M_Fast_PCr] + [M_Fast_Cr]'
+    description: Baseline cytoplasmic total creatine ([PCr] + [Cr]) in muscle water (~125 mmol/kg dm / 3.3 L/kg)
+    reported_value: 37.9
+    reported_se: 2.5
+    unit: mmol/L
+    confidence_interval:
+    - 32.0
+    - 43.0
+  relative_sprint_atp_loss_reduction_pct:
+    model_params:
+    - 'Dynamic: 100 * (dATP_placebo - dATP_Cr) / dATP_placebo'
+    description: Percentage reduction in maximal-sprint Type II ATP loss after +18.3% total creatine expansion
+    reported_value: 30.7
+    reported_se: 12.2
+    unit: '%'
+    confidence_interval:
+    - 12.0
+    - 52.0
+protocol:
+  tcr_expansion_mult: 1.183
+  sprint_duration_min: 0.75
+structural_constraints:
+- id: creatine_pool_spares_atp_and_boosts_sprint_output
+  rule: dATP_Cr < dATP_placebo and ForceInt_Cr > ForceInt_placebo
+  criterion: Expanding total creatine (+18.3%) reduces Fast-pool ATP loss and increases sprint force integral with
+    fixed rate constants
