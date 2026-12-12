@@ -1,0 +1,63 @@
+paper_id: turner_2021_hiit_sit_rowers
+title: High-Intensity Interval Training and Sprint-Interval Training in National-Level
+  Rowers
+authors: Turner KJ, Pyne DB, Périard JD, Rice AJ
+year: 2021
+journal: Frontiers in Physiology
+doi: 10.3389/fphys.2021.803430
+pmid: '34970160'
+pmcid: PMC8712637
+url: https://doi.org/10.3389/fphys.2021.803430
+human_verified: false
+cohort_baseline:
+  fitness_z: 2.0
+  notes: '6-wk rowing ergometer RCT in national-level rowers (n=24): 3 wk HIIT (8x2.5min
+    @ >=95% 2k PO) + 3 wk SIT (3x7x30s all-out) vs reverse order. Evaluates HIIT->SIT
+    2000m PO (+8.1%) and 4-min TT PO (+10.0%).'
+training_program:
+  name: Turner 2021 6-wk Rowing HIIT -> SIT
+  phases:
+  - name: 3-wk Rowing HIIT (2.7x/wk, 20 min @ 91%)
+    weeks: 3.0
+    modality: rowing
+    aerobic_sessions_per_week: 2.67
+    aerobic_duration_min: 20.0
+    aerobic_intensity: 0.91
+    progressive_overload: true
+  - name: 3-wk Rowing SIT (2.7x/wk, 11 min @ 96%)
+    weeks: 3.0
+    modality: rowing
+    aerobic_sessions_per_week: 2.67
+    aerobic_duration_min: 11.0
+    aerobic_intensity: 0.96
+    progressive_overload: true
+parameters:
+  hiit_sit_2000m_po_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: HIIT->SIT 6-wk 2000m power output fold (334->361 W, Table 2)
+    reported_value: 1.081
+    reported_sd: 0.06
+    n: 11
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.963
+    - 1.199
+  hiit_sit_4min_tt_po_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: HIIT->SIT 6-wk 4-min TT power fold (329->362 W, Table 2)
+    reported_value: 1.1
+    reported_sd: 0.07
+    n: 11
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.963
+    - 1.237
+model_discrepancy:
+  status: open
+  notes: 'Open mechanistic target from full-text OA intake: hiit_sit_2000m_po_fold
+    (model=0.954 vs empirical=1.081 [0.963, 1.199]); hiit_sit_4min_tt_po_fold (model=0.954
+    vs empirical=1.100 [0.963, 1.237])'

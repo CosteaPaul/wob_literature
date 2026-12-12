@@ -1,0 +1,88 @@
+paper_id: sorensen_2026_hit_microcycle
+title: A Six-Day High-Intensity Interval Training Microcycle Improves Selected Indicators
+  of Endurance Performance in Well-Trained Female Cross-Country Skiers and Biathletes
+authors: Sørensen A, Odden IU, Rustaden AM, Nygaard H, Hansen J, Sandbakk Ø, Odden
+  TU, Rønnestad BR, Mølmen KS
+year: 2026
+journal: European Journal of Sport Science
+doi: 10.1002/ejsc.70276
+pmid: '42960553'
+pmcid: PMC13720754
+url: https://doi.org/10.1002/ejsc.70276
+human_verified: false
+cohort_baseline:
+  fitness_z: 2.0
+  notes: 6-day HIT shock microcycle (5x 6x5min @ 92.5% HRmax) + 5-day active recovery
+    in well-trained female XC skiers/biathletes (HITblock n=10 vs REG n=7). Tests
+    HITblock VO2max (+0.9%), v4mmol (+4.6%), and 15-min TT speed (+5.9%).
+training_program:
+  name: Sorensen 2026 6-d HIT Shock Block + 5-d Recovery
+  phases:
+  - name: 6-d HIT Microcycle (5 sessions in 6d, 30 min @ 91%)
+    weeks: 0.8571428571428571
+    modality: rowing
+    aerobic_sessions_per_week: 5.83
+    aerobic_duration_min: 30.0
+    aerobic_intensity: 0.91
+    progressive_overload: false
+  - name: 5-d Active Recovery
+    weeks: 0.7142857142857143
+    modality: rowing
+    aerobic_sessions_per_week: 2.5
+    aerobic_duration_min: 30.0
+    aerobic_intensity: 0.6
+    progressive_overload: false
+parameters:
+  hit_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: HITblock VO2max fold (54.4->54.9 mL/kg/min, Table 3)
+    reported_value: 1.009
+    reported_sd: 0.04
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.931
+    - 1.087
+  hit_v4mmol_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: HITblock velocity at 4 mmol/L fold (13.0->13.6 km/h, Table 3)
+    reported_value: 1.046
+    reported_sd: 0.04
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.968
+    - 1.124
+  hit_15min_tt_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: HITblock 15-min TT velocity fold (13.5->14.3 km/h, Table 3)
+    reported_value: 1.059
+    reported_sd: 0.045
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.971
+    - 1.147
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.1
+  sd: 5.2
+  n: 17
+  stratum:
+    sex: F
+    age_yr: 21.1
+    age_range:
+    - 18
+    - 25
+    fitness_z: 2.0
+model_discrepancy:
+  status: open
+  notes: 'Open mechanistic target from full-text OA intake: hit_15min_tt_fold (model=0.970
+    vs empirical=1.059 [0.971, 1.147])'

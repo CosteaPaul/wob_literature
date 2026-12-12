@@ -1,0 +1,88 @@
+paper_id: papadimitriou_2019_actn3_hiit_mito
+title: A "human knockout" model to investigate the influence of the alpha-actinin-3
+  protein on exercise-induced mitochondrial adaptations
+authors: Papadimitriou ID, Eynon N, Yan X, Munson F, Jacques M, et al.
+year: 2019
+journal: Scientific Reports
+doi: 10.1038/s41598-019-49042-y
+pmid: '31481717'
+pmcid: PMC6722100
+url: https://doi.org/10.1038/s41598-019-49042-y
+human_verified: false
+cohort_baseline:
+  fitness_z: 0.0
+  notes: 4-wk cycling HIIT (3x/wk, 6-14 x 2-min intervals) in 37 healthy males (19
+    ACTN3 RR, 18 XX; pooled across genotypes). Measures OXPHOS CI+II (+5%), CS activity
+    (+8%), VO2peak (+5%), Wpeak (+6%).
+training_program:
+  name: Papadimitriou 2019 4-wk Cycling HIIT
+  phases:
+  - name: 4-wk HIIT (3x/wk, ~20 min work @ 86%)
+    weeks: 4.0
+    modality: cycling
+    aerobic_sessions_per_week: 3.0
+    aerobic_duration_min: 20.0
+    aerobic_intensity: 0.86
+    progressive_overload: true
+parameters:
+  oxphos_ci_ii_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_AeroCap'
+    description: 4-wk pooled permeabilized fiber OXPHOS CI+II fold (Tables 2 & 4)
+    reported_value: 1.053
+    reported_sd: 0.2
+    n: 37
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.661
+    - 1.445
+  cs_activity_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_Vv_mito'
+    description: 4-wk pooled vastus lateralis CS activity fold (Tables 2 & 4)
+    reported_value: 1.081
+    reported_sd: 0.18
+    n: 37
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.728
+    - 1.434
+  vo2peak_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: 4-wk pooled VO2peak fold (45.1->47.2 mL/kg/min, Tables 2 & 4)
+    reported_value: 1.048
+    reported_sd: 0.08
+    n: 37
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.891
+    - 1.205
+  wpeak_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: 4-wk pooled Wpeak fold (Tables 2 & 4)
+    reported_value: 1.061
+    reported_sd: 0.08
+    n: 37
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.904
+    - 1.218
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 45.1
+  sd: 6.4
+  n: 37
+  stratum:
+    sex: M
+    age_yr: 30.8
+    age_range:
+    - 23
+    - 39
+    fitness_z: 0.0

@@ -1,0 +1,90 @@
+paper_id: peden_2026_sit_bfr_mito
+title: Sprint-interval training with post-exercise blood flow restriction increases
+  mitochondrial content and respiration
+authors: Peden DL, Stangier C, Mitchell EA, Bailey SJ, Ferguson RA
+year: 2026
+journal: The Journal of Physiology
+doi: 10.1113/JP290955
+pmid: '42231824'
+pmcid: PMC13370709
+url: https://doi.org/10.1113/JP290955
+human_verified: false
+cohort_baseline:
+  fitness_z: 1.0
+  notes: 6-wk cycling SIT (2x/wk, 4-6 x 30s maximal sprints) CON (n=8) vs post-sprint
+    BFR (n=12). Tests CON arm mass-specific OXPHOS (+16%, Table 1), CS-normalized
+    intrinsic Q_mito (+18%, Table 2), VO2peak (+2%, Table 4), and MAP (+7%, Table
+    4).
+training_program:
+  name: Peden 2026 6-wk Cycling SIT (CON arm)
+  phases:
+  - name: 6-wk Cycling SIT (2x/wk, 4-6x30s all-out)
+    weeks: 6.0
+    modality: cycling
+    aerobic_sessions_per_week: 2.0
+    aerobic_duration_min: 5.0
+    aerobic_intensity: 0.96
+    progressive_overload: true
+parameters:
+  con_oxphos_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_AeroCap'
+    description: CON 6-wk OXPHOS CI+II mass-specific fold (71.3->82.7 pmol/s/mg, Table
+      1)
+    reported_value: 1.16
+    reported_sd: 0.21
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.748
+    - 1.572
+  con_q_mito_intrinsic_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_Q_mito'
+    description: CON 6-wk CS-normalized intrinsic OXPHOS fold (6.03->7.10, Table 2)
+    reported_value: 1.18
+    reported_sd: 0.2
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.788
+    - 1.572
+  con_vo2peak_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: CON 6-wk relative VO2peak fold (52.1->53.1 mL/kg/min, Table 4)
+    reported_value: 1.02
+    reported_sd: 0.08
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.863
+    - 1.177
+  con_map_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: CON 6-wk MAP fold (365->391 W, Table 4)
+    reported_value: 1.07
+    reported_sd: 0.07
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.933
+    - 1.207
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 52.5
+  sd: 4.7
+  n: 20
+  stratum:
+    sex: M
+    age_yr: 25.0
+    age_range:
+    - 19
+    - 31
+    fitness_z: 1.0

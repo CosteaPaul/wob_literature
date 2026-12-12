@@ -1,0 +1,77 @@
+paper_id: whitfield_2025_ua_altitude_mito
+title: Evaluating the Impact of Urolithin A Supplementation on Running Performance,
+  Recovery, and Mitochondrial Biomarkers in Highly Trained Male Distance Runners
+authors: Whitfield J, McKay AKA, Tee N, McCormick R, Morabito A, et al.
+year: 2025
+journal: Sports Medicine
+doi: 10.1007/s40279-025-02292-5
+pmid: '40839339'
+pmcid: PMC12628386
+url: https://doi.org/10.1007/s40279-025-02292-5
+human_verified: false
+cohort_baseline:
+  fitness_z: 2.0
+  notes: 3-wk altitude training camp (~107 km/wk, 7x/wk) in highly trained male distance
+    runners (Placebo biopsy n=9, VO2max n=20). Evaluates Placebo arm OXPHOS (+10%),
+    CS (+13%), and VO2max (+3.5%).
+training_program:
+  name: Whitfield 2025 3-wk High-Volume Running Camp (Placebo)
+  phases:
+  - name: 3-wk Endurance Running Camp (7x/wk, 60 min @ 72%)
+    weeks: 3.0
+    modality: rowing
+    aerobic_sessions_per_week: 7.0
+    aerobic_duration_min: 60.0
+    aerobic_intensity: 0.72
+    progressive_overload: true
+parameters:
+  pla_oxphos_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_AeroCap'
+    description: Placebo 3-wk OXPHOS Pyr+Glu+Succ fold (83.35->91.43 pmol/s/mg, Table
+      3)
+    reported_value: 1.097
+    reported_sd: 0.25
+    n: 9
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.607
+    - 1.587
+  pla_cs_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_Vv_mito'
+    description: Placebo 3-wk CS activity fold (268.7->303.8, Table 3)
+    reported_value: 1.13
+    reported_sd: 0.3
+    n: 9
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.542
+    - 1.718
+  pla_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: Placebo 3-wk VO2max fold (66.4->68.7 mL/kg/min, Results)
+    reported_value: 1.035
+    reported_sd: 0.06
+    n: 20
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.917
+    - 1.153
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 66.4
+  sd: 4.0
+  n: 42
+  stratum:
+    sex: M
+    age_yr: 27.3
+    age_range:
+    - 20
+    - 34
+    fitness_z: 2.0

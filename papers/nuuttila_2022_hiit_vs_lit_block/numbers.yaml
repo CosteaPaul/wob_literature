@@ -1,0 +1,60 @@
+paper_id: nuuttila_2022_hiit_vs_lit_block
+title: Physiological, Perceptual, and Performance Responses to the 2-Week Block of
+  High- versus Low-Intensity Endurance Training
+authors: Nuuttila OP, Nummela A, Kyröläinen H, Laukkanen J, Häkkinen K
+year: 2022
+journal: Medicine and Science in Sports and Exercise
+doi: 10.1249/MSS.0000000000002861
+pmid: '35072660'
+pmcid: PMC9012527
+url: https://doi.org/10.1249/MSS.0000000000002861
+human_verified: false
+cohort_baseline:
+  fitness_z: 2.0
+  notes: 2-wk HIIT overload block (INT, n=15, 10x 6x3min) + 1-wk 50% LIT taper vs
+    2-wk LIT overload (+70% vol, VOL, n=15) + 1-wk taper. Tests INT 3000m TT speed
+    fold post-taper (+2.7%, Table 3).
+training_program:
+  name: Nuuttila 2022 2-wk HIIT Overload + 1-wk Taper (INT)
+  phases:
+  - name: 2-wk HIIT Block (5x/wk, 18 min hard @ 90%)
+    weeks: 2.0
+    modality: rowing
+    aerobic_sessions_per_week: 5.0
+    aerobic_duration_min: 25.0
+    aerobic_intensity: 0.9
+    progressive_overload: false
+  - name: 1-wk 50% LIT Taper
+    weeks: 1.0
+    modality: rowing
+    aerobic_sessions_per_week: 3.0
+    aerobic_duration_min: 30.0
+    aerobic_intensity: 0.62
+    progressive_overload: false
+parameters:
+  int_3000m_speed_post_taper_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: INT 3000m TT speed fold T1->T3 post-taper (739->720 s, +2.6%, Table
+      3)
+    reported_value: 1.026
+    reported_sd: 0.05
+    n: 15
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.928
+    - 1.124
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 50.1
+  sd: 6.7
+  n: 30
+  stratum:
+    sex: all
+    age_yr: 35.0
+    age_range:
+    - 28
+    - 42
+    fitness_z: 2.0

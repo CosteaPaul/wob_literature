@@ -1,0 +1,81 @@
+paper_id: tongwu_2025_apr_map_sit_rowers
+title: Supramaximal interval training using anaerobic speed reserve or sprint interval
+  training in rowers
+authors: Tongwu Y, Jinghui Z, Chuanwei D, Zijian Z, Yuxiong X
+year: 2025
+journal: Frontiers in Physiology
+doi: 10.3389/fphys.2025.1516268
+pmid: '40213147'
+pmcid: PMC11983448
+url: https://doi.org/10.3389/fphys.2025.1516268
+human_verified: false
+cohort_baseline:
+  fitness_z: 1.0
+  notes: 6-wk supramaximal rowing ergometer RCT (3x/wk, 2 sets x 6-10 x 1 min ON /
+    1 min OFF, n=30 M across G-APR, G-MAP, G-SIT). Evaluates pooled/G-SIT VO2max (+6.4%),
+    CP (+6.0%), and 2000m TT speed (+3.7%).
+training_program:
+  name: Tongwu 2025 6-wk Rowing Ergometer SIT
+  phases:
+  - name: 6-wk Rowing SIT (3x/wk, 16 min hard @ 94%)
+    weeks: 6.0
+    modality: rowing
+    aerobic_sessions_per_week: 3.0
+    aerobic_duration_min: 16.0
+    aerobic_intensity: 0.94
+    progressive_overload: true
+parameters:
+  sit_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: G-SIT 6-wk VO2max fold (51.9->55.2 mL/kg/min, Table 2)
+    reported_value: 1.064
+    reported_sd: 0.05
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.966
+    - 1.162
+  sit_cp_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: G-SIT 6-wk Critical Power fold (376.5->399.1 W, Table 2)
+    reported_value: 1.06
+    reported_sd: 0.05
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.962
+    - 1.158
+  apr_vo2max_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: G-APR 6-wk VO2max fold (51.9->55.0 mL/kg/min, Table 2)
+    reported_value: 1.06
+    reported_sd: 0.05
+    n: 10
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.962
+    - 1.158
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 52.1
+  sd: 2.8
+  n: 30
+  stratum:
+    sex: M
+    age_yr: 24.9
+    age_range:
+    - 21
+    - 29
+    fitness_z: 1.0
+model_discrepancy:
+  status: open
+  notes: 'Open mechanistic target from full-text OA intake: sit_vo2max_fold (model=1.217
+    vs empirical=1.064 [0.966, 1.162]); apr_vo2max_fold (model=1.217 vs empirical=1.060
+    [0.962, 1.158])'

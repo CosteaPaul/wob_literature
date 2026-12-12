@@ -1,0 +1,87 @@
+paper_id: vincent_2015_hit_mito_protein
+title: Changes in mitochondrial function and mitochondria associated protein expression
+  in response to 2-weeks of high intensity interval training
+authors: Vincent G, Lamon S, Gant N, Vincent PJ, MacDonald JR, et al.
+year: 2015
+journal: Frontiers in Physiology
+doi: 10.3389/fphys.2015.00051
+pmid: '25759671'
+pmcid: PMC4338748
+url: https://doi.org/10.3389/fphys.2015.00051
+human_verified: false
+cohort_baseline:
+  fitness_z: 0.0
+  notes: 2-wk one-legged cycling HIT (4x/wk, 12x60s @ 120% Wpeak / 90s rest, n=8 M).
+    Rapid mitochondrial OXPHOS (+21%), CS (+76%), VO2peak (+11%), Peak power (+22%).
+training_program:
+  name: Vincent 2015 2-wk Cycling HIT
+  phases:
+  - name: 2-wk HIT (4x/wk, 12x60s @ 93%)
+    weeks: 2.0
+    modality: cycling
+    aerobic_sessions_per_week: 4.0
+    aerobic_duration_min: 12.0
+    aerobic_intensity: 0.93
+    progressive_overload: true
+parameters:
+  oxphos_ci_ii_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_AeroCap'
+    description: 2-wk permeabilized fiber OXPHOS CI+II fold (+21%, P<0.001, Results)
+    reported_value: 1.21
+    reported_sd: 0.14
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.936
+    - 1.484
+  cs_activity_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): legs_Vv_mito'
+    description: 2-wk CS activity fold (0.50->0.88 umol/min/mg, Table 1)
+    reported_value: 1.76
+    reported_sd: 0.35
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 1.074
+    - 2.446
+  vo2peak_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): VO2_max_scale'
+    description: 2-wk VO2peak fold (45.7->50.8 mL/kg/min, Table 1)
+    reported_value: 1.112
+    reported_sd: 0.08
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.955
+    - 1.269
+  peak_power_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: 2-wk Peak power fold (151.2->184.5 W, Table 1)
+    reported_value: 1.22
+    reported_sd: 0.12
+    n: 8
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.985
+    - 1.455
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 45.7
+  sd: 5.9
+  n: 8
+  stratum:
+    sex: M
+    age_yr: 22.0
+    age_range:
+    - 20
+    - 24
+    fitness_z: 0.0

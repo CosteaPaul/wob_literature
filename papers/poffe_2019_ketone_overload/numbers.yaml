@@ -1,0 +1,59 @@
+paper_id: poffe_2019_ketone_overload
+title: Ketone ester supplementation blunts overreaching symptoms during endurance
+  training overload
+authors: Poffé C, Ramaekers M, Van Thienen R, Hespel P
+year: 2019
+journal: The Journal of Physiology
+doi: 10.1113/JP277831
+pmid: '31039280'
+pmcid: PMC6851819
+url: https://doi.org/10.1113/JP277831
+human_verified: false
+cohort_baseline:
+  fitness_z: 1.0
+  notes: 3-wk heavy cycling overload (28 sessions, ~9.3/wk, 90 min) + 1-wk taper in
+    18 active men (CON n=9, KE n=9). Evaluates CON arm 30-min TT power supercompensation
+    at day 7 taper (+7.0%, 215->230.1 W).
+training_program:
+  name: Poffe 2019 3-wk Cycling Overload + 1-wk Taper (CON)
+  phases:
+  - name: 3-wk Cycling Overload (9.3x/wk, 90 min @ 77%)
+    weeks: 3.0
+    modality: cycling
+    aerobic_sessions_per_week: 9.3
+    aerobic_duration_min: 90.0
+    aerobic_intensity: 0.77
+    progressive_overload: false
+  - name: 1-wk Taper (3x/wk, 45 min @ 65%)
+    weeks: 1.0
+    modality: cycling
+    aerobic_sessions_per_week: 3.0
+    aerobic_duration_min: 45.0
+    aerobic_intensity: 0.65
+    progressive_overload: false
+parameters:
+  con_tt30_post_taper_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: CON 30-min TT power fold pre -> day 7 taper (215->230.1 W, Results)
+    reported_value: 1.07
+    reported_sd: 0.08
+    n: 9
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.913
+    - 1.227
+observations:
+- param: VO2max_rel
+  unit: mL/kg/min
+  mean: 55.6
+  sd: 5.8
+  n: 18
+  stratum:
+    sex: M
+    age_yr: 21.3
+    age_range:
+    - 18
+    - 25
+    fitness_z: 1.0

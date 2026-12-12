@@ -1,0 +1,50 @@
+paper_id: bellenger_2021_overreaching_runners
+title: The Impact of Functional Overreaching on Post-exercise Parasympathetic Reactivation
+  in Runners
+authors: Bellenger CR, Thomson RL, Davison K, Robertson EY, Buckley JD
+year: 2021
+journal: Frontiers in Physiology
+doi: 10.3389/fphys.2020.614765
+pmid: '33488402'
+pmcid: PMC7820717
+url: https://doi.org/10.3389/fphys.2020.614765
+human_verified: false
+cohort_baseline:
+  fitness_z: 2.0
+  notes: 1-wk light -> 2-wk heavy running overload (66 min/d, 36% >88% HRpeak) ->
+    10-day taper in 11 male runners. Functional overreaching slows 5km TT (-1.9% speed)
+    then taper supercompensates (+2.3% speed vs baseline).
+training_program:
+  name: Bellenger 2021 2-wk Overload + 10-d Taper
+  phases:
+  - name: 2-wk Heavy Running Overload (7x/wk, 66 min @ 82%)
+    weeks: 2.0
+    modality: rowing
+    aerobic_sessions_per_week: 7.0
+    aerobic_duration_min: 66.0
+    aerobic_intensity: 0.82
+    progressive_overload: false
+  - name: 10-d Taper (3.5x/wk, 30 min @ 65%)
+    weeks: 1.4285714285714286
+    modality: rowing
+    aerobic_sessions_per_week: 3.5
+    aerobic_duration_min: 30.0
+    aerobic_intensity: 0.65
+    progressive_overload: false
+parameters:
+  tt5km_speed_post_taper_fold:
+    model_params:
+    - 'Dynamic(adaptation.ant): Maintained_Power_scale'
+    description: 5km TT speed fold LT -> post-taper (1175->1149 s, +2.3%, Table 1)
+    reported_value: 1.023
+    reported_sd: 0.04
+    n: 11
+    reported_se: null
+    unit: fold_change
+    confidence_interval:
+    - 0.945
+    - 1.101
+model_discrepancy:
+  status: open
+  notes: 'Open mechanistic target from full-text OA intake: tt5km_speed_post_taper_fold
+    (model=0.941 vs empirical=1.023 [0.945, 1.101])'
