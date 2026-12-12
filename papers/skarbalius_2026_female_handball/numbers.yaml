@@ -37,8 +37,7 @@ observations:
     age_range:
     - 18
     - 32
-    age_group: young_adult
-    fitness_cohort: recreationally_active
+    fitness_z: 2.0
     condition: treadmill_running
 intervention_status: not_modelable
 intervention_reason: 'observational_longitudinal: 14-season team roster fitness benchmarks

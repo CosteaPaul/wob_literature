@@ -67,6 +67,5 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: treadmill_running
-    age_group: young_adult

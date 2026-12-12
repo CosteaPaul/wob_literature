@@ -79,7 +79,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     r_adapt = load_adaptation_model()
     recreational_rower = {
-        "fitness_cohort": "recreationally_active",
+        "fitness_z": 1.0,
         "strength_legs": 1.261,
         "strength_lower_back": 1.281,
         "strength_upper_back": 1.378,

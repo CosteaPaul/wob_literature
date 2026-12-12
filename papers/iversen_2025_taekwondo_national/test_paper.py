@@ -28,8 +28,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
         prior = resolve_prior(
             obs["param"],
             sex=st.get("sex", "all"),
-            age_group=st.get("age_group"),
-            fitness_cohort=st.get("fitness_cohort", "all"),
+            age_range=st.get("age_range"),
+            fitness_z=st.get("fitness_z"),
         )
         assert prior is not None
         lo, hi = float(spec["confidence_interval"][0]), float(spec["confidence_interval"][1])

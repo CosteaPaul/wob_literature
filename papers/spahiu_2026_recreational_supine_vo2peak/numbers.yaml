@@ -34,9 +34,8 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 0.0
     condition: supine_cycling
-    age_group: young_adult
 - param: HR_rest
   unit: bpm
   mean: 70.0
@@ -47,9 +46,8 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: resting_supine
-    age_group: young_adult
 - param: HR_max
   unit: bpm
   mean: 179.0
@@ -60,8 +58,7 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: supine_cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: acute supine cycling cardiac plateau timing'

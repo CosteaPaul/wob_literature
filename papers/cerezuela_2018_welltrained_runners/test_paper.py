@@ -25,7 +25,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "VO2max_rel",
             sex=st.get("sex", "all"),
             age_yr=age_mid,
-            fitness_cohort=st.get("fitness_cohort", "all"),
+            fitness_z=st.get("fitness_z"),
         )
         assert prior is not None
         lo, hi = float(spec["confidence_interval"][0]), float(spec["confidence_interval"][1])

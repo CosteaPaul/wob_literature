@@ -34,9 +34,8 @@ observations:
     age_range:
     - 25
     - 60
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: cycling
-    age_group: middle_aged
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 29.2
@@ -47,9 +46,8 @@ observations:
     age_range:
     - 20
     - 50
-    fitness_cohort: untrained
+    fitness_z: -1.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: single-bout ghrelin & appetite response at
   MOD vs HIGH intensity'

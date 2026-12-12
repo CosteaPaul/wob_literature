@@ -156,7 +156,7 @@ def run_distributional_checks(mc_samples: int = 150, seed: int = 42) -> Dict[str
     pre_ks_pvals: Dict[str, float] = {}
     for param_name, field_key in [("lbm_legs_kg", "lbm_base"), ("quad_ivc_nm", "ivc_base")]:
         prior = resolve_prior(
-            param_name, sex="M", age_yr=28, fitness_cohort="untrained"
+            param_name, sex="M", age_yr=28, fitness_z=0.0
         )
         if prior is None:
             continue

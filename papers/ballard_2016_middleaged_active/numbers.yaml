@@ -31,8 +31,7 @@ observations:
     age_range:
     - 40
     - 62
-    age_group: middle_aged
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: cycling
 intervention_status: not_modelable
 intervention_reason: 'drug_cessation: 1-mo statin cessation without training intervention'

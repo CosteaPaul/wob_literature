@@ -31,9 +31,8 @@ observations:
     age_range:
     - 18
     - 45
-    fitness_cohort: recreationally_active
+    fitness_z: 0.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: enjoyment/affect during single MICT vs HIIT
   session'

@@ -450,9 +450,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 1.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 47.94
@@ -463,9 +462,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 42.14
@@ -476,9 +474,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 1.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: alpha_slow_vl
   unit: fraction
   mean: 0.536
@@ -489,7 +486,7 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_biopsy
 - param: alpha_slow_vl
   unit: fraction
@@ -501,7 +498,7 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_biopsy
 - param: alpha_slow_vl
   unit: fraction
@@ -513,7 +510,7 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_biopsy
 - param: csa_mhc1_um2
   unit: um^2
@@ -525,8 +522,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: csa_mhc1_um2
   unit: um^2
@@ -538,8 +534,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: csa_mhc1_um2
   unit: um^2
@@ -551,8 +546,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: csa_mhc2_um2
   unit: um^2
@@ -564,8 +558,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: csa_mhc2_um2
   unit: um^2
@@ -577,8 +570,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: csa_mhc2_um2
   unit: um^2
@@ -590,8 +582,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: vl_ihc
 - param: lbm_legs_kg
   unit: kg
@@ -603,8 +594,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: lbm_legs_kg
   unit: kg
@@ -616,8 +606,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: lbm_legs_kg
   unit: kg
@@ -629,8 +618,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: lp_1rm_kg
   unit: kg
@@ -642,8 +630,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: leg_press
 - param: lp_1rm_kg
   unit: kg
@@ -655,8 +642,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: leg_press
 - param: lp_1rm_kg
   unit: kg
@@ -668,8 +654,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: leg_press
 - param: lean_mass_kg
   unit: kg
@@ -681,8 +666,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: lean_mass_kg
   unit: kg
@@ -694,8 +678,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: lean_mass_kg
   unit: kg
@@ -707,6 +690,5 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa

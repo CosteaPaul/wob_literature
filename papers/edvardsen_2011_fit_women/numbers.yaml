@@ -30,8 +30,7 @@ observations:
     age_range:
     - 20
     - 40
-    age_group: young_adult
-    fitness_cohort: endurance_trained
+    fitness_z: 3.0
     condition: treadmill_running
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: compares treadmill vs aerobic dance VO2max

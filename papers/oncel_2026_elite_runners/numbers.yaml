@@ -32,12 +32,12 @@ observations:
   n: 20
   stratum:
     sex: M
+    age_yr: 27.0
     age_range:
     - 18
     - 35
-    fitness_cohort: elite
+    fitness_z: 3.0
     condition: treadmill_running
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 65.3
@@ -45,12 +45,12 @@ observations:
   n: 20
   stratum:
     sex: F
+    age_yr: 27.8
     age_range:
     - 18
     - 35
-    fitness_cohort: elite
+    fitness_z: 3.0
     condition: treadmill_running
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 57.9
@@ -58,12 +58,12 @@ observations:
   n: 20
   stratum:
     sex: M
+    age_yr: 28.4
     age_range:
     - 18
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: treadmill_running
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 58.6
@@ -71,12 +71,12 @@ observations:
   n: 20
   stratum:
     sex: F
+    age_yr: 27.2
     age_range:
     - 18
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 3.0
     condition: treadmill_running
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: phenotyping & genotyping of elite vs recreational
   runners'

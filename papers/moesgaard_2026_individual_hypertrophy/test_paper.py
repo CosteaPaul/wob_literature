@@ -200,7 +200,7 @@ def run_distributional_checks(mc_samples: int = 150, seed: int = 42) -> Dict[str
             if subj.get(field_key) is None:
                 continue
             prior = resolve_prior(
-                param_name, sex=subj["sex"], age_yr=25, fitness_cohort="untrained"
+                param_name, sex=subj["sex"], age_yr=25, fitness_z=0.0
             )
             assert prior is not None, f"Missing prior for {param_name}"
             u_vals.append(float(norm.cdf(float(subj[field_key]), loc=prior.mean, scale=prior.sd_individual)))

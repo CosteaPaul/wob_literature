@@ -31,9 +31,8 @@ observations:
     age_range:
     - 18
     - 40
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: caffeine and rehydration during 120-min heat
   cycling'

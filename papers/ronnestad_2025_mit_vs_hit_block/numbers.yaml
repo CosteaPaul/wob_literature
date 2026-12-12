@@ -105,6 +105,5 @@ observations:
     age_range:
     - 16
     - 23
-    fitness_cohort: elite
+    fitness_z: 2.0
     condition: pretraining_endurance
-    age_group: young_adult

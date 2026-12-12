@@ -31,8 +31,7 @@ observations:
     age_range:
     - 45
     - 62
-    age_group: middle_aged
-    fitness_cohort: endurance_trained
+    fitness_z: 3.0
     condition: baseline
 - param: VO2max_rel
   unit: mL/kg/min
@@ -44,8 +43,7 @@ observations:
     age_range:
     - 48
     - 68
-    age_group: middle_aged
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: baseline
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: MRI brain structure in masters athletes vs

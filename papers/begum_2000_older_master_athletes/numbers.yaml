@@ -31,8 +31,7 @@ observations:
     age_range:
     - 50
     - 72
-    age_group: older_adult
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: treadmill
 intervention_status: not_modelable
 intervention_reason: 'observational_detraining: 5-8 yr cardiac event follow-up after

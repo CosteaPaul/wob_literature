@@ -115,6 +115,5 @@ observations:
     age_range:
     - 19
     - 34
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: pretraining_cycling
-    age_group: young_adult

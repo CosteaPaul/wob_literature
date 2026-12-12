@@ -158,9 +158,8 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 51.9
@@ -171,6 +170,5 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: cycling
-    age_group: young_adult

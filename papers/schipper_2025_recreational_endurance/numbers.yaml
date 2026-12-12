@@ -32,9 +32,8 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 2.0
     condition: incremental_test
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_ex_vivo: exhaustive step test with ex vivo blood heat
   exposure'

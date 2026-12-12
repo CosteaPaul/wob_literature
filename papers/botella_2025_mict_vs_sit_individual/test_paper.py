@@ -200,7 +200,7 @@ def run_distributional_checks(mc_samples: int = 150, seed: int = 42) -> Dict[str
     """
     data = load_numbers()
     p_mito = resolve_prior(
-        "mitovd_pct", sex="M", age_yr=25, fitness_cohort="recreationally_active"
+        "mitovd_pct", sex="M", age_yr=25, fitness_z=1.0
     )
     assert p_mito is not None
     u_pre_mito = [

@@ -45,8 +45,7 @@ observations:
     age_range:
     - 16
     - 30
-    age_group: young_adult
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: baseline
 - param: VO2max_rel
   unit: mL/kg/min
@@ -58,8 +57,7 @@ observations:
     age_range:
     - 16
     - 30
-    age_group: young_adult
-    fitness_cohort: endurance_trained
+    fitness_z: 1.0
     condition: baseline
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: physiological profiling of national team with

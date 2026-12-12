@@ -213,8 +213,7 @@ observations:
     age_range:
     - 19
     - 39
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: dxa
 - param: quad_ivc_nm
   unit: Nm
@@ -226,6 +225,5 @@ observations:
     age_range:
     - 19
     - 39
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: isometric_quad

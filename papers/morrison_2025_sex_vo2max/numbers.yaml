@@ -34,9 +34,8 @@ observations:
     age_range:
     - 20
     - 50
-    fitness_cohort: endurance_trained
+    fitness_z: 1.0
     condition: cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 50.5
@@ -47,9 +46,8 @@ observations:
     age_range:
     - 20
     - 50
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: cycling
-    age_group: young_adult
 - param: HR_rest
   unit: bpm
   mean: 55.0
@@ -60,9 +58,8 @@ observations:
     age_range:
     - 20
     - 50
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: resting_supine
-    age_group: young_adult
 - param: HR_rest
   unit: bpm
   mean: 57.0
@@ -73,9 +70,8 @@ observations:
     age_range:
     - 20
     - 50
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: resting_supine
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: sex differences in resting echocardiography
   and VO2max'

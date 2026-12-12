@@ -31,9 +31,8 @@ observations:
     age_range:
     - 18
     - 40
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: baseline
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 56.7
@@ -44,9 +43,8 @@ observations:
     age_range:
     - 18
     - 40
-    fitness_cohort: endurance_trained
+    fitness_z: 1.0
     condition: baseline
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'diet_trial: 5-day high-fat diet TMAO response with no training
   intervention'

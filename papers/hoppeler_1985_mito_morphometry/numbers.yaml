@@ -107,9 +107,8 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: mitovd_pct
   unit: '%'
   mean: 4.33
@@ -120,6 +119,5 @@ observations:
     age_range:
     - 20
     - 35
-    age_group: young_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: tem_vl

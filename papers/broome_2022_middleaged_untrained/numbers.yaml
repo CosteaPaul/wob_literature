@@ -35,8 +35,7 @@ observations:
     age_range:
     - 35
     - 55
-    age_group: middle_aged
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: cycling
 intervention_status: not_modelable
 intervention_reason: 'supplement_trial: 3-wk HIIT + MitoQ antioxidant trial; post-training

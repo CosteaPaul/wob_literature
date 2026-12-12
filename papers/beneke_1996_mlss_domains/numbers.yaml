@@ -86,10 +86,10 @@ observations:
     mean: 416.8
     sd: 46.2
     n: 10
-    stratum: { sex: "M", fitness_cohort: "trained", condition: "incremental_rowing" }
+    stratum: { sex: "M", fitness_z: 2.0, condition: "incremental_rowing" }
   - param: "Km_sys_lac"
     unit: "mmol/L"
     mean: 3.1
     sd: 0.5
     n: 10
-    stratum: { sex: "M", fitness_cohort: "trained", condition: "rowing_mlss" }
+    stratum: { sex: "M", fitness_z: 2.0, condition: "rowing_mlss" }

@@ -33,8 +33,7 @@ observations:
     age_range:
     - 60
     - 80
-    age_group: older_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: treadmill
 - param: VO2max_rel
   unit: mL/kg/min
@@ -46,8 +45,7 @@ observations:
     age_range:
     - 60
     - 80
-    age_group: older_adult
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: treadmill
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: 6MWT VO2max prediction equation in older adults'

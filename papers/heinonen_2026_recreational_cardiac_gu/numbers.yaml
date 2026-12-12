@@ -31,8 +31,7 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: recreationally_active
+    fitness_z: 1.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_bout: single 30-min cycling bout with 2-FDG PET'

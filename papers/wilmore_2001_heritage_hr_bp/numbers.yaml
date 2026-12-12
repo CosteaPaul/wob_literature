@@ -95,55 +95,55 @@ observations:
     mean: 65.4
     sd: 8.9
     n: 507
-    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "all", age_range: [17, 65], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 61.8
     sd: 8.2
     n: 215
-    stratum: { sex: "M", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "M", age_range: [17, 65], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 60.0
     sd: 8.7
     n: 95
-    stratum: { sex: "M", age_range: [17, 29], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "M", age_range: [17, 29], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 63.2
     sd: 7.9
     n: 70
-    stratum: { sex: "M", age_range: [30, 49], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "M", age_range: [30, 49], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 63.1
     sd: 7.2
     n: 50
-    stratum: { sex: "M", age_range: [50, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "M", age_range: [50, 65], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 68.2
     sd: 8.4
     n: 292
-    stratum: { sex: "F", age_range: [17, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "F", age_range: [17, 65], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 67.6
     sd: 8.9
     n: 134
-    stratum: { sex: "F", age_range: [17, 29], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "F", age_range: [17, 29], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 69.3
     sd: 7.8
     n: 116
-    stratum: { sex: "F", age_range: [30, 49], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "F", age_range: [30, 49], fitness_z: -1.0, condition: "resting_semirecumbent" }
   - param: "HR_rest"
     unit: "bpm"
     mean: 66.9
     sd: 7.9
     n: 42
-    stratum: { sex: "F", age_range: [50, 65], fitness_cohort: "sedentary", condition: "resting_semirecumbent" }
+    stratum: { sex: "F", age_range: [50, 65], fitness_z: -1.0, condition: "resting_semirecumbent" }
 
   # Table 3: Submaximal Heart Rate at 50 W (bpm)
   - param: "HR_50W"
@@ -151,19 +151,19 @@ observations:
     mean: 120.2
     sd: 18.6
     n: 507
-    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+    stratum: { sex: "all", age_range: [17, 65], fitness_z: -1.0, condition: "cycling_50W" }
   - param: "HR_50W"
     unit: "bpm"
     mean: 106.7
     sd: 12.1
     n: 215
-    stratum: { sex: "M", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+    stratum: { sex: "M", age_range: [17, 65], fitness_z: -1.0, condition: "cycling_50W" }
   - param: "HR_50W"
     unit: "bpm"
     mean: 130.1
     sd: 16.3
     n: 292
-    stratum: { sex: "F", age_range: [17, 65], fitness_cohort: "sedentary", condition: "cycling_50W" }
+    stratum: { sex: "F", age_range: [17, 65], fitness_z: -1.0, condition: "cycling_50W" }
 
   # Table 5: Maximal Heart Rate (bpm)
   - param: "HR_max"
@@ -171,40 +171,40 @@ observations:
     mean: 184.5
     sd: 14.0
     n: 507
-    stratum: { sex: "all", age_range: [17, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "all", age_range: [17, 65], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 193.3
     sd: 9.2
     n: 95
-    stratum: { sex: "M", age_range: [17, 29], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "M", age_range: [17, 29], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 182.0
     sd: 12.1
     n: 70
-    stratum: { sex: "M", age_range: [30, 49], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "M", age_range: [30, 49], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 172.3
     sd: 15.3
     n: 50
-    stratum: { sex: "M", age_range: [50, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "M", age_range: [50, 65], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 191.7
     sd: 9.3
     n: 134
-    stratum: { sex: "F", age_range: [17, 29], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "F", age_range: [17, 29], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 181.2
     sd: 12.0
     n: 116
-    stratum: { sex: "F", age_range: [30, 49], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "F", age_range: [30, 49], fitness_z: -1.0, condition: "maximal_cycling" }
   - param: "HR_max"
     unit: "bpm"
     mean: 169.3
     sd: 14.7
     n: 42
-    stratum: { sex: "F", age_range: [50, 65], fitness_cohort: "sedentary", condition: "maximal_cycling" }
+    stratum: { sex: "F", age_range: [50, 65], fitness_z: -1.0, condition: "maximal_cycling" }

@@ -207,7 +207,7 @@ def run_distributional_checks(mc_samples: int = 150, seed: int = 42) -> Dict[str
                 param_name,
                 sex=subj["sex"],
                 age_yr=subj["age_yr"],
-                fitness_cohort="sedentary",
+                fitness_z=-1.0,
             )
             assert prior is not None, f"Missing prior for {param_name}"
             y_pre = float(subj[field_key])

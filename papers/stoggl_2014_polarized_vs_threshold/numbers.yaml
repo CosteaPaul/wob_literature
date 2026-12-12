@@ -228,6 +228,5 @@ observations:
     age_range:
     - 25
     - 37
-    fitness_cohort: trained
+    fitness_z: 3.0
     condition: pretraining_endurance
-    age_group: young_adult

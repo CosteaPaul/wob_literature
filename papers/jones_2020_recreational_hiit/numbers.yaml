@@ -31,8 +31,7 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: recreationally_active
+    fitness_z: 0.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: affective responses to HIIT with music'

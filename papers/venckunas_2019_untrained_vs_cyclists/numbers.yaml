@@ -32,9 +32,8 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: untrained
+    fitness_z: 0.0
     condition: cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 26.5
@@ -45,9 +44,8 @@ observations:
     age_range:
     - 60
     - 80
-    fitness_cohort: untrained
+    fitness_z: -1.0
     condition: cycling
-    age_group: older_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 55.4
@@ -58,8 +56,7 @@ observations:
     age_range:
     - 18
     - 40
-    fitness_cohort: endurance_trained
+    fitness_z: 1.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: single low-volume HIIT session fatigue & testosterone'

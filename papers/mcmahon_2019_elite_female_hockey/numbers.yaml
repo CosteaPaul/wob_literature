@@ -31,8 +31,7 @@ observations:
     age_range:
     - 18
     - 32
-    age_group: young_adult
-    fitness_cohort: elite
+    fitness_z: 3.0
     condition: baseline
 intervention_status: not_modelable
 intervention_reason: 'observational_match_analysis: GPS match activity profiles across

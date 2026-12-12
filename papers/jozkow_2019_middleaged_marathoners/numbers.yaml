@@ -43,11 +43,11 @@ observations:
   n: 28
   stratum:
     sex: M
+    age_yr: 58.0
     age_range:
     - 50
     - 74
-    age_group: middle_aged
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: marathon_baseline
 - param: HR_max
   unit: bpm
@@ -56,11 +56,11 @@ observations:
   n: 28
   stratum:
     sex: M
+    age_yr: 58.0
     age_range:
     - 50
     - 74
-    age_group: middle_aged
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: marathon_baseline
 intervention_status: not_modelable
 intervention_reason: 'acute_event: single marathon race irisin response, not a multi-week

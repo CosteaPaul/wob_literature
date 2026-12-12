@@ -34,8 +34,7 @@ observations:
     age_range:
     - 20
     - 35
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: cocoa flavanols before two 30-min TTs'

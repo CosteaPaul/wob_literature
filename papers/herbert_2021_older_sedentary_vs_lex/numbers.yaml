@@ -31,8 +31,7 @@ observations:
     age_range:
     - 60
     - 78
-    age_group: older_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: cycling
 - param: VO2max_rel
   unit: mL/kg/min
@@ -44,8 +43,7 @@ observations:
     age_range:
     - 60
     - 78
-    age_group: older_adult
-    fitness_cohort: endurance_trained
+    fitness_z: 1.0
     condition: cycling
 intervention_status: not_modelable
 intervention_reason: 'observational_followup: 4-yr unsupervised free-living follow-up'

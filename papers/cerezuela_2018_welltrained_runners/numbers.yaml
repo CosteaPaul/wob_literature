@@ -34,9 +34,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: endurance_trained
+    fitness_z: 2.0
     condition: treadmill_running
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'cross_sectional: GXT threshold reliability study with no training
   intervention'

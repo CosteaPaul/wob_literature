@@ -33,8 +33,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: cycling
 - param: VO2max_rel
   unit: mL/kg/min
@@ -46,8 +45,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: recreationally_active
+    fitness_z: 0.0
     condition: cycling
 intervention_status: not_modelable
 intervention_reason: 'retrospective_responder_analysis: reports responder % without

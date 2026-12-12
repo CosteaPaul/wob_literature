@@ -33,8 +33,7 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: elite
+    fitness_z: 3.0
     condition: cycling
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'acute_crossover: single 4-h cycling bout with/without sprints'

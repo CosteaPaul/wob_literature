@@ -31,9 +31,8 @@ observations:
     age_range:
     - 18
     - 30
-    fitness_cohort: elite
+    fitness_z: 2.0
     condition: rowing_ergometer
-    age_group: young_adult
 intervention_status: not_modelable
 intervention_reason: 'observational_monitoring: 48-wk load correlation study with
   no pre/post VO2max outcome'

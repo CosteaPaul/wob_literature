@@ -421,9 +421,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 38.75
@@ -434,9 +433,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: VO2max_rel
   unit: mL/kg/min
   mean: 30.61
@@ -447,9 +445,8 @@ observations:
     age_range:
     - 18
     - 35
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: pretraining_cycling
-    age_group: young_adult
 - param: state3_resp
   unit: pmol/s/mg
   mean: 558.39
@@ -460,8 +457,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: oroboros_vl
 - param: state3_resp
   unit: pmol/s/mg
@@ -473,8 +469,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: oroboros_vl
 - param: state3_resp
   unit: pmol/s/mg
@@ -486,8 +481,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: oroboros_vl
 - param: leg_press_1rm_rel
   unit: lb/kg_ffm
@@ -499,8 +493,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: leg_press
 - param: leg_press_1rm_rel
   unit: lb/kg_ffm
@@ -512,8 +505,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: leg_press
 - param: leg_press_1rm_rel
   unit: lb/kg_ffm
@@ -525,8 +517,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: leg_press
 - param: lean_mass_kg
   unit: kg
@@ -538,8 +529,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: dxa
 - param: lean_mass_kg
   unit: kg
@@ -551,8 +541,7 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: dxa
 - param: lean_mass_kg
   unit: kg
@@ -564,6 +553,5 @@ observations:
     age_range:
     - 18
     - 35
-    age_group: young_adult
-    fitness_cohort: sedentary
+    fitness_z: -1.0
     condition: dxa
