@@ -11,7 +11,7 @@
 
 ## Key Details Used in Our Model
 
-1. **Intracellular & Fiber-to-Fiber Lactate Shuttle (`M_k_mct4_fast`, `M_k_mct1_slow`, `M_Slow_k_lac_ox`):**
-   * Glycolytic Type II (Fast) fibers predominantly express high-capacity **MCT4** (`M_k_mct4_fast = 3.5 min^-1`) to extrude lactate into the interstitium, whereas oxidative Type I (Slow) fibers express high-affinity **MCT1** (`M_k_mct1_slow = 2.0 min^-1`) and mitochondrial lactate oxidation complexes (`k_lac_ox = 0.25`) to take up and oxidize lactate locally (`M_k_mct4_fast > M_k_mct1_slow`).
+1. **Intracellular & Fiber-to-Fiber Lactate Shuttle (`M_Vmax_mct4_fast`, `M_Vmax_mct1_slow`, `M_Slow_k_lac_ox`):**
+   * Glycolytic Type II (Fast) fibers predominantly express high-capacity **MCT4** (`M_Vmax_mct4_fast = 15.4 mmol/L/min`) to extrude lactate into the interstitium, whereas oxidative Type I (Slow) fibers express high-affinity **MCT1** (`M_Vmax_mct1_slow = 8.8 mmol/L/min`) and mitochondrial lactate oxidation complexes (`k_lac_ox = 0.25`) to take up and oxidize lactate locally (`M_Vmax_mct4_fast > M_Vmax_mct1_slow`).
 2. **Systemic Cell-to-Cell Lactate Shuttle (`k_mct4`, `k_mct1`, `H_k_clear`):**
    * Working skeletal muscles export net lactate into the systemic circulation (`k_mct4 = 0.25 min^-1`), where the heart and oxidative consumer tissues import (`k_mct1 = 0.35 min^-1`) and oxidize it (`H_k_clear = 0.30 min^-1`) as a primary aerobic fuel.

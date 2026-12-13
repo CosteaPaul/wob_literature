@@ -3,7 +3,10 @@ from pathlib import Path
 from typing import Any, Dict, List
 import yaml
 
-from utils.model import load_global_model
+try:
+    from wob_physio.model import load_global_model
+except ImportError:
+    from utils.model import load_global_model
 
 HERE = Path(__file__).resolve().parent
 
@@ -46,8 +49,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
                 "description": spec["description"],
             })
 
-    # Fast-fiber MCT4 extrusion capacity exceeds Slow-fiber MCT1 exchange rate
-    assert float(r["M_k_mct4_fast"]) > float(r["M_k_mct1_slow"])
+    # Fast-fiber MCT4 extrusion capacity exceeds Slow-fiber MCT1 exchange capacity
+    assert float(r["M_Vmax_mct4_fast"]) > float(r["M_Vmax_mct1_slow"])
     return results
 
 
