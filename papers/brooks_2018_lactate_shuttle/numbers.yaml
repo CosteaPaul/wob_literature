@@ -16,20 +16,20 @@ parameters:
     reported_se: 0.06
     unit: "dimensionless"
     confidence_interval: [0.12, 0.45]
-  M_k_mct1_slow:
-    model_params: ["M_k_mct1_slow"]
-    description: "Sarcolemmal MCT1 lactate exchange rate constant in Slow oxidative fibers"
-    reported_value: 2.0
-    reported_se: 0.5
-    unit: "min^-1"
-    confidence_interval: [1.0, 3.5]
-  M_k_mct4_fast:
-    model_params: ["M_k_mct4_fast"]
-    description: "Sarcolemmal MCT4 lactate extrusion rate constant in Fast glycolytic fibers (> MCT1)"
-    reported_value: 3.5
-    reported_se: 0.8
-    unit: "min^-1"
-    confidence_interval: [2.0, 5.5]
+  M_Vmax_mct1_slow:
+    model_params: ["M_Vmax_mct1_slow"]
+    description: "Sarcolemmal MCT1 maximal lactate exchange capacity in Slow oxidative fibers"
+    reported_value: 8.8
+    reported_se: 2.2
+    unit: "mmol/L/min"
+    confidence_interval: [4.4, 15.4]
+  M_Vmax_mct4_fast:
+    model_params: ["M_Vmax_mct4_fast"]
+    description: "Sarcolemmal MCT4 maximal lactate extrusion capacity in Fast glycolytic fibers (> MCT1)"
+    reported_value: 15.4
+    reported_se: 3.5
+    unit: "mmol/L/min"
+    confidence_interval: [8.8, 24.2]
   systemic_k_mct4:
     model_params: ["k_mct4"]
     description: "Systemic muscle-to-blood MCT4 lactate export rate constant"
