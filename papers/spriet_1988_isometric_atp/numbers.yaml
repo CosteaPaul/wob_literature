@@ -1,0 +1,21 @@
+paper_id: spriet_1988_isometric_atp
+title: Energy cost and metabolic regulation during intermittent and continuous tetanic contractions in human skeletal muscle.
+authors: Spriet LL, Soderlund K, Hultman E
+year: 1988
+journal: Can J Physiol Pharmacol 66(2), 134-139
+doi: 10.1139/y88-024
+url: https://pubmed.ncbi.nlm.nih.gov/3370544/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Closed-loop isometric ATP demand is too low and lacks an explicit activation or relaxation transient.
+protocol:
+  subjects_per_group: 6
+  stimulation_hz: 20
+  first_biopsy_active_s: 51.2
+  intermittent_on_s: 1.6
+  intermittent_off_s: 1.6
+  assumed_cell_water_L_per_kg_dry: 3.3
+parameters:
+  continuous: {turnover: 3.80, spread: 0.44, remaining_force_pct: 80}
+  intermittent: {turnover: 4.49, spread: 0.39, remaining_force_pct: 55}

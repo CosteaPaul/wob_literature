@@ -62,7 +62,7 @@ def _eval_bergman_states(r, data: Dict[str, Any]):
     vo2_fold = float(adapt_res["fold_changes"]["VO2_max_scale"])
     p_rlt = p_abt * vo2_fold
 
-    r.resetAll()
+    apply_adaptation_to_metabolic_model(adapt_res["initial_state"], r_fast=r)
     _set_cycling_power(r, p_abt)
     r.simulate(0.0, 20.0, 81)
     lac_pre = float(r["[B_lactate]"])

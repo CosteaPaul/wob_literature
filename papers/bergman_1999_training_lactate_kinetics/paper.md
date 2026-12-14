@@ -11,5 +11,7 @@
 
 ## Key Details Used in Our Model
 
+The pre-training replay uses the simulated cohort's initial state and both post-training bouts use its final state. Relative power scales with the predicted VO2peak fold, an approximation rather than a direct oxygen match.
+
 1. **Simultaneous Absolute (`ABT`) and Relative (`RLT`, $65\%\;\dot{V}\text{O}_{2\text{peak}}$) Arterial Lactate Reduction:**
    * After $9\;\text{wk}$ of cycle endurance training ($5\times/\text{wk}$ at $75\%\;\dot{V}\text{O}_{2\text{peak}}$), arterial blood $[\text{lactate}]$ decreases both at the **same absolute workload (`ABT`, $-41\%$)** and at the **higher post-training $65\%\;\dot{V}\text{O}_{2\text{peak}}$ relative workload (`RLT`, $-21\%$)** because peripheral mitochondrial biogenesis (`V_mito`) outpaces central $\dot{V}\text{O}_{2\max}$ expansion (`VO2_max_scale`).

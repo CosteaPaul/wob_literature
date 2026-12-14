@@ -11,6 +11,8 @@
 
 ## Why This Paper Is Here: Vastus Lateralis Training Biogenesis & Maintained Aerobic Power
 
+The 230 W structural comparison replays the same cycling power shares with the simulated initial and final cohort states. Capillary growth is a calibration target for the shared synthesis rate.
+
 Hoppeler et al. (1985) biopsied a single muscle (**m. vastus lateralis** at midthigh level) in 5 male and 5 female previously untrained humans before and after 6 weeks of cycle ergometer training (30 min/day, 5 days/week at $>85\%$ $\text{HR}_{\max}$):
 
 1. **Vastus Lateralis Mitochondrial Volume Density & Training Biogenesis (`athlete_mito_scale`):**

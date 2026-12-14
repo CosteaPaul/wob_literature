@@ -6,6 +6,7 @@ import yaml
 
 from utils.model import load_global_model
 from wob_physio.model import muscle_pools
+from wob_physio.training import MODALITY_SHARES
 from utils.training import (
     TrainingProgram,
     apply_adaptation_to_metabolic_model,
@@ -24,6 +25,15 @@ def _density_folds(r, mult):
     folds = np.array([r[k] for k in keys]) / baseline
     assert phenotype == [r[f"{m}_alpha_slow"] for m in MUSCLE_MODULES]
     return folds
+
+
+def _cycling_response(r, state, protocol):
+    apply_adaptation_to_metabolic_model(state, r_fast=r)
+    r["UseSegmentPowers"] = 1
+    for seg, share in MODALITY_SHARES["cycling"].items():
+        r[f"P_{seg}"] = float(protocol["test_power_w"]) * share
+    r.simulate(0, float(protocol["duration_min"]), 40)
+    return float(r["F_legs"]), float(r["[M_legs_lactate]"])
 
 
 def load_numbers() -> Dict[str, Any]:
@@ -103,17 +113,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     # 2. Structural Rule 2: Transferring the 6-wk Hoppeler adaptation state into main.ant
     #    improves leg freshness and lowers leg lactate accumulation at 230 W
     sc2 = data["structural_constraints"][1]
-    r.resetAll()
-    r.GlobalPower = float(sc2["test_power_w"])
-    r.simulate(0, float(sc2["duration_min"]), 40)
-    f_untrained = float(r["F_legs"])
-    lac_untrained = float(r["[M_legs_lactate]"])
-
-    apply_adaptation_to_metabolic_model(adapt_res, r_fast=r)
-    r.GlobalPower = float(sc2["test_power_w"])
-    r.simulate(0, float(sc2["duration_min"]), 40)
-    f_trained = float(r["F_legs"])
-    lac_trained = float(r["[M_legs_lactate]"])
+    f_untrained, lac_untrained = _cycling_response(r, adapt_res["initial_state"], sc2)
+    f_trained, lac_trained = _cycling_response(r, adapt_res["final_state"], sc2)
 
     assert (f_trained - f_untrained) >= float(sc2["min_freshness_improvement"]), (
         f"Expected 6-wk cycling adaptation to improve leg freshness by >={sc2['min_freshness_improvement']} "
@@ -145,15 +146,8 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     )
 
     sc2 = data["structural_constraints"][1]
-    r.resetAll()
-    r.GlobalPower = float(sc2["test_power_w"])
-    r.simulate(0, float(sc2["duration_min"]), 40)
-    f_untrained, lac_untrained = float(r["F_legs"]), float(r["[M_legs_lactate]"])
-
-    apply_adaptation_to_metabolic_model(adapt_res, r_fast=r)
-    r.GlobalPower = float(sc2["test_power_w"])
-    r.simulate(0, float(sc2["duration_min"]), 40)
-    f_trained, lac_trained = float(r["F_legs"]), float(r["[M_legs_lactate]"])
+    f_untrained, lac_untrained = _cycling_response(r, adapt_res["initial_state"], sc2)
+    f_trained, lac_trained = _cycling_response(r, adapt_res["final_state"], sc2)
     r.resetAll()
     scaling = data["structural_constraints"][0]
     mult = float(scaling["training_mito_multiplier"])

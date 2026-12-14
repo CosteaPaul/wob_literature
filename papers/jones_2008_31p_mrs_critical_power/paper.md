@@ -11,6 +11,8 @@
 
 ## Key Details Used in Our Model
 
+The replay uses the leg power yielding 10 mM intracellular lactate at 15 min as a CP proxy, not a measured CP. It brackets that crossing over the segment's mechanical range instead of clipping to 80–130 W.
+
 1. **Emergent Homeostatic Bifurcation Around Critical Power (`0.90 * CP` vs. `1.10 * CP`):**
    * At $10\%$ below $\text{CP}$, $[\text{PCr}]$ and $[\text{P}_i]$ attain a true steady state within $3\;\text{min}$ ($[\text{P}_i] \approx 314 \pm 216\%$ of baseline) with minimal drift through $20\;\text{min}$.
    * At $10\%$ above $\text{CP}$, $[\text{PCr}]$ continues falling to $26 \pm 16\%$ of baseline and $[\text{P}_i]$ surges above $500\%$ of baseline by $\sim 15\;\text{min}$ without any explicit threshold switch in `muscle.ant`.

@@ -47,14 +47,14 @@ training_program:
 
 parameters:
   et_wk3_intrinsic_mito_respiration_fold:
-    model_params: ["Dynamic(adaptation.ant): Flockhart_ET_legs_AeroCap_fold"]
+    model_params: ["Dynamic(adaptation.ant): Flockhart_ET_legs_Q_mito_fold"]
     description: "Vastus lateralis functional oxidative capacity / intrinsic mitochondrial respiration (Complex I+II per mitochondrial protein) after Week 3 excessive HIIT (152 min/wk) relative to normal/baseline (-40% reduction in Flockhart 2021 & 2022 Fig. 1a)"
     reported_value: 0.60
     reported_se: 0.06
     unit: "fold_change"
     confidence_interval: [0.45, 0.78]
   re_wk4_intrinsic_mito_recovery_ratio:
-    model_params: ["Dynamic(adaptation.ant): Flockhart_RE_over_ET_legs_AeroCap_ratio"]
+    model_params: ["Dynamic(adaptation.ant): Flockhart_RE_over_ET_legs_Q_mito_ratio"]
     description: "Recovery rebound ratio of intrinsic mitochondrial respiration from Week 3 excessive HIIT (ET/MAL ~0.60x) to Week 4 recovery taper (RE ~1.00x; 53 min/wk)"
     reported_value: 1.67
     reported_se: 0.18

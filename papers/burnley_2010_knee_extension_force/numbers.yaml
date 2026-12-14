@@ -1,0 +1,25 @@
+paper_id: burnley_2010_knee_extension_force
+title: "Similar metabolic perturbations during all-out and constant force exhaustive exercise in humans: a (31)P magnetic resonance spectroscopy study"
+authors: Burnley M, Vanhatalo A, Fulford J, Jones AM
+year: 2010
+journal: Exp Physiol 95, 798-807
+doi: 10.1113/expphysiol.2010.052688
+url: https://pubmed.ncbi.nlm.nih.gov/20360422/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Closed-loop isometric effort preserves too much PCr and force despite a plausible relative Pi rise.
+protocol:
+  participants: 8
+  repetitions: 60
+  contraction_s: 3
+  rest_s: 2
+  plateau_s: 30
+  initial_force_N: 213
+  initial_force_spread_N: 33
+parameters:
+  plateau_force: {reported_value: 100, spread: 20, unit: N}
+  end_pcr: {reported_value: 21, spread: 12, unit: "% baseline"}
+  end_pi: {reported_value: 364, spread: 98, unit: "% baseline"}
+  pcr_tau: {reported_value: 38, spread: 10, unit: s}
+  pcr_amplitude: {reported_value: 79, spread: 12, unit: "% baseline"}

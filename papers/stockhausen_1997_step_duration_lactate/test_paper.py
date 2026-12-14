@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 import numpy as np
 import yaml
+from wob_physio.training import MODALITY_SHARES
 
 try:
     from wob_physio.model import load_global_model
@@ -45,12 +46,17 @@ def _run_graded_protocol(r, powers, step_min: float) -> float:
     r["HR"] = float(r["H_HR_rest"])
     r["GlobalPower"] = 0.0
     r.simulate(0.0, 10.0, 31)
-    lacs = []
+    r["UseSegmentPowers"] = 1.0
+    previous = None
     for pw in powers:
-        r["GlobalPower"] = float(pw)
+        for seg, share in MODALITY_SHARES["cycling"].items():
+            r[f"P_{seg}"] = float(pw) * share
         r.simulate(0.0, float(step_min), 41)
-        lacs.append(float(r["[B_lactate]"]))
-    return float(np.interp(4.0, np.asarray(lacs), np.asarray(powers, dtype=float)))
+        lac = float(r["[B_lactate]"])
+        if previous is not None and previous[0] < 4.0 <= lac:
+            return float(np.interp(4.0, [previous[0], lac], [previous[1], pw]))
+        previous = lac, pw
+    raise AssertionError(f"No 4 mM crossing in {step_min}-minute cycling stages: last sample {previous}")
 
 
 def run_checks(r=None) -> List[Dict[str, Any]]:

@@ -11,6 +11,8 @@
 
 ## Key Details Used in Our Model
 
+The 270 W bouts use the shared cycling power distribution. This is commanded power: the leg drive saturates at its reference maximum, so the replay does not establish that the target workload was achieved.
+
 1. **Extracellular-to-Intracellular Water Ratio (`f_interstitial = 0.16`):**
    * $[\text{}^3\text{H}]\text{inulin}$ space in human vastus lateralis rises from $34\;\text{mL}/100\;\text{g dw}$ ($0.122 \times \text{H}_2\text{O}_i$) at rest to $60\;\text{mL}/100\;\text{g dw}$ ($0.201 \times \text{H}_2\text{O}_i$) during $3 \times 3\;\text{min}$ cycling at $120\%\;\dot{V}\text{O}_{2\max}$ (`f_interstitial = 0.16`).
 2. **Emergent $\sim 2:1$ Intracellular-to-Extracellular Lactate Gradient:**

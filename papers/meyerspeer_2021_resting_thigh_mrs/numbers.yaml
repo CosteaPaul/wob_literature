@@ -1,0 +1,15 @@
+paper_id: meyerspeer_2021_resting_thigh_mrs
+title: "31P magnetic resonance spectroscopy in skeletal muscle: Experts' consensus recommendations"
+authors: "Meyerspeer M et al."
+year: 2021
+journal: NMR Biomed 34(5), e4246
+doi: 10.1002/nbm.4246
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8243949/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Resting leg PCr/ATP, Pi/ATP and Pi/PCr are below the reported ranges of healthy thigh cohort means.
+parameters:
+  PCr/ATP: {reported_value: 4.48, reported_se: 0.20, studies: 9, range_of_means: [3.81, 5.80]}
+  Pi/ATP: {reported_value: 0.48, reported_se: 0.05, studies: 5, range_of_means: [0.33, 0.60]}
+  Pi/PCr: {reported_value: 0.11, reported_se: 0.01, studies: 5, range_of_means: [0.09, 0.13]}

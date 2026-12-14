@@ -1,7 +1,7 @@
 """Self-contained literature validation for jones_2008_31p_mrs_critical_power."""
 from pathlib import Path
 from typing import Any, Dict, List
-import numpy as np
+from scipy.optimize import brentq
 import yaml
 
 try:
@@ -42,18 +42,16 @@ def _record(data: Dict[str, Any], pkey: str, mparam: str, val: float, spec: Dict
 
 def _locate_cp_w(r) -> float:
     # Single-leg / quadriceps knee-extension protocol: isolate M_legs power where M_legs interstitial/intracellular steady state bifurcates
-    p_grid = np.linspace(80.0, 130.0, 16)
-    lacs = []
-    for p in p_grid:
+    def residual(p):
         r.resetAll()
-        r["UseSegmentPowers"] = 1.0
-        r["P_legs"] = float(p)
-        r["P_lower_back"] = 0.0
-        r["P_upper_back"] = 0.0
-        r["P_arms"] = 0.0
+        _set_knee_ext(r, p)
         r.simulate(0.0, 15.0, 61)
-        lacs.append(float(r["M_legs_Lac_intra"]))
-    return float(np.interp(10.0, np.asarray(lacs), p_grid))
+        return float(r["M_legs_Lac_intra"]) - 10.0
+
+    r.resetAll()
+    limit = float(r["M_legs_EffectiveMaxPower"])
+    assert residual(0) < 0 < residual(limit), "No 10 mM crossing within knee-extension capacity"
+    return float(brentq(residual, 0, limit, xtol=0.01))
 
 
 def _set_knee_ext(r, p_legs: float) -> None:

@@ -11,6 +11,7 @@ def run_checks(r=None):
     if r is None:
         r = load_global_model()
     r.resetAll()
+    r["GlobalPower"] = 0
     r["M_legs_UseDirectDrive"] = 1
     records = []
     for pool, spec in data["parameters"].items():

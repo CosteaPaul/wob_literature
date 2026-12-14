@@ -33,7 +33,9 @@
    * End-HIIT blood glucose: $6.11 \to 4.68\;\text{mmol}\cdot\text{L}^{-1}$ ($-1.43\;\text{mmol}\cdot\text{L}^{-1}$).
    * Oral Glucose Tolerance Test (OGTT): **Impaired glucose tolerance and reduced insulin secretion** after `ET`/`MAL`, despite normal/elevated muscle glycogen.
 
-## Why This Paper Challenges the Current Adaptation Model (Missing Mechanisms & Outcomes)
+## Mapping the measurements to the model
+
+The two respiration ratios use `legs_Q_mito` because the assay reports respiration per unit of mitochondrial protein. The separate structural test still checks aggregate `legs_AeroCap` during overload and recovery.
 
 This study exposes **two structural gaps** in `models/adaptation.ant`:
 1. **Intensity/glycolytic mitochondrial stress is distinct from Pontzer's caloric `SusMS_ceiling`:** $152\;\text{min}\cdot\text{wk}^{-1}$ ($\sim 2.5\;\text{h}\cdot\text{wk}^{-1}$) of HIIT is low in total weekly calories (our model gives `Additive_Scope ≈ 1.82 × BMR`, far below `SusMS_ceiling ≈ 2.63 × BMR`), so `Overtraining_load` stays `0.000` even when 11/11 humans enter mitochondrial maladaptation.

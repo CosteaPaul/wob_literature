@@ -18,8 +18,8 @@ parameters:
     confidence_interval: [7.4, 9.0]
   PCr_0:
     model_params: ["[M_Whole_PCr]"]
-    description: "Resting cytoplasmic phosphocreatine concentration (biopsy 26 mM to MRS 33 mM)"
-    reported_value: 26.0
+    description: "Calibrated calf MRS PCr (screening interval also covers biopsy estimates)"
+    reported_value: 33.0
     reported_se: 2.0
     unit: "mmol/L"
     confidence_interval: [22.0, 35.0]
@@ -32,9 +32,9 @@ parameters:
     confidence_interval: [8.0, 18.0]
   Pi_0:
     model_params: ["[M_Whole_Pi]", "M_Whole_Pi_rest"]
-    description: "Resting cytoplasmic inorganic phosphate concentration"
-    reported_value: 2.0
-    reported_se: 0.5
+    description: "Calibrated calf MRS inorganic phosphate (broad screening interval)"
+    reported_value: 4.5
+    reported_se: 0.2
     unit: "mmol/L"
     confidence_interval: [1.5, 4.8]
   ADP_0:

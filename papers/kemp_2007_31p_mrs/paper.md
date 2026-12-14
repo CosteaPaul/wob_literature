@@ -11,6 +11,12 @@
 
 ## Key Details Used in Our Model
 
+The reported PCr and Pi means and SEMs in `numbers.yaml` refer to the
+authors' calibrated calf measurements (n=4), not model defaults. The
+existing screening intervals are broad modeling ranges, not confidence
+intervals for those means. Passing them does not validate the resting
+Pi/PCr ratio or establish that calf measurements apply to quadriceps.
+
 1. **Resting Phosphate Concentrations (`models/muscle.ant`):**
    * Cytoplasmic $[\text{ATP}]_0 = 8.2 \pm 0.4\;\text{mM}$ (calibrated across 10 $^{31}\text{P}$-MRS and biopsy studies).
    * Cytoplasmic $[\text{PCr}]_0 \approx 26\;\text{mM}$ in freeze-clamp needle biopsies up to $33 \pm 2\;\text{mM}$ in calibrated $^{31}\text{P}$-MRS, with total creatine $[\text{PCr}] + [\text{Cr}] \approx 38\text{–}42\;\text{mM}$.

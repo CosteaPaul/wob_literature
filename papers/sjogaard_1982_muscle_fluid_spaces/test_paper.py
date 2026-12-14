@@ -1,8 +1,8 @@
 """Self-contained literature validation for sjogaard_1982_muscle_fluid_spaces."""
 from pathlib import Path
 from typing import Any, Dict, List
-import numpy as np
 import yaml
+from wob_physio.training import MODALITY_SHARES
 
 try:
     from wob_physio.model import load_global_model
@@ -58,10 +58,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     r["UseSegmentPowers"] = 1.0
     p_tot = float(proto["bout_power_w"])
     for b in range(int(proto["n_bouts"])):
-        r["P_legs"] = 0.54 * p_tot
-        r["P_lower_back"] = 0.20 * p_tot
-        r["P_upper_back"] = 0.15 * p_tot
-        r["P_arms"] = 0.11 * p_tot
+        for seg, share in MODALITY_SHARES["cycling"].items():
+            r[f"P_{seg}"] = share * p_tot
         r.simulate(0.0, float(proto["bout_min"]), 61)
         if b < int(proto["n_bouts"]) - 1:
             for seg in ("P_legs", "P_lower_back", "P_upper_back", "P_arms"):

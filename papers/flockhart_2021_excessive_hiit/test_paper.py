@@ -32,11 +32,11 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     """Evaluate Flockhart et al. (2021) LT -> MT -> ET/MAL -> RE trajectory."""
     data = load_numbers()
     res = _simulate_flockhart(data)
-    init_cap = float(res["initial_state"]["legs_AeroCap"])
-    snap_lt, snap_mt, snap_et, snap_re = res["phase_snapshots"]
+    init_quality = float(res["initial_state"]["legs_Q_mito"])
+    _, _, snap_et, snap_re = res["phase_snapshots"]
 
-    et_fold = float(snap_et["legs_AeroCap"]) / init_cap
-    re_over_et = float(snap_re["legs_AeroCap"]) / float(snap_et["legs_AeroCap"])
+    et_fold = float(snap_et["legs_Q_mito"]) / init_quality
+    re_over_et = float(snap_re["legs_Q_mito"]) / float(snap_et["legs_Q_mito"])
     et_ot = float(snap_et["Overtraining_load"])
 
     observed_map = {

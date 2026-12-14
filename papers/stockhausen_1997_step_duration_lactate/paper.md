@@ -11,5 +11,7 @@
 
 ## Key Details Used in Our Model
 
+The replay uses the shared cycling power distribution. The first pair of stages bracketing 4 mM determines each crossing; an unbracketed protocol fails rather than returning the final workload.
+
 1. **Interstitial-to-Blood Efflux Lag (`f_blood_to_musc`, `k_mct4`):**
    * Because lactate must accumulate in muscle cells, cross sarcolemmal MCT1/MCT4 into interstitial water, and wash into systemic blood volume, short graded step stages ($3\;\text{min}$) underestimate steady-state blood lactate ($5\text{–}8\;\text{min}$ stages) at heavy/threshold workloads and shift the apparent $4\;\text{mM}$ workload upward by $\sim 15\text{–}35\;\text{W}$.
