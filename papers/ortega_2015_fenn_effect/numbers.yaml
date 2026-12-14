@@ -1,0 +1,19 @@
+paper_id: ortega_2015_fenn_effect
+title: "Muscle force, work and cost: a novel technique to revisit the Fenn effect"
+authors: Ortega JO, Lindstedt SL, Nelson FE, Jubrias SA, Kushmerick MJ, Conley KE
+year: 2015
+journal: J Exp Biol 218, 2075-2082
+doi: 10.1242/jeb.114512
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6514452/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Positive work alone cannot reproduce the lower cost of lengthening than isometric contractions.
+protocol:
+  duration_s: 0.9
+  excursion_m: 0.015
+  loads_pct_mvc: [15, 30, 45, 60, 75]
+parameters:
+  isometric: {slope_J_per_Ns: 0.0202, intercept_J: 0.018}
+  shortening: {slope_J_per_Ns: 0.0333, intercept_J: 0.113}
+  lengthening: {slope_J_per_Ns: 0.0182, intercept_J: 0.0}

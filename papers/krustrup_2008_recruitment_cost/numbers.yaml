@@ -1,0 +1,21 @@
+paper_id: krustrup_2008_recruitment_cost
+title: Neuromuscular blockade of slow twitch muscle fibres elevates muscle oxygen uptake and energy turnover during submaximal exercise in humans
+authors: Krustrup P, Secher NH, Relu MU, Hellsten Y, Soderlund K, Bangsbo J
+year: 2008
+journal: J Physiol 586, 6037-6048
+doi: 10.1113/jphysiol.2008.158162
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2655428/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Shared tension cost at matched mechanics predicts no ATP increase when recruitment shifts.
+protocol:
+  n: 8
+  duration_s: 600
+  cadence_rpm: 60
+  external_W: 30
+  estimated_internal_W: 17
+parameters:
+  control: {atp_mmol: 1011, sem_mmol: 59}
+  shifted: {atp_mmol: 1196, sem_mmol: 90}
+  paired_increase_p_below: 0.05

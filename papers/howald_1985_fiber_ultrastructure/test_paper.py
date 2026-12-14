@@ -4,6 +4,7 @@ from typing import Any, Dict, List
 import yaml
 
 from utils.training import TrainingProgram, simulate_training_program
+from wob_physio.model import load_adaptation_model
 
 HERE = Path(__file__).resolve().parent
 
@@ -13,6 +14,13 @@ def load_numbers() -> Dict[str, Any]:
         return yaml.safe_load(f)
 
 
+def _adaptation_model(r):
+    model = load_adaptation_model(compressed=r is None or r._compressed)
+    if model._compressed:
+        raise NotImplementedError("Type I and II mitochondrial growth require separate adaptation histories")
+    return model
+
+
 def run_checks(r=None) -> List[Dict[str, Any]]:
     """Validate Howald et al. (1985) Type I (+35%) and Type II (+35-55%) mitochondrial biogenesis."""
     data = load_numbers()
@@ -20,6 +28,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     prog = TrainingProgram.from_dict(data["training_program"])
     res = simulate_training_program(
         prog,
+        r_adapt=_adaptation_model(r),
         cohort=cohort_cfg.get("category", "untrained"),
         initial_state=cohort_cfg.get("overrides") or None,
     )
@@ -62,6 +71,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     prog = TrainingProgram.from_dict(data["training_program"])
     fs = simulate_training_program(
         prog,
+        r_adapt=_adaptation_model(r),
         cohort=cohort_cfg.get("category", "untrained"),
         initial_state=cohort_cfg.get("overrides") or None,
     )["final_state"]

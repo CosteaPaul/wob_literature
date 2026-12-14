@@ -1,0 +1,27 @@
+paper_id: krustrup_2004_fibre_pcr
+title: The slow component of oxygen uptake during intense, sub-maximal exercise in man is associated with additional fibre recruitment
+authors: Krustrup P, Soderlund K, Mohr M, Bangsbo J
+year: 2004
+journal: Pflugers Arch 447, 855-866
+doi: 10.1007/s00424-003-1203-z
+url: https://pubmed.ncbi.nlm.nih.gov/14758477/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: Test whether both pools continue losing PCr from 3 to 6 min while oxygen uptake rises at the same cycling workload.
+protocol:
+  source: Abstract, INT condition
+  n: 7
+  cadence_rpm: 70
+  vo2_fraction: 0.80
+  biopsy_min: [0, 3, 6, 20]
+  cell_water_l_per_kg_dry: 3.0
+single_fibre_below_rest_minus_one_sd_pct:
+  Slow: [11, 37, 70, 74]
+  Fast: [13, 45, 83, 74]
+parameters:
+  slow_loss_0_3: {reported_value: 16.0, reported_error: 2.7, unit: mmol/kg dry}
+  fast_loss_0_3: {reported_value: 16.8, reported_error: 4.7, unit: mmol/kg dry}
+  slow_loss_3_6: {reported_value: 16.2, reported_error: 4.9, unit: mmol/kg dry}
+  fast_loss_3_6: {reported_value: 25.7, reported_error: 6.7, unit: mmol/kg dry}
+  vo2_rise_3_6: {reported_value: 0.14, reported_error: 0.02, unit: L/min}

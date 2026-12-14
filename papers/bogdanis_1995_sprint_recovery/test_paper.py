@@ -27,7 +27,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     for key in ("v_mito_unit", "V_gly_max", "Ki_lac_gly", "Ki_Pi", "Ki_H"):
         spec = params[key]
         lo, hi = float(spec["confidence_interval"][0]), float(spec["confidence_interval"][1])
-        for mp in spec["model_params"]:
+        for mp in ([f"M_Whole_{key}"] if r._compressed else spec["model_params"]):
             val = float(r[mp])
             passed = lo <= val <= hi
             assert passed, f"[bogdanis_1995_sprint_recovery] {mp}={val:.3f} outside [{lo}, {hi}]"
@@ -48,6 +48,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             })
 
     # Dynamic sprint + 90s recovery protocol
+    if r._compressed:
+        raise NotImplementedError("Sprint Pi contrast requires simultaneous slow and fast fibre histories")
     proto = data["protocol"]
     pcr0 = float(r["[M_Fast_PCr]"])
     r.GlobalPower = float(proto["sprint_power_w"])

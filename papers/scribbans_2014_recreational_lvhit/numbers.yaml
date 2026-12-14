@@ -12,13 +12,11 @@ intervention_status: modelable
 model_discrepancy:
   status: open
   notes: >-
-    Under the verified 6-wk 4-min LV-HIT protocol (23 sessions: 8x20s at ~170% VO2peak with 10s
-    unloaded rest = 4.0 min/session; previously mis-encoded as 8.0 min), wob_human_physiology
-    predicts insufficient peripheral and central adaptation in recreationally_active subjects:
-    legs_Vv_mito decreases (0.957x vs p<0.05 SDH increase across Type I/IIA/IIAX-IIX fibres),
-    legs Cap_ratio is flat (1.003x vs p<0.05 capillary density increase), VO2peak fold is 1.046x
-    (vs +13.9% in Results text / 1.137x in Table 3), and the 95% MC predictive interval
-    ([0.978, 1.119]) fails to cover the empirical LV-HIT mean fold change (1.137x).
+    Direct-session pilot (23 sessions over 6 weeks): LV-HIT predicts 1.028x VO2peak
+    vs 1.137x in Table 3, 0.929x leg mitochondrial density and 0.993x capillary
+    ratio despite measured increases. END predicts 0.890x VO2peak vs 1.147x;
+    modeled leg mitochondrial quality falls by half during week one.
+    The earlier duration-averaged Monte Carlo interval does not apply here.
 
 cohort_baseline:
   category: "recreationally_active"
@@ -33,6 +31,8 @@ cohort_baseline:
   overrides: {}
 
 training_programs:
+  # Both arms use direct cellular impulses. Relative VO2peak prescriptions are
+  # approximated as fractions of reference cycling power, not measured watts.
   END_6wk:
     name: "Scribbans et al. (2014) 6-wk Endurance Cycling (23 sessions, 30 min at ~65% VO2peak)"
     phases:
@@ -42,6 +42,7 @@ training_programs:
         aerobic_sessions_per_week: 4.0
         aerobic_duration_min: 30.0
         aerobic_intensity: 0.65
+        direct_session: true
         progressive_overload: false
       - name: "Wk 4 END (3x/wk due to Mid VO2peak test; load adjusted)"
         weeks: 1.0
@@ -49,6 +50,7 @@ training_programs:
         aerobic_sessions_per_week: 3.0
         aerobic_duration_min: 30.0
         aerobic_intensity: 0.65
+        direct_session: true
         progressive_overload: true
       - name: "Wk 5-6 END (4x/wk, adjusted load)"
         weeks: 2.0
@@ -56,6 +58,7 @@ training_programs:
         aerobic_sessions_per_week: 4.0
         aerobic_duration_min: 30.0
         aerobic_intensity: 0.65
+        direct_session: true
         progressive_overload: true
   LV_HIT_6wk:
     name: "Scribbans et al. (2014) 6-wk Low-Volume HIT (23 sessions, 8x20s/10s = 4 min at ~170% VO2peak)"
@@ -64,22 +67,28 @@ training_programs:
         weeks: 3.0
         modality: "cycling"
         aerobic_sessions_per_week: 4.0
-        aerobic_duration_min: 4.0
-        aerobic_intensity: 0.95
+        work_sec: 20
+        rest_sec: 10
+        reps: 8
+        aerobic_intensity: 1.70
         progressive_overload: false
       - name: "Wk 4 LV-HIT (3x/wk due to Mid VO2peak test; load adjusted)"
         weeks: 1.0
         modality: "cycling"
         aerobic_sessions_per_week: 3.0
-        aerobic_duration_min: 4.0
-        aerobic_intensity: 0.95
+        work_sec: 20
+        rest_sec: 10
+        reps: 8
+        aerobic_intensity: 1.70
         progressive_overload: true
       - name: "Wk 5-6 LV-HIT (4x/wk, adjusted load)"
         weeks: 2.0
         modality: "cycling"
         aerobic_sessions_per_week: 4.0
-        aerobic_duration_min: 4.0
-        aerobic_intensity: 0.95
+        work_sec: 20
+        rest_sec: 10
+        reps: 8
+        aerobic_intensity: 1.70
         progressive_overload: true
 
 parameters:

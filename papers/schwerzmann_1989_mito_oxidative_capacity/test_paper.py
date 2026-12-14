@@ -8,7 +8,7 @@ from utils.model import load_global_model
 
 HERE = Path(__file__).resolve().parent
 MUSCLE_MODULES = ("M", "M_legs", "M_lower_back", "M_upper_back", "M_arms")
-POOLS = ("Slow", "Fast")
+POOLS = ("Whole",)
 
 
 def load_numbers() -> Dict[str, Any]:
@@ -81,7 +81,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
             "human_verified": bool(data["human_verified"]),
             "constraint_id": "intrinsic_mito_unit_invariance_across_all_muscles",
             "rule": data["structural_constraints"][0]["rule"],
-            "criterion": "Max spread across all 10 muscle pools == 0.0",
+            "criterion": "Max spread across all 5 muscle modules == 0.0",
             "observed": f"spread = {max_spread:.4g} (v_mito={vals_v[0]}, Km_ADP={vals_adp[0]}, Km_Pi={vals_pi[0]})",
             "passed": max_spread == 0.0,
         },

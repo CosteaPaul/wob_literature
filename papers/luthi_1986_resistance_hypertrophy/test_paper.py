@@ -57,18 +57,18 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "description": spec["description"],
         })
 
-    # Verify that transferring this hypertrophied state into main.ant dilutes M_legs_Slow_N_mito & M_legs_Fast_N_mito
+    # Verify that transferring this hypertrophied state into main.ant dilutes M_legs_Whole_N_mito
     # while increasing M_legs_EffectiveMaxPower
     if r is None:
         r = load_global_model()
     else:
         r.resetAll()
     base_max_p = float(r["M_legs_EffectiveMaxPower"])
-    base_slow_n = float(r["M_legs_Slow_N_mito"])
+    base_n = float(r["M_legs_Whole_N_mito"])
 
     apply_adaptation_to_metabolic_model(res, r_fast=r)
     assert float(r["M_legs_EffectiveMaxPower"]) > base_max_p * 1.05
-    assert float(r["M_legs_Slow_N_mito"]) < base_slow_n * 0.95
+    assert float(r["M_legs_Whole_N_mito"]) < base_n * 0.95
     r.resetAll()
 
     return records

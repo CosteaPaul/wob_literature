@@ -5,6 +5,7 @@ import numpy as np
 import yaml
 
 from utils.model import load_global_model
+from wob_physio.model import muscle_pools
 from utils.training import (
     TrainingProgram,
     apply_adaptation_to_metabolic_model,
@@ -13,7 +14,16 @@ from utils.training import (
 
 HERE = Path(__file__).resolve().parent
 MUSCLE_MODULES = ("M", "M_legs", "M_lower_back", "M_upper_back", "M_arms")
-POOLS = ("Slow", "Fast")
+
+
+def _density_folds(r, mult):
+    keys = [f"{m}_{p}_N_mito" for m in MUSCLE_MODULES for p in muscle_pools(r._compressed)]
+    baseline = np.array([r[k] for k in keys])
+    phenotype = [r[f"{m}_alpha_slow"] for m in MUSCLE_MODULES]
+    r.athlete_mito_scale = mult
+    folds = np.array([r[k] for k in keys]) / baseline
+    assert phenotype == [r[f"{m}_alpha_slow"] for m in MUSCLE_MODULES]
+    return folds
 
 
 def load_numbers() -> Dict[str, Any]:
@@ -87,18 +97,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
         })
 
     # 1. Structural Rule 1: Global athlete_mito_scale propagates uniformly (+40% training test)
-    base_slow = {m: float(r[f"{m}_Slow_N_mito"]) for m in MUSCLE_MODULES}
-    base_fast = {m: float(r[f"{m}_Fast_N_mito"]) for m in MUSCLE_MODULES}
-    base_ratio = {m: base_slow[m] / base_fast[m] for m in MUSCLE_MODULES}
-
     mult = float(data["structural_constraints"][0]["training_mito_multiplier"])
-    r.athlete_mito_scale = mult
-    for m in MUSCLE_MODULES:
-        s_new = float(r[f"{m}_Slow_N_mito"])
-        f_new = float(r[f"{m}_Fast_N_mito"])
-        assert abs(s_new / base_slow[m] - mult) < 1e-9
-        assert abs(f_new / base_fast[m] - mult) < 1e-9
-        assert abs((s_new / f_new) - base_ratio[m]) < 1e-9
+    assert np.all(abs(_density_folds(r, mult) - mult) < 1e-9)
 
     # 2. Structural Rule 2: Transferring the 6-wk Hoppeler adaptation state into main.ant
     #    improves leg freshness and lowers leg lactate accumulation at 230 W
@@ -155,6 +155,10 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     r.simulate(0, float(sc2["duration_min"]), 40)
     f_trained, lac_trained = float(r["F_legs"]), float(r["[M_legs_lactate]"])
     r.resetAll()
+    scaling = data["structural_constraints"][0]
+    mult = float(scaling["training_mito_multiplier"])
+    folds = _density_folds(r, mult)
+    r.resetAll()
 
     return [
         {
@@ -163,9 +167,9 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
             "human_verified": bool(data["human_verified"]),
             "constraint_id": "global_athlete_mito_scale_uniform_propagation",
             "rule": data["structural_constraints"][0]["rule"],
-            "criterion": "+40% athlete_mito_scale -> 1.40x N_mito in all muscles; Δ(Slow/Fast) == 0",
-            "observed": "1.400x in M, M_legs, M_lower_back, M_upper_back, M_arms; Δ(Slow/Fast) = 0.0",
-            "passed": True,
+            "criterion": scaling["criterion"],
+            "observed": f"Density folds at fixed phenotype: {folds.round(4).tolist()}",
+            "passed": bool(np.all(abs(folds - mult) < 1e-9)),
         },
         {
             "paper_id": data["paper_id"],

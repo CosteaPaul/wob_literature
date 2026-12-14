@@ -4,7 +4,9 @@ from typing import Any, Dict, List
 import yaml
 
 from wob_physio.training import (
+    MODALITY_SHARES,
     TrainingProgram,
+    apply_adaptation_to_metabolic_model,
     simulate_training_program,
     simulate_training_program_mc,
 )
@@ -34,15 +36,47 @@ def _simulate_arms(data: Dict[str, Any]):
     return res_c, res_cs
 
 
+def _first_session_pcr(r, state, protocol, with_sprints):
+    model = apply_adaptation_to_metabolic_model(state, r)
+    model["GlobalPower"] = 0.0
+    model["UseSegmentPowers"] = 1.0
+    p = protocol
+    duration = p["period_s"] * p["repeats"]
+    steps = [(p["continuous_w"], duration)]
+    if with_sprints:
+        # Figure 1B: the sixth sprint ends at biopsy; only five reduced-power spans.
+        sprint_time = p["sprint_s"] * p["repeats"]
+        reduced_time = p["reduced_s"] * (p["repeats"] - 1)
+        base_w = (duration * p["sprint_arm_mean_w"] - sprint_time * p["sprint_w"]
+                  - reduced_time * p["reduced_w"]) / (duration - sprint_time - reduced_time)
+        steps = []
+        for i in range(p["repeats"]):
+            base_s = p["period_s"] - p["sprint_s"]
+            if i:
+                steps.append((p["reduced_w"], p["reduced_s"]))
+                base_s -= p["reduced_s"]
+            steps.extend([(base_w, base_s), (p["sprint_w"], p["sprint_s"])])
+    t = 0.0
+    for watts, seconds in steps:
+        for seg, share in MODALITY_SHARES["cycling"].items():
+            model[f"P_{seg}"] = watts * share
+        end = t + seconds / 60
+        model.simulate(t, end, 2)
+        t = end
+    return float(model["M_legs_PCr_total"]) * p["cell_water_l_per_kg_dry"]
+
+
 def run_checks(r=None) -> List[Dict[str, Any]]:
     """Validate Gunnarsson et al. (2019) C vs C+S 8-wk intervention in already-active men."""
     data = load_numbers()
     res_c, res_cs = _simulate_arms(data)
 
     observed_map = {
+        "continuous_first_end_pcr": _first_session_pcr(r, res_c["initial_state"], data["acute_first_session"], False),
+        "sprint_first_end_pcr": _first_session_pcr(r, res_cs["initial_state"], data["acute_first_session"], True),
         "continuous_mod_vl_mito_8wk_fold": float(res_c["fold_changes"]["legs_Vv_mito"]),
         "sprint_included_vl_cs_activity_8wk_fold": float(res_cs["fold_changes"]["legs_Vv_mito"]),
-        "sprint_included_type2_fast_mito_8wk_fold": float(res_cs["fold_changes"]["M_legs_Fast_V_mito_norm"]),
+        "sprint_included_type2_fast_mito_8wk_fold": res_cs["fold_changes"].get("M_legs_Fast_V_mito_norm"),
     }
 
     records: List[Dict[str, Any]] = []
@@ -61,7 +95,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             "reported_se": spec.get("reported_se"),
             "ci_min": lo,
             "ci_max": hi,
-            "passed": lo <= obs_val <= hi,
+            "passed": obs_val is not None and lo <= obs_val <= hi,
             "description": spec["description"],
         })
 
@@ -71,12 +105,12 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
 def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
     res_c, res_cs = _simulate_arms(data)
-    c_fast = float(res_c["fold_changes"]["M_legs_Fast_V_mito_norm"])
-    cs_fast = float(res_cs["fold_changes"]["M_legs_Fast_V_mito_norm"])
+    c_fast = res_c["fold_changes"].get("M_legs_Fast_V_mito_norm")
+    cs_fast = res_cs["fold_changes"].get("M_legs_Fast_V_mito_norm")
     c_vv = float(res_c["fold_changes"]["legs_Vv_mito"])
     cs_vv = float(res_cs["fold_changes"]["legs_Vv_mito"])
     passed = (
-        (cs_fast >= 1.09)
+        cs_fast is not None and c_fast is not None and (cs_fast >= 1.09)
         and (c_fast <= 1.02)
         and (cs_fast > c_fast + 0.10)
         and (cs_vv > c_vv)
@@ -92,6 +126,8 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
             "observed": (
                 f"Group C Fast={c_fast:.3f}x, Vv_mito={c_vv:.3f}x; "
                 f"Group C+S Fast={cs_fast:.3f}x (+{(cs_fast - 1) * 100:.1f}%), Vv_mito={cs_vv:.3f}x"
+            ) if c_fast is not None and cs_fast is not None else (
+                f"C and C+S Vv_mito: {c_vv:.3f}x and {cs_vv:.3f}x; Type II unavailable"
             ),
             "passed": passed,
         }
@@ -134,7 +170,7 @@ def run_distributional_checks(mc_samples: int = 100, seed: int = 42) -> Dict[str
 
     c_vv_ci = res_c["mc_fold_ci"]["legs_Vv_mito"]
     cs_vv_ci = res_cs["mc_fold_ci"]["legs_Vv_mito"]
-    cs_fast_ci = res_cs["mc_fold_ci"]["M_legs_Fast_V_mito_norm"]
+    cs_fast_ci = res_cs["mc_fold_ci"].get("M_legs_Fast_V_mito_norm")
 
     c_emp = float(data["parameters"]["continuous_mod_vl_mito_8wk_fold"]["reported_value"])
     cs_emp = float(data["parameters"]["sprint_included_vl_cs_activity_8wk_fold"]["reported_value"])
@@ -144,7 +180,7 @@ def run_distributional_checks(mc_samples: int = 100, seed: int = 42) -> Dict[str
 
     c_ok = float(c_vv_ci["ci95_lo"]) <= c_emp <= float(c_vv_ci["ci95_hi"])
     cs_ok = float(cs_vv_ci["ci95_lo"]) <= cs_emp <= float(cs_vv_ci["ci95_hi"])
-    fast_ok = float(cs_fast_ci["ci95_lo"]) <= fast_lo and fast_hi <= float(cs_fast_ci["ci95_hi"])
+    fast_ok = cs_fast_ci is not None and float(cs_fast_ci["ci95_lo"]) <= fast_lo and fast_hi <= float(cs_fast_ci["ci95_hi"])
 
     return {
         "paper_id": data["paper_id"],
@@ -169,7 +205,7 @@ def run_distributional_checks(mc_samples: int = 100, seed: int = 42) -> Dict[str
                 "mc_ci95_hi": float(cs_fast_ci["ci95_hi"]),
                 "emp_range": [fast_lo, fast_hi],
                 "passed": fast_ok,
-            },
+            } if cs_fast_ci is not None else {"passed": False, "reason": "No Type II trajectory"},
         },
         "note": (
             "No within-subject change SD is reported for CS/COX4/VO2max in Gunnarsson et al. (2019); "

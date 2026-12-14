@@ -10,7 +10,7 @@ human_verified: false
 
 parameters:
   intrinsic_mito_unit_rate:
-    model_params: ["M_Slow_v_mito_unit", "M_Fast_v_mito_unit"]
+    model_params: ["M_Whole_v_mito_unit"]
     description: "Intrinsic maximal ATP synthesis rate per unit mitochondrial volume (derived from 3.1-5.8 mL O2/min/mL mitochondria across slow soleus, fast gracilis, and conditioned muscle)"
     reported_value: 10.5
     reported_se: 1.5

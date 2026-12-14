@@ -25,8 +25,14 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     params = data["parameters"]
 
     for key, spec in params.items():
+        if r._compressed and key in ("k_sig_S", "k_sig_F"):
+            # These are internal slopes of the paired recruitment law, not measurements.
+            continue
         lo, hi = float(spec["confidence_interval"][0]), float(spec["confidence_interval"][1])
-        for mp in spec["model_params"]:
+        targets = spec["model_params"]
+        if r._compressed:
+            targets = dict.fromkeys(p.replace("M_Slow_", "M_Whole_").replace("M_Fast_", "M_Whole_") for p in targets)
+        for mp in targets:
             val = float(r[mp])
             passed = lo <= val <= hi
             assert passed, f"[bionumbers_milo_2010] {mp}={val:.4g} outside [{lo}, {hi}]"
@@ -47,8 +53,8 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
             })
 
     # Verify glycolytic ADP threshold is strictly higher than mitochondrial ADP affinity
-    assert float(r["M_Slow_Km_ADP_gly"]) > float(r["M_Slow_Km_ADP"])
-    assert float(r["M_Fast_Km_ADP_gly"]) > float(r["M_Fast_Km_ADP"])
+    for pool in (("Whole",) if r._compressed else ("Slow", "Fast")):
+        assert float(r[f"M_{pool}_Km_ADP_gly"]) > float(r[f"M_{pool}_Km_ADP"])
 
     # Verify segment power shares sum to whole-body M_MaxPower
     seg_sum = sum(float(r[f"M_{s}_MaxPower"]) for s in ("legs", "lower_back", "upper_back", "arms"))

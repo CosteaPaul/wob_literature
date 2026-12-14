@@ -9,6 +9,12 @@ pmid: '30793541'
 pmcid: PMC6384299
 url: https://doi.org/10.14814/phy2.13976
 human_verified: false
+model_discrepancy:
+  status: open
+  notes: >-
+    The paired replay underpredicted mixed-muscle PCr after continuous cycling
+    (31.29 vs 50.5 mmol/kg dry) and C+S (31.27 vs 38.7). The single-muscle
+    model can test mixed PCr and CS activity but not the Type II CS contrast.
 cohort_baseline:
   category: recreationally_active
   notes: >-
@@ -19,6 +25,17 @@ cohort_baseline:
     79.8 +/- 4.2 kg, age 24.7 +/- 2.7 yr; pooled 53.5 +/- 7.0 mL/kg/min, Table 1) and 12 completed
     all muscle biopsy analyses (C: n=6, C+S: n=6). Zero category overrides needed.
   overrides: {}
+acute_first_session:
+  source: Training and Experimental day C; Table 4; Brandt 2018 Figure 1B
+  continuous_w: 157
+  sprint_arm_mean_w: 158
+  sprint_w: 473
+  reduced_w: 102
+  reduced_s: 204
+  sprint_s: 30
+  period_s: 600
+  repeats: 6
+  cell_water_l_per_kg_dry: 3.0
 training_programs:
   group_C_continuous:
     name: Gunnarsson et al. (2019) Group C (8-wk Moderate Continuous Cycling, 157 +/- 20 W, ~60% VO2max)
@@ -41,6 +58,22 @@ training_programs:
       aerobic_intensity: 0.72
       progressive_overload: false
 parameters:
+  continuous_first_end_pcr:
+    model_params: ['M_legs_PCr_total at 60 min, C']
+    description: Table 4, first session continuous cycling, immediate mixed-muscle biopsy.
+    reported_value: 50.5
+    reported_sd: 15.1
+    n: 6
+    unit: mmol/kg dry
+    confidence_interval: [34.65, 66.35]
+  sprint_first_end_pcr:
+    model_params: ['M_legs_PCr_total at 60 min, C+S']
+    description: Table 4, first session sprint-included cycling, immediate mixed-muscle biopsy.
+    reported_value: 38.7
+    reported_sd: 15.6
+    n: 6
+    unit: mmol/kg dry
+    confidence_interval: [22.33, 55.07]
   continuous_mod_vl_mito_8wk_fold:
     model_params:
     - 'Dynamic(adaptation.ant): Gunnarsson_C_legs_Vv_mito_8wk'

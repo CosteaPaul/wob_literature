@@ -60,10 +60,8 @@ def simulate_all_individuals(
         overrides = {
             "VO2_max_scale": vo2_0,
             "VO2_max_basal": vo2_0,
-            "M_legs_Slow_V_mito": v_mito_0,
-            "M_legs_Fast_V_mito": v_mito_0,
-            "M_legs_Slow_V_mito_basal": v_mito_0,
-            "M_legs_Fast_V_mito_basal": v_mito_0,
+            "M_legs_Whole_V_mito": v_mito_0,
+            "M_legs_Whole_V_mito_basal": v_mito_0,
             "M_legs_Cap_ratio": 1.0 + 0.65 * (v_mito_0 - 1.0),
         }
         prog = prog_hiit if subj["group"] == "HIIT" else prog_rt

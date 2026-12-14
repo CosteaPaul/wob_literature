@@ -45,23 +45,23 @@ def _measure_passive_tau_s(r, fio2_mod: float, mito_scale: float, pcr_init: floa
     r["GlobalPower"] = 0.0
     r["FiO2_mod"] = float(fio2_mod)
     r["M_legs_mito_scale"] = float(mito_scale)
-    pcr_rest = float(r["[M_legs_Slow_PCr]"])
-    cr_rest = float(r["[M_legs_Slow_Cr]"])
-    pi_rest = float(r["[M_legs_Slow_Pi]"])
-    atp_rest = float(r["[M_legs_Slow_ATP]"])
-    keq = float(r["M_legs_Slow_k_ck_f"]) / float(r["M_legs_Slow_k_ck_r"])
+    pcr_rest = float(r["[M_legs_Whole_PCr]"])
+    cr_rest = float(r["[M_legs_Whole_Cr]"])
+    pi_rest = float(r["[M_legs_Whole_Pi]"])
+    atp_rest = float(r["[M_legs_Whole_ATP]"])
+    keq = float(r["M_legs_Whole_k_ck_f"]) / float(r["M_legs_Whole_k_ck_r"])
     dpcr = pcr_rest - float(pcr_init)
     cr_0 = cr_rest + dpcr
     pi_0 = pi_rest + dpcr
     adp_0 = (atp_rest * cr_0) / (keq * float(pcr_init))
 
-    r["[M_legs_Slow_PCr]"] = float(pcr_init)
-    r["[M_legs_Slow_Cr]"] = float(cr_0)
-    r["[M_legs_Slow_Pi]"] = float(pi_0)
-    r["[M_legs_Slow_ADP]"] = float(adp_0)
-    r["M_legs_Slow_PDHa"] = 0.95  # Immediately following 5-min submaximal exercise
+    r["[M_legs_Whole_PCr]"] = float(pcr_init)
+    r["[M_legs_Whole_Cr]"] = float(cr_0)
+    r["[M_legs_Whole_Pi]"] = float(pi_0)
+    r["[M_legs_Whole_ADP]"] = float(adp_0)
+    r["M_legs_Whole_PDHa"] = 0.95  # Immediately following 5-min submaximal exercise
 
-    r.timeCourseSelections = ["time", "[M_legs_Slow_PCr]"]
+    r.timeCourseSelections = ["time", "[M_legs_Whole_PCr]"]
     sim = np.asarray(r.simulate(0.0, 3.5, 421), dtype=float)
     t_s = sim[:, 0] * 60.0
     pcr_t = sim[:, 1]

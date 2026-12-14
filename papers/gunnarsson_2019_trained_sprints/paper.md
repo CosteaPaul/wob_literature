@@ -20,6 +20,22 @@
   * **Group C:** 60 min constant power at $157 \pm 20\;\text{W}$ ($\sim 60\%$ pre-intervention $\dot{V}\text{O}_{2\max}$; Table 3 interpolation yields $\sim 2.47\;\text{L}\cdot\text{min}^{-1} \approx 59\%\;\dot{V}\text{O}_{2\max}$; session-1 mean HR $151 \pm 13\;\text{bpm}$, peak HR $169 \pm 13\;\text{bpm}$).
   * **Group C+S:** 60 min at matched average power ($158 \pm 26\;\text{W}$, $\sim 60\%\;\dot{V}\text{O}_{2\max}$) including **six 30-s sprints at $473 \pm 79\;\text{W}$** every 10 min followed by 3:24 at $102 \pm 17\;\text{W}$ (session-1 mean HR $152 \pm 8\;\text{bpm}$, peak HR $181 \pm 6\;\text{bpm}$, $P < 0.01$ vs C).
 
+## Acute PCr validation
+
+The first-session checks are separate from the eight-week adaptation tests.
+Use the initial cohort state and measured power, not the adaptation intensity
+proxy. [Experimental day C and Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6384299/#phy213976-tbl-0004)
+place the biopsy immediately after exercise. [Brandt 2018, Fig. 1B](https://pmc.ncbi.nlm.nih.gov/articles/PMC5889490/#phy213651-fig-0001)
+shows the same intervention ending with sprint six. Infer the intervening
+baseline watts by conserving the reported 60-minute work including five reduced
+periods; sprint demand can exceed modeled capacity. No post-bout recovery.
+
+Compare mixed leg PCr, not the fast pool alone, to the absolute end means.
+Assume 3 L intracellular water/kg dry weight as in the Sahlin extraction.
+Intervals are 95% t intervals for each group mean (SD / sqrt(6), 5 df),
+not intervals on paired changes. Neither relative workload nor the conversion
+factor was fitted to these end values.
+
 ## Verified Full-Text Results & Tables
 
 * **Performance & $\dot{V}\text{O}_{2\max}$ (Fig. 1A–C, `C: n = 7`, `C+S: n = 6`):**

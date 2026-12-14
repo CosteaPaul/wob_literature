@@ -1,5 +1,7 @@
 # Casey et al. (1996) — Creatine Supplementation & Type II Sprint Bioenergetics
 
+The compressed assay uses the pure Type II endpoint (`alpha_slow=0`) at maximal drive and fixed oxygen availability, not a mixed-muscle average.
+
 * **Authors:** Casey A, Constantin-Teodosiu D, Howell S, Hultman E, Greenhaff PL
 * **Year:** 1996
 * **Journal:** *The American journal of physiology*, 271(1 Pt 1), E31-7

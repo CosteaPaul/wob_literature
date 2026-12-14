@@ -37,15 +37,10 @@ def _record(data: Dict[str, Any], pkey: str, mparam: str, val: float, spec: Dict
     }
 
 
-def _fiber_weighted(r, slow_id: str, fast_id: str) -> float:
-    alpha = float(r["M_legs_alpha_slow"]) if "M_legs_alpha_slow" in r.getGlobalParameterIds() else 0.50
-    return alpha * float(r[slow_id]) + (1.0 - alpha) * float(r[fast_id])
-
-
 def _sim_incremental(r, proto: Dict[str, Any]) -> Dict[str, float]:
     """Run Sahlin et al. (1987) sequential 40% -> 75% -> 100% VO2max protocol + 5 min recovery."""
     r.resetAll()
-    pi0 = _fiber_weighted(r, "M_legs_Slow_Pi", "M_legs_Fast_Pi")
+    pi0 = float(r["M_legs_Pi_total"])
 
     t = 0.0
     dt_trans = float(proto.get("transition_min", 0.75))
@@ -60,7 +55,7 @@ def _sim_incremental(r, proto: Dict[str, Any]) -> Dict[str, float]:
     t += dur40
     out = {
         "pcr_40pct_mM": float(r["M_legs_PCr_total"]),
-        "delta_pi_40pct_mM": _fiber_weighted(r, "M_legs_Slow_Pi", "M_legs_Fast_Pi") - pi0,
+        "delta_pi_40pct_mM": float(r["M_legs_Pi_total"]) - pi0,
         "muscle_lac_40pct_mM": float(r["M_legs_Lac_intra"]),
         "blood_lac_40pct_mM": float(r["B_lactate"]),
     }
@@ -77,7 +72,7 @@ def _sim_incremental(r, proto: Dict[str, Any]) -> Dict[str, float]:
     r.simulate(t + 9.0, t + dur75, 11)
     t += dur75
     out["pcr_75pct_mM"] = float(r["M_legs_PCr_total"])
-    out["delta_pi_75pct_mM"] = _fiber_weighted(r, "M_legs_Slow_Pi", "M_legs_Fast_Pi") - pi0
+    out["delta_pi_75pct_mM"] = float(r["M_legs_Pi_total"]) - pi0
     out["muscle_lac_75pct_mM"] = float(r["M_legs_Lac_intra"])
 
     # 30-60 s transition between stages
@@ -90,8 +85,8 @@ def _sim_incremental(r, proto: Dict[str, Any]) -> Dict[str, float]:
     r.simulate(t, t + dur100, 61)
     t += dur100
     out["pcr_100pct_mM"] = float(r["M_legs_PCr_total"])
-    out["atp_100pct_mM"] = _fiber_weighted(r, "M_legs_Slow_ATP", "M_legs_Fast_ATP")
-    out["delta_pi_100pct_mM"] = _fiber_weighted(r, "M_legs_Slow_Pi", "M_legs_Fast_Pi") - pi0
+    out["atp_100pct_mM"] = float(r["M_legs_ATP_total"])
+    out["delta_pi_100pct_mM"] = float(r["M_legs_Pi_total"]) - pi0
     out["muscle_lac_100pct_mM"] = float(r["M_legs_Lac_intra"])
 
     # 5 min post-fatigue recovery for peak capillary blood lactate

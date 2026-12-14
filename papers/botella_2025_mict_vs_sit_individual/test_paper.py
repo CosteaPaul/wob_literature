@@ -5,7 +5,7 @@ import numpy as np
 from scipy.stats import kstest, norm
 import yaml
 
-from wob_physio.model import load_adaptation_model
+from wob_physio.model import load_adaptation_model, muscle_pools
 from wob_physio.priors import resolve_prior
 from wob_physio.training import (
     DEFAULT_MEASUREMENT_CV,
@@ -51,10 +51,7 @@ def simulate_all_individuals(
         overrides = {
             "VO2_max_scale": BASE_ACTIVE_SCALE,
             "VO2_max_basal": BASE_ACTIVE_SCALE,
-            "M_legs_Slow_V_mito": v_mito_0,
-            "M_legs_Fast_V_mito": v_mito_0,
-            "M_legs_Slow_V_mito_basal": v_mito_0,
-            "M_legs_Fast_V_mito_basal": v_mito_0,
+            **{f"M_legs_{p}_V_mito{s}": v_mito_0 for p in muscle_pools(r_adapt._compressed) for s in ("", "_basal")},
             "M_legs_Cap_ratio": 1.10 + 0.45 * (rel_mito_0 - 1.0),
         }
         prog = prog_mict if subj["group"] == "MICT" else prog_sit
@@ -100,10 +97,7 @@ def simulate_group_baselines(
     overrides = {
         "VO2_max_scale": BASE_ACTIVE_SCALE,
         "VO2_max_basal": BASE_ACTIVE_SCALE,
-        "M_legs_Slow_V_mito": BASE_ACTIVE_SCALE,
-        "M_legs_Fast_V_mito": BASE_ACTIVE_SCALE,
-        "M_legs_Slow_V_mito_basal": BASE_ACTIVE_SCALE,
-        "M_legs_Fast_V_mito_basal": BASE_ACTIVE_SCALE,
+        **{f"M_legs_{p}_V_mito{s}": BASE_ACTIVE_SCALE for p in muscle_pools(r_adapt._compressed) for s in ("", "_basal")},
         "M_legs_Cap_ratio": 1.10,
     }
     if mc_samples > 0:
@@ -169,14 +163,19 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
 
 def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     data = load_numbers()
-    ind_runs = simulate_all_individuals(data)
+    model = load_adaptation_model(compressed=r is None or r._compressed)
+    ind_runs = simulate_all_individuals(data, r_adapt=model)
 
     mict_vv = float(np.mean([x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["MICT"]]))
     sit_vv = float(np.mean([x["sim"]["fold_changes"]["legs_Vv_mito"] for x in ind_runs["SIT"]]))
-    sit_slow = float(np.mean([x["sim"]["fold_changes"]["M_legs_Slow_V_mito"] for x in ind_runs["SIT"]]))
-    sit_fast = float(np.mean([x["sim"]["fold_changes"]["M_legs_Fast_V_mito"] for x in ind_runs["SIT"]]))
-
-    passed = (mict_vv > sit_vv + 0.06) and (sit_fast > sit_slow + 0.04)
+    folds = ind_runs["SIT"]
+    passed = False
+    contrast = "SIT fibre contrast unavailable in whole-muscle model"
+    if not model._compressed:
+        sit_slow = float(np.mean([x["sim"]["fold_changes"]["M_legs_Slow_V_mito"] for x in folds]))
+        sit_fast = float(np.mean([x["sim"]["fold_changes"]["M_legs_Fast_V_mito"] for x in folds]))
+        contrast = f"SIT Fast_V_mito={sit_fast:.3f}x vs Slow_V_mito={sit_slow:.3f}x"
+        passed = (mict_vv > sit_vv + 0.06) and (sit_fast > sit_slow + 0.04)
     return [
         {
             "paper_id": data["paper_id"],
@@ -187,7 +186,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
             "criterion": data["structural_constraints"][0]["criterion"],
             "observed": (
                 f"MICT Vv_mito={mict_vv:.3f}x vs SIT Vv_mito={sit_vv:.3f}x; "
-                f"SIT Fast_V_mito={sit_fast:.3f}x vs Slow_V_mito={sit_slow:.3f}x"
+                f"{contrast}"
             ),
             "passed": passed,
         }

@@ -53,7 +53,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     # Check CK forward/reverse ratio (k_ck_f / k_ck_r)
     ck_spec = params["CK_equilibrium_Keq"]
     lo_ck, hi_ck = float(ck_spec["confidence_interval"][0]), float(ck_spec["confidence_interval"][1])
-    for pool in ("Slow", "Fast"):
+    for pool in ("Whole",):
         kf = float(r[f"M_{pool}_k_ck_f"])
         kr = float(r[f"M_{pool}_k_ck_r"])
         ratio = kf / kr
@@ -78,11 +78,11 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     # Simulation check: Creatine Kinase ATP homeostasis and stoichiometric phosphate conservation
     proto = data["protocol"]
     r.GlobalPower = float(proto["submaximal_power_w"])
-    atp0 = float(r["[M_Slow_ATP]"])
-    p_tot_0 = float(r["[M_Slow_ATP]"] + r["[M_Slow_Pi]"] + r["[M_Slow_PCr]"])
+    atp0 = float(r["[M_Whole_ATP]"])
+    p_tot_0 = float(r["[M_Whole_ATP]"] + r["[M_Whole_Pi]"] + r["[M_Whole_PCr]"])
     r.simulate(0, float(proto["duration_min"]), 50)
-    atp1 = float(r["[M_Slow_ATP]"])
-    p_tot_1 = float(r["[M_Slow_ATP]"] + r["[M_Slow_Pi]"] + r["[M_Slow_PCr]"])
+    atp1 = float(r["[M_Whole_ATP]"])
+    p_tot_1 = float(r["[M_Whole_ATP]"] + r["[M_Whole_Pi]"] + r["[M_Whole_PCr]"])
 
     assert abs(p_tot_1 - p_tot_0) <= float(proto["max_phosphate_drift_mM"])
     assert atp1 >= float(proto["min_atp_retention_frac"]) * atp0

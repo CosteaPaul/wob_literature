@@ -45,6 +45,8 @@ def simulate_all_individuals(
     """
     if r_adapt is None:
         r_adapt = load_adaptation_model()
+    if r_adapt._compressed:
+        raise NotImplementedError("Separate MHC-I and MHC-II CSA biopsies require paired adaptation")
     prog = TrainingProgram.from_dict(data["training_program"])
 
     runs: List[Dict[str, Any]] = []

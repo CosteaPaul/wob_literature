@@ -10,23 +10,23 @@ human_verified: false
 
 parameters:
   Slow_k_ATPase:
-    model_params: ["M_Slow_k_ATPase"]
+    model_params: ["M_base_Slow_k_ATPase"]
     description: "Type I (Slow) myosin cross-bridge ATPase turnover rate in vivo"
     reported_value: 9.5
     reported_se: 2.0
     unit: "mM/min"
     confidence_interval: [6.0, 15.0]
   Fast_k_ATPase:
-    model_params: ["M_Fast_k_ATPase"]
+    model_params: ["M_base_Fast_k_ATPase"]
     description: "Type II (Fast) myosin cross-bridge ATPase turnover rate in vivo"
     reported_value: 45.0
     reported_se: 7.0
     unit: "mM/min"
     confidence_interval: [30.0, 60.0]
   fast_to_slow_atpase_ratio:
-    model_params: ["M_Fast_k_ATPase / M_Slow_k_ATPase"]
-    numerator: "M_Fast_k_ATPase"
-    denominator: "M_Slow_k_ATPase"
+    model_params: ["M_base_Fast_k_ATPase / M_base_Slow_k_ATPase"]
+    numerator: "M_base_Fast_k_ATPase"
+    denominator: "M_base_Slow_k_ATPase"
     description: "Ratio of Fast (Type II) to Slow (Type I) myofibrillar ATPase rate (0.41 / 0.10 = 4.1 +/- 0.7)"
     reported_value: 4.1
     reported_se: 0.7

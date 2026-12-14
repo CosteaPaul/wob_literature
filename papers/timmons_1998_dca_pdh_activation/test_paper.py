@@ -49,7 +49,7 @@ def _run_ischemic_bout(r, dca: float, proto: Dict[str, Any]):
     for k in ("P_legs", "P_lower_back", "P_upper_back", "P_arms"):
         r[k] = 0.0
     r.simulate(0.0, 12.0, 50)
-    pdha_rest = float(r["M_legs_Slow_PDHa"])
+    pdha_rest = float(r["M_legs_Whole_PDHa"])
     pcr_0 = float(r["M_legs_PCr_total"])
     lac_0 = float(r["M_legs_Lac_intra"])
 

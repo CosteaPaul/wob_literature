@@ -1,0 +1,38 @@
+paper_id: lamboley_2014_serca_uptake
+title: Sarcoplasmic reticulum Ca2+ uptake and leak properties, and SERCA isoform expression, in type I and type II fibres of human skeletal muscle
+authors: Lamboley CR, Murphy RM, McKenna MJ, Lamb GD
+year: 2014
+journal: J Physiol 592, 1381-1395
+doi: 10.1113/jphysiol.2013.269373
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3961094/
+human_verified: false
+model_discrepancy:
+  status: open
+  notes: The linear SERCA rate gives identical normalized uptake in both pools instead of distinct saturating responses.
+protocol:
+  reference_pca: 6.0
+  probe_pca: [7.0, 6.6]
+  reload_pca: 7.0
+  atp_mM: 8.0
+  temperature_c: 23
+parameters:
+  Slow:
+    source: Figure 3, type I
+    fibres: 7
+    pca50: 6.79
+    pca50_sem: 0.02
+    hill: 1.73
+    hill_sem: 0.09
+    endogenous_mmol_per_l_fibre: 0.68
+    reload_s: 12.5
+    reload_sem_s: 1.9
+  Fast:
+    source: Figure 3, type II
+    fibres: 12
+    pca50: 6.60
+    pca50_sem: 0.02
+    hill: 1.68
+    hill_sem: 0.08
+    endogenous_mmol_per_l_fibre: 0.78
+    reload_s: 23.3
+    reload_sem_s: 1.4

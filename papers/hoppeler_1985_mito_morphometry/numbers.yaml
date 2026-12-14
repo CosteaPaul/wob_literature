@@ -82,11 +82,10 @@ parameters:
 structural_constraints:
 - id: global_athlete_mito_scale_uniform_propagation
   rule: Changing global athlete_mito_scale (e.g. +40% from 1.0 -> 1.40 per Hoppeler
-    1985 6-wk vastus lateralis training, Vv(mt,f) 4.33% -> 6.08%) scales Slow_N_mito
-    and Fast_N_mito by +40% in every muscle while keeping Slow_N_mito / Fast_N_mito
-    invariant
+    1985 6-wk vastus lateralis training, Vv(mt,f) 4.33% -> 6.08%) scales
+    mitochondrial density by +40% in every muscle without changing fibre composition.
   training_mito_multiplier: 1.4
-  criterion: All muscles scale N_mito by 1.40x; Slow/Fast ratio drift == 0.0
+  criterion: All muscles scale N_mito by 1.40x at fixed phenotype; in paired mode both densities scale equally.
   tolerance: 1.0e-09
 - id: training_mito_volume_increases_maintained_aerobic_capacity
   rule: Simulating the 6-wk Hoppeler (1985) cycling protocol in adaptation.ant and
