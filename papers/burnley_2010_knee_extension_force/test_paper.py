@@ -15,7 +15,8 @@ def _pcr_response(seconds, amplitude, tau):
 def run_checks(r=None):
     data = yaml.safe_load(Path(__file__).with_name("numbers.yaml").read_text())
     protocol = data["protocol"]
-    model = load_global_model()
+    model = load_global_model() if r is None else r
+    model.resetAll()
     model["GlobalPower"] = 0
     model["M_legs_UseDirectDrive"] = 1
     pcr = model["M_legs_PCr_total"]

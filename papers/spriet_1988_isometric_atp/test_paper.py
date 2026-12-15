@@ -38,7 +38,7 @@ def _turnover(model, protocol, intermittent):
 
 def run_checks(r=None):
     data = yaml.safe_load(Path(__file__).with_name("numbers.yaml").read_text())
-    model = load_global_model()
+    model = load_global_model() if r is None else r
     records = []
     for key, spec in data["parameters"].items():
         value = float(_turnover(model, data["protocol"], key == "intermittent"))
