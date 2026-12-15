@@ -47,10 +47,8 @@ def simulate_all_individuals(
         csa_0 = float(subj["lbm_base"]) / REF_LEG_LBM_KG
         neural_0 = (float(subj["ivc_base"]) / float(subj["lbm_base"])) / REF_IVC_PER_LEG_LBM
         overrides = {
-            "M_legs_Whole_A_CSA": csa_0,
-            "M_legs_Whole_A_CSA_basal": csa_0,
-            "M_legs_Whole_V_mito": csa_0,
-            "M_legs_Whole_V_mito_basal": csa_0,
+                **{f"M_legs_{pool}_{state}{suffix}": csa_0 for pool in ("Slow", "Fast")
+                    for state in ("A_CSA", "V_mito") for suffix in ("", "_basal")},
             "M_legs_Neural_drive": neural_0,
             "M_legs_Neural_drive_basal": neural_0,
         }

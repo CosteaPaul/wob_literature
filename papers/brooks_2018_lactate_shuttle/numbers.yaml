@@ -10,7 +10,7 @@ human_verified: false
 
 parameters:
   k_lac_ox:
-    model_params: ["M_Whole_k_lac_ox"]
+    model_params: ["M_Slow_k_lac_ox", "M_Fast_k_lac_ox"]
     description: "Intracellular mitochondrial lactate oxidation coupling coefficient"
     reported_value: 0.25
     reported_se: 0.06

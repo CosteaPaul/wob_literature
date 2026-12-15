@@ -33,7 +33,7 @@ parameters:
     unit: "dimensionless"
     confidence_interval: [2.3, 4.2]
   troponin_K_Ca:
-    model_params: ["M_Whole_K_Ca"]
+    model_params: ["M_Slow_K_Ca", "M_Fast_K_Ca"]
     description: "Troponin C Ca2+ half-saturation concentration (pCa50 ~ 5.7)"
     reported_value: 0.002
     reported_se: 0.0005

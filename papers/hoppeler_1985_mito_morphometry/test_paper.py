@@ -5,7 +5,7 @@ import numpy as np
 import yaml
 
 from utils.model import load_global_model
-from wob_physio.model import muscle_pools
+from wob_physio.model import MUSCLE_POOLS
 from wob_physio.training import MODALITY_SHARES
 from utils.training import (
     TrainingProgram,
@@ -18,7 +18,7 @@ MUSCLE_MODULES = ("M", "M_legs", "M_lower_back", "M_upper_back", "M_arms")
 
 
 def _density_folds(r, mult):
-    keys = [f"{m}_{p}_N_mito" for m in MUSCLE_MODULES for p in muscle_pools(r._compressed)]
+    keys = [f"{m}_{p}_N_mito" for m in MUSCLE_MODULES for p in MUSCLE_POOLS]
     baseline = np.array([r[k] for k in keys])
     phenotype = [r[f"{m}_alpha_slow"] for m in MUSCLE_MODULES]
     r.athlete_mito_scale = mult

@@ -8,7 +8,7 @@ from utils.model import load_global_model
 
 HERE = Path(__file__).resolve().parent
 MUSCLE_MODULES = ("M", "M_legs", "M_lower_back", "M_upper_back", "M_arms")
-POOLS = ("Whole",)
+POOLS = ("Slow", "Fast")
 
 
 def load_numbers() -> Dict[str, Any]:

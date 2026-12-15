@@ -26,9 +26,7 @@ def run_checks(r=None):
     reference = data["protocol"]["reference_pca"]
     records = []
     for pool, spec in data["parameters"].items():
-        cell = "Whole" if r._compressed else pool
-        if r._compressed:
-            r["M_legs_alpha_slow"] = float(pool == "Slow")
+        cell = pool
         r[f"[M_legs_{cell}_ATP]"] = data["protocol"]["atp_mM"]
         reference_rate = _rate_at(r, cell, reference)
         if r["UseReducedActivation"]:

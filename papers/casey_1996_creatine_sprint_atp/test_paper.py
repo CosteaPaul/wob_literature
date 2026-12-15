@@ -44,15 +44,15 @@ def _run_fast_sprint(r, cr_mult: float, dur_min: float):
     r.resetAll()
     r["M_legs_UseDirectDrive"] = 1.0
     r["M_legs_alpha_slow"] = 0.0
-    r["M_legs_u_direct"] = 1.0
+    r["M_legs_u_fast_direct"] = 1.0
     r["M_legs_UseLocalO2"] = 1.0
     r["M_legs_O2_avail"] = 0.80
-    pcr0 = float(r["[M_legs_Whole_PCr]"]) * cr_mult
-    cr0 = float(r["[M_legs_Whole_Cr]"]) * cr_mult
-    atp0 = float(r["[M_legs_Whole_ATP]"])
-    r["[M_legs_Whole_PCr]"] = pcr0
-    r["[M_legs_Whole_Cr]"] = cr0
-    r.timeCourseSelections = ["time", "[M_legs_Whole_ATP]", "[M_legs_Whole_PCr]", "M_legs_Whole_f_force"]
+    pcr0 = float(r["[M_legs_Fast_PCr]"]) * cr_mult
+    cr0 = float(r["[M_legs_Fast_Cr]"]) * cr_mult
+    atp0 = float(r["[M_legs_Fast_ATP]"])
+    r["[M_legs_Fast_PCr]"] = pcr0
+    r["[M_legs_Fast_Cr]"] = cr0
+    r.timeCourseSelections = ["time", "[M_legs_Fast_ATP]", "[M_legs_Fast_PCr]", "M_legs_Fast_f_force"]
     sim = np.asarray(r.simulate(0.0, dur_min, 151), dtype=float)
     datp = atp0 - float(sim[-1, 1])
     f_int = float(np.trapezoid(sim[:, 3], sim[:, 0]))
@@ -68,7 +68,7 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
 
     params = data["parameters"]
     proto = data["protocol"]
-    tcr0 = float(r["[M_Whole_PCr]"]) + float(r["[M_Whole_Cr]"])
+    tcr0 = float(r["[M_Fast_PCr]"]) + float(r["[M_Fast_Cr]"])
     records = [_record(data, "resting_total_creatine_mM", params["resting_total_creatine_mM"]["model_params"][0], tcr0, params["resting_total_creatine_mM"])]
 
     datp_pl, _, _ = _run_fast_sprint(r, 1.0, float(proto["sprint_duration_min"]))

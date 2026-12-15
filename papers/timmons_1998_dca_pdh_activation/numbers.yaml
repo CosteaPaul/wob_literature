@@ -11,7 +11,8 @@ human_verified: false
 parameters:
   PDHa_basal:
     model_params:
-    - M_Whole_PDHa_basal
+    - M_Slow_PDHa_basal
+    - M_Fast_PDHa_basal
     description: Resting active fraction of pyruvate dehydrogenase complex (PDHa)
     reported_value: 0.25
     reported_se: 0.05

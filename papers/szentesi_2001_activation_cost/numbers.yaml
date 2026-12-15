@@ -8,8 +8,9 @@ url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2278479/
 human_verified: false
 model_discrepancy:
   status: open
-  notes: The legacy lumped ATPase does not resolve an activation cost.
+  notes: Check pump shares and the IIA/I ratios for both ATPase components.
 protocol:
+  source: Table 2, pooled BDM + Triton I and IIA columns; Fig. 5 intercepts on p. 399
   temperature_c: 20
   units: micromol per litre cell volume per second
 parameters:

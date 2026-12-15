@@ -54,18 +54,17 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
         for mp in spec["model_params"]:
             records.append(_record(data, pkey, mp, float(r[mp]), spec))
 
-    # Measure isolated Hill slope of M_legs_Whole_j_mito across [24..80 uM] [ADP] at non-limiting Pi & PDHa=1
     r.resetAll()
     r["M_legs_UseLocalO2"] = 1.0
     r["M_legs_O2_avail"] = 1.0
-    r["[M_legs_Whole_Pi]"] = 10.0
-    r["M_legs_Whole_PDHa"] = 1.0
+    r["[M_legs_Slow_Pi]"] = 10.0
+    r["M_legs_Slow_PDHa"] = 1.0
     adp_grid = np.linspace(0.024, 0.080, 9)
     j_vals = []
     for a in adp_grid:
-        r["[M_legs_Whole_ADP]"] = float(a)
-        j_vals.append(float(r["M_legs_Whole_j_mito"]))
-    vmax = float(r["M_legs_Whole_j_basal_eq"]) + float(r["M_legs_Whole_v_mito_unit"]) * (10.0 / (10.0 + float(r["M_legs_Whole_Km_Pi"])))
+        r["[M_legs_Slow_ADP]"] = float(a)
+        j_vals.append(float(r["M_legs_Slow_j_mito"]))
+    vmax = float(r["M_legs_Slow_j_basal_eq"]) + float(r["M_legs_Slow_v_mito_unit"]) * (10.0 / (10.0 + float(r["M_legs_Slow_Km_Pi"])))
     y_hill = np.log(np.asarray(j_vals) / (vmax - np.asarray(j_vals)))
     n_app = float(np.polyfit(np.log(adp_grid), y_hill, 1)[0])
     records.append(_record(data, "apparent_hill_slope_in_vivo", params["apparent_hill_slope_in_vivo"]["model_params"][0], n_app, params["apparent_hill_slope_in_vivo"]))

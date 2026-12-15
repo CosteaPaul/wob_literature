@@ -8,7 +8,7 @@ url: https://pubmed.ncbi.nlm.nih.gov/3370544/
 human_verified: false
 model_discrepancy:
   status: open
-  notes: Closed-loop isometric ATP demand is too low and lacks an explicit activation or relaxation transient.
+  notes: Compare area-weighted ATP turnover in continuous and intermittent contractions.
 protocol:
   subjects_per_group: 6
   stimulation_hz: 20

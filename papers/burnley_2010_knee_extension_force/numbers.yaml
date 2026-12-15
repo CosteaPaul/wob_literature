@@ -8,7 +8,7 @@ url: https://pubmed.ncbi.nlm.nih.gov/20360422/
 human_verified: false
 model_discrepancy:
   status: open
-  notes: Closed-loop isometric effort preserves too much PCr and force despite a plausible relative Pi rise.
+  notes: Check maximal isometric force, PCr and Pi during repeated contractions.
 protocol:
   participants: 8
   repetitions: 60

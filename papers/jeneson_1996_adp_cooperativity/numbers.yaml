@@ -10,7 +10,8 @@ human_verified: false
 parameters:
   n_H_ADP:
     model_params:
-    - M_Whole_n_H_ADP
+    - M_Slow_n_H_ADP
+    - M_Fast_n_H_ADP
     description: Hill cooperativity exponent of mitochondrial oxidative phosphorylation wrt cytosolic [ADP]
     reported_value: 2.0
     reported_se: 0.15
@@ -20,7 +21,8 @@ parameters:
     - 2.5
   Km_ADP:
     model_params:
-    - M_Whole_Km_ADP
+    - M_Slow_Km_ADP
+    - M_Fast_Km_ADP
     description: Cytosolic [ADP] half-saturation constant for mitochondrial respiration
     reported_value: 0.03
     reported_se: 0.005

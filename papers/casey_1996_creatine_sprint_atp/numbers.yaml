@@ -10,7 +10,7 @@ human_verified: false
 parameters:
   resting_total_creatine_mM:
     model_params:
-    - '[M_Whole_PCr] + [M_Whole_Cr]'
+    - '[M_Fast_PCr] + [M_Fast_Cr]'
     description: Baseline cytoplasmic total creatine ([PCr] + [Cr]) in muscle water (~125 mmol/kg dm / 3.3 L/kg)
     reported_value: 37.9
     reported_se: 2.5

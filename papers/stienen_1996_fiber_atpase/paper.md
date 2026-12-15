@@ -15,7 +15,19 @@
 
 ## Key Details Used in Our Model
 
-1. **Fast vs. Slow Myosin Heavy Chain (MHC) ATPase Ratio:**
-   * At $20^\circ\text{C}$, Type IIB fibers consume $0.41 \pm 0.06\;\text{mM}\cdot\text{s}^{-1}$ vs. $0.10 \pm 0.01\;\text{mM}\cdot\text{s}^{-1}$ in Type I fibers—a **$4.1 \pm 0.7\times$** difference in cross-bridge ATPase turnover rate (`M_Fast_k_ATPase / M_Slow_k_ATPase`).
-2. **In-Vivo $35^\circ\text{C}$ ATPase Scaling ($Q_{10} = 2.60 \pm 0.06$):**
-   * Extrapolated to exercising human muscle temperature ($35\text{–}37^\circ\text{C}$) and including Fenn-effect shortening plus SERCA $\text{Ca}^{2+}$ pumping, active Type I ATP turnover is $\sim 8\text{–}15\;\text{mM}\cdot\text{min}^{-1}$ (`Slow.k_ATPase = 9.5`) and active Type II sprint ATP turnover is $\sim 35\text{–}55\;\text{mM}\cdot\text{min}^{-1}$ (`Fast.k_ATPase = 48.0`).
+Table 2 (p. 304, ATP consumption column and footnote) estimates maximal
+isometric myofibrillar turnover at 35 C, not total ATP consumption in vivo.
+The authors extrapolated from 20 C using Q10 = 2.6 and corrected for
+skinning-induced swelling (1.2 in diameter, 1.44 in area). Both corrections
+are already included. Methods (p. 300) defines volume by fibre geometry.
+
+At zero work and full drive, sample fresh fibre-specific myosin flux, excluding
+pump and basal costs. Multiply mmol/L cell water/min by the model water
+fraction and divide by 60 to obtain mmol/L fibre/s. The model has no explicit
+temperature; treating the fresh state as 35 C is an assumption. Use I and
+IIA to match the activation-share phenotypes. The paired model has no
+separate IIA/B or IIB endpoint. Retain these rows for context only.
+
+Screen at mean +/- 1.96 SEM conditional on those transfers. The derived
+fast/slow ratio uses first-order independent SEM propagation; both volume
+and common temperature corrections cancel. These are not participant CIs.

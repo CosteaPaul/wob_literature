@@ -30,7 +30,3 @@ all 60 samples to `100 - amplitude * (1 - exp(-t/tau))` with time in seconds.
 Amplitude and endpoint are correlated, not independent observations.
 Figure 1C open circles are total Pi; the filled component is already included.
 Force here is an in-sample consistency check, not independent validation.
-With closed-loop reference pools, converting 79% of 31 mM PCr to Pi at
-constant ATP would add 24.49 mM to 3.41 mM Pi (818% of baseline). The
-reported relative Pi rise would instead imply only 9.00 mM added. These
-absolute values are model assumptions, not concentrations measured here.

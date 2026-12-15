@@ -15,9 +15,7 @@ def load_numbers() -> Dict[str, Any]:
 
 
 def _adaptation_model(r):
-    model = load_adaptation_model(compressed=r is None or r._compressed)
-    if model._compressed:
-        raise NotImplementedError("Type I and II mitochondrial growth require separate adaptation histories")
+    model = load_adaptation_model()
     return model
 
 

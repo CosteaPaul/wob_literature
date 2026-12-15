@@ -15,8 +15,7 @@ def _replay(r, protocol):
     r.resetAll()
     limit = min(r[f"M_{seg}_EffectiveMaxPower"] / share for seg, share in shares.items() if share)
     selections = ["time", "total_VO2_flux"]
-    if not r._compressed:
-        selections.extend(["M_legs_Slow_PCr", "M_legs_Fast_PCr"])
+    selections.extend(["M_legs_Slow_PCr", "M_legs_Fast_PCr"])
 
     def start(watts):
         r.resetAll()

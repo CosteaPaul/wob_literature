@@ -8,27 +8,19 @@ pmid: "8782097"
 url: "https://doi.org/10.1113/jphysiol.1996.sp021384"
 human_verified: false
 
+model_discrepancy:
+  status: open
+  notes: Compare fresh myosin flux in both pools with the authors’ 35 C estimates.
+protocol:
+  source: Table 2, p. 304, ATP consumption column and table footnote
+  measured_C: 20
+  estimated_C: 35
+  q10: 2.60
+  swelling_area_factor: 1.44
+  unit: mmol/L fibre/s
+  unmodelled_estimates:
+    type_IIA_B: {reported_value: 1.93, reported_se: 0.17, fibres: 5}
+    type_IIB: {reported_value: 2.46, reported_se: 0.35, fibres: 5}
 parameters:
-  Slow_k_ATPase:
-    model_params: ["M_base_Slow_k_ATPase"]
-    description: "Type I (Slow) myosin cross-bridge ATPase turnover rate in vivo"
-    reported_value: 9.5
-    reported_se: 2.0
-    unit: "mM/min"
-    confidence_interval: [6.0, 15.0]
-  Fast_k_ATPase:
-    model_params: ["M_base_Fast_k_ATPase"]
-    description: "Type II (Fast) myosin cross-bridge ATPase turnover rate in vivo"
-    reported_value: 45.0
-    reported_se: 7.0
-    unit: "mM/min"
-    confidence_interval: [30.0, 60.0]
-  fast_to_slow_atpase_ratio:
-    model_params: ["M_base_Fast_k_ATPase / M_base_Slow_k_ATPase"]
-    numerator: "M_base_Fast_k_ATPase"
-    denominator: "M_base_Slow_k_ATPase"
-    description: "Ratio of Fast (Type II) to Slow (Type I) myofibrillar ATPase rate (0.41 / 0.10 = 4.1 +/- 0.7)"
-    reported_value: 4.1
-    reported_se: 0.7
-    unit: "dimensionless"
-    confidence_interval: [3.0, 5.5]
+  type_I: {alpha_slow: 1, reported_value: 0.62, reported_se: 0.08, fibres: 13}
+  type_IIA: {alpha_slow: 0, reported_value: 1.61, reported_se: 0.13, fibres: 27}
