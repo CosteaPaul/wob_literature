@@ -21,22 +21,6 @@ provenance_note: >-
   retained as baseline sanity bounds until replaced by primary literature.
 
 parameters:
-  Ca_cyto_rest_mM:
-    model_params: ["[M_Slow_Ca]", "[M_Fast_Ca]"]
-    source: "Secondary BioNumbers DB entry BNID 104051 (not in Milo 2010 NAR text; primary source unverified)"
-    description: "Resting cytoplasmic free Ca2+ concentration in mammalian myocytes (BNID 104051: 30-100 nM)"
-    reported_value: 0.00005
-    reported_se: 0.00002
-    unit: "mmol/L"
-    confidence_interval: [0.00002, 0.00015]
-  Ca_SR_rest_mM:
-    model_params: ["[M_Slow_Ca_SR]", "[M_Fast_Ca_SR]"]
-    source: "Secondary BioNumbers DB entry BNID 111386 (not in Milo 2010 NAR text; primary source unverified)"
-    description: "Resting sarcoplasmic reticulum (SR) Ca2+ store concentration (BNID 111386: 1.0-2.5 mM)"
-    reported_value: 1.5
-    reported_se: 0.4
-    unit: "mmol/L"
-    confidence_interval: [0.8, 3.0]
   lactate_rest_mM:
     model_params: ["M_Slow_lac_rest", "M_Fast_lac_rest", "[M_lactate]", "[B_lactate]", "[H_lactate]"]
     source: "Secondary BioNumbers DB entry BNID 104053 (not in Milo 2010 NAR text; primary source unverified)"
@@ -61,30 +45,6 @@ parameters:
     reported_se: 0.02
     unit: "mmol/L"
     confidence_interval: [0.04, 0.15]
-  k_serca:
-    model_params: ["M_Slow_k_serca", "M_Fast_k_serca"]
-    source: "Model-lumped cycle-averaged rate constant (not in Milo 2010 NAR text; no BNID cited)"
-    description: "Cycle-averaged SERCA Ca2+ reuptake rate constant (~1 s^-1 = 60 min^-1)"
-    reported_value: 60.0
-    reported_se: 15.0
-    unit: "min^-1"
-    confidence_interval: [30.0, 120.0]
-  k_ryr:
-    model_params: ["M_Slow_k_ryr", "M_Fast_k_ryr"]
-    source: "Model-lumped cycle-averaged rate constant (not in Milo 2010 NAR text; no BNID cited)"
-    description: "Cycle-averaged RyR Ca2+ release rate constant producing ~5-6 uM peak cytosolic Ca2+"
-    reported_value: 0.25
-    reported_se: 0.08
-    unit: "min^-1"
-    confidence_interval: [0.10, 0.50]
-  Ki_serca_Pi:
-    model_params: ["M_Slow_Ki_serca_Pi", "M_Fast_Ki_serca_Pi"]
-    source: "General physiological/model range (not in Milo 2010 NAR text; no BNID cited)"
-    description: "Cytoplasmic Pi half-inhibition concentration for SERCA Ca2+ pump relaxation"
-    reported_value: 18.0
-    reported_se: 4.0
-    unit: "mmol/L"
-    confidence_interval: [10.0, 28.0]
   k_sig_S:
     model_params: ["M_k_sig_S"]
     source: "Model-internal phenomenological parameter (not in Milo 2010 NAR text; no BNID cited)"

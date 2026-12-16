@@ -27,7 +27,6 @@ def run_checks(r=None) -> List[Dict[str, Any]]:
     for key in (
         "Slow_N_mito",
         "Fast_N_mito",
-        "troponin_K_Ca",
         "legs_alpha_slow",
         "upper_back_alpha_slow",
         "arms_alpha_slow",

@@ -7,8 +7,8 @@ doi: 10.1113/jphysiol.2013.269373
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3961094/
 human_verified: false
 model_discrepancy:
-  status: open
-  notes: The linear SERCA rate gives identical normalized uptake in both pools instead of distinct saturating responses.
+  status: deferred
+  notes: Deferred because the acute exercise model intentionally uses cycle-averaged reduced activation without explicit millisecond SR Ca2+ uptake/release states.
 protocol:
   reference_pca: 6.0
   probe_pca: [7.0, 6.6]
