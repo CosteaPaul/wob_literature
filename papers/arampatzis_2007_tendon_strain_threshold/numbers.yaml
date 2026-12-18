@@ -1,0 +1,102 @@
+paper_id: arampatzis_2007_tendon_strain_threshold
+title: "Adaptational responses of the human Achilles tendon by modulation of the applied cyclic strain magnitude"
+authors: "Arampatzis A, Karamanidis K, Albracht K"
+year: 2007
+journal: "Journal of Experimental Biology, 210(Pt 15), 2743-2753"
+doi: "10.1242/jeb.003814"
+pmid: "17644689"
+url: "https://doi.org/10.1242/jeb.003814"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet include a tendon tissue module (tendon.ant) with a
+    mechanotransduction strain set-point (~4.5% strain / high load) separating non-adapting
+    low-strain loading (2.85%) from adapting high-strain loading (4.55%) over 14 weeks.
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    N=21 healthy adults (N=11 within-subject contralateral experimental group; N=10 control)
+    training for 14 weeks at matched frequency and volume: low-strain leg (2.85 +/- 0.99% strain,
+    ~55% MVC) vs high-strain leg (4.55 +/- 1.38% strain, ~90% MVC).
+  overrides: {}
+
+training_programs:
+  low_strain_14wk:
+    name: "Arampatzis 2007 Low-Strain Leg (14 wk, ~2.85% tendon strain / ~55% MVC)"
+    phases:
+      - name: "14-wk Low-Strain Cyclic Loading"
+        weeks: 14.0
+        modality: "rest"
+        aerobic_sessions_per_week: 0.0
+        aerobic_intensity: 0.0
+        resistance_load:
+          legs: 0.55
+        resistance_sets_norm:
+          legs: 1.0
+  high_strain_14wk:
+    name: "Arampatzis 2007 High-Strain Leg (14 wk, ~4.55% tendon strain / ~90% MVC)"
+    phases:
+      - name: "14-wk High-Strain Cyclic Loading"
+        weeks: 14.0
+        modality: "rest"
+        aerobic_sessions_per_week: 0.0
+        aerobic_intensity: 0.0
+        resistance_load:
+          legs: 0.90
+        resistance_sets_norm:
+          legs: 1.0
+
+parameters:
+  low_strain_magnitude_pct:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_strain_low_pct"]
+    description: "Applied cyclic Achilles tendon strain in low-strain leg (2.85 +/- 0.99%; Abstract)"
+    reported_value: 2.85
+    reported_sd: 0.99
+    n: 11
+    reported_se: 0.30
+    unit: "%"
+    confidence_interval: [2.25, 3.45]
+  high_strain_magnitude_pct:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_strain_high_pct"]
+    description: "Applied cyclic Achilles tendon strain in high-strain leg (4.55 +/- 1.38%; Abstract)"
+    reported_value: 4.55
+    reported_sd: 1.38
+    n: 11
+    reported_se: 0.42
+    unit: "%"
+    confidence_interval: [3.70, 5.40]
+  low_strain_stiffness_14wk_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_stiffness_14wk_low"]
+    description: "Low-strain leg (55% MVC) 14-wk Achilles tendon stiffness fold change (+7.9%, ns; Bohm 2015 Table 2 extraction of Arampatzis 2007)"
+    reported_value: 1.079
+    reported_se: 0.06
+    n: 11
+    unit: "fold_change"
+    confidence_interval: [0.96, 1.20]
+  high_strain_stiffness_14wk_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_stiffness_14wk_high"]
+    description: "High-strain leg (90% MVC) 14-wk Achilles tendon stiffness fold change (+36.0%, p < 0.05; Bohm 2015 Table 2 extraction of Arampatzis 2007)"
+    reported_value: 1.360
+    reported_se: 0.09
+    n: 11
+    unit: "fold_change"
+    confidence_interval: [1.18, 1.54]
+  high_strain_csa_14wk_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_CSA_14wk_high"]
+    description: "High-strain leg (90% MVC) 14-wk Achilles tendon CSA fold change (+9.6%, p < 0.05; Bohm 2015 Table 2 extraction of Arampatzis 2007)"
+    reported_value: 1.096
+    reported_se: 0.03
+    n: 11
+    unit: "fold_change"
+    confidence_interval: [1.03, 1.16]
+
+structural_constraints:
+  - id: tendon_adaptation_requires_suprathreshold_strain
+    rule: >-
+      Over 14 weeks at matched frequency and volume, high-strain loading (~4.55% strain / ~90% MVC)
+      must significantly increase tendon stiffness and CSA, whereas low-strain loading (~2.85% strain /
+      ~55% MVC) must remain near baseline (~1.0x).
+    criterion: "HighStrain_Tendon_stiffness >= 1.12 and LowStrain_Tendon_stiffness <= 1.04"

@@ -1,0 +1,56 @@
+paper_id: pattin_1996_cortical_bone_fatigue
+title: "Cyclic mechanical property degradation during fatigue loading of cortical bone"
+authors: "Pattin CA, Caler WE, Carter DR"
+year: 1996
+journal: "Journal of Biomechanics, 29(1), 69-79"
+doi: "10.1016/0021-9290(94)00156-1"
+pmid: "8839019"
+url: "https://doi.org/10.1016/0021-9290(94)00156-1"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet include a bone structural tissue module (bone.ant) implementing
+    the cortical bone critical damage strain thresholds (2500 ue tension, 4000 ue compression) and
+    steep nonlinear cyclic fatigue damage exponents (5.8 tensile, 4.9 compressive) measured by
+    Pattin, Caler & Carter (1996).
+
+parameters:
+  bone_tensile_damage_strain_threshold_ue:
+    model_params: ["bone.ant: Bone_eps_crit_tensile_ue"]
+    description: "Critical tensile damage strain threshold in human cortical bone above which secant modulus degrades (2500 ue; Abstract)"
+    reported_value: 2500.0
+    reported_se: 250.0
+    unit: "microstrain"
+    confidence_interval: [2000.0, 3000.0]
+  bone_compressive_damage_strain_threshold_ue:
+    model_params: ["bone.ant: Bone_eps_crit_comp_ue"]
+    description: "Critical compressive damage strain threshold in human cortical bone above which secant modulus degrades (4000 ue; Abstract)"
+    reported_value: 4000.0
+    reported_se: 400.0
+    unit: "microstrain"
+    confidence_interval: [3200.0, 4800.0]
+  bone_tensile_fatigue_exponent:
+    model_params: ["bone.ant: Bone_m_tensile"]
+    description: "Supra-threshold tensile cyclic energy dissipation / fatigue damage power-law exponent (5.8; Abstract)"
+    reported_value: 5.8
+    reported_se: 0.4
+    unit: "dimensionless"
+    confidence_interval: [5.0, 6.6]
+  bone_compressive_fatigue_exponent:
+    model_params: ["bone.ant: Bone_m_comp"]
+    description: "Supra-threshold compressive cyclic energy dissipation / fatigue damage power-law exponent (4.9; Abstract)"
+    reported_value: 4.9
+    reported_se: 0.4
+    unit: "dimensionless"
+    confidence_interval: [4.1, 5.7]
+
+structural_constraints:
+  - id: cortical_bone_nonlinear_threshold_fatigue
+    rule: >-
+      Human cortical bone must remain linear viscoelastic below the critical damage strain threshold
+      (2500 ue tension / 4000 ue compression, exponent ~2.1) and transition to steep nonlinear cyclic
+      microdamage accumulation above threshold (exponent ~4.9-5.8), so high-force cycles cause
+      disproportionately greater structural damage per cycle than low-force cycles.
+    criterion: "Bone_m_tensile >= 5.0 and Bone_m_comp >= 4.1 and Bone_eps_crit_tensile_ue < Bone_eps_crit_comp_ue"

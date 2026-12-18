@@ -1,0 +1,69 @@
+paper_id: kubo_2017_isometric_vs_plyometric_tendon
+title: "Effects of plyometric and isometric training on muscle and tendon stiffness in vivo"
+authors: "Kubo K, Ishigaki T, Ikebukuro T"
+year: 2017
+journal: "Physiological Reports, 5(15), e13374"
+doi: "10.14814/phy2.13374"
+pmid: "28801518"
+pmcid: "PMC5555899"
+url: "https://doi.org/10.14814/phy2.13374"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet include tendon.ant or tendon stiffness/CSA priors and
+    strain-duration remodeling kinetics distinguishing 12-wk sustained isometric loading (+37.1%
+    tendon stiffness) from brief plyometric loading (+3.1%, ns) despite matched muscle hypertrophy.
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    n=22 healthy young men (PLY n=11, ISO n=11) training 3 days/week for 12 weeks; baseline
+    Achilles tendon CSA 65.4 +/- 7.8 mm^2, ramp stiffness 23.2 +/- 5.6 N/mm, hysteresis 20.5 +/- 11.0%
+    (Tables 1 & 2, PMC5555899).
+  overrides: {}
+
+parameters:
+  baseline_achilles_csa_mm2:
+    model_params: ["Prior(tendon.ant): Tendon_CSA_mm2 (Achilles, young male)"]
+    description: "Pooled baseline human Achilles tendon CSA across PLY+ISO (65.4 +/- 7.8 mm^2, n=22; Table 2)"
+    reported_value: 65.4
+    reported_sd: 7.8
+    n: 22
+    reported_se: 1.66
+    unit: "mm^2"
+    confidence_interval: [50.1, 80.7]
+  baseline_achilles_stiffness_n_mm:
+    model_params: ["Prior(tendon.ant): Tendon_stiffness_N_mm (Achilles ramp, young male)"]
+    description: "Pooled baseline human Achilles tendon ramp stiffness (23.2 +/- 5.6 N/mm, n=22; Table 2)"
+    reported_value: 23.2
+    reported_sd: 5.6
+    n: 22
+    reported_se: 1.19
+    unit: "N/mm"
+    confidence_interval: [12.2, 34.2]
+  iso_12wk_tendon_stiffness_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_stiffness_12wk_iso"]
+    description: "12-wk sustained isometric training Achilles ramp stiffness fold change (23.7 -> 32.5 N/mm = 1.371x, p<0.01; Table 2)"
+    reported_value: 1.371
+    reported_se: 0.11
+    n: 11
+    unit: "fold_change"
+    confidence_interval: [1.15, 1.59]
+  ply_12wk_tendon_stiffness_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_stiffness_12wk_ply"]
+    description: "12-wk brief plyometric training Achilles ramp stiffness fold change (22.6 -> 23.3 N/mm = 1.031x, ns; Table 2)"
+    reported_value: 1.031
+    reported_se: 0.08
+    n: 11
+    unit: "fold_change"
+    confidence_interval: [0.87, 1.19]
+
+structural_constraints:
+  - id: sustained_high_strain_stiffens_tendon_more_than_brief_plyometrics
+    rule: >-
+      At matched 12-week muscle hypertrophy (+5.5-5.7%), sustained high-load isometric training
+      must increase tendon stiffness substantially (+37%), whereas brief plyometric loading
+      leaves tendon stiffness near baseline (~1.03x).
+    criterion: "ISO_Tendon_stiffness_fold >= 1.20 and PLY_Tendon_stiffness_fold <= 1.10"

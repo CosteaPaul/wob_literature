@@ -1,0 +1,90 @@
+paper_id: cossio_bolanos_2022_dxa_bmd_bmc_priors
+title: "Reference values for bone density and bone mineral content from 5 to 80 years old in a province of Chile"
+authors: "Cossio-Bolanos M, Vidal-Espinoza R, Fuentes-Lopez J, Castelli Correia de Campos LF, Andruske CL, Urra-Albornoz C, Alvear Vasquez F, Gomez-Campos R"
+year: 2022
+journal: "PeerJ, 10, e13092"
+doi: "10.7717/peerj.13092"
+pmid: "35345584"
+pmcid: "PMC8957281"
+url: "https://doi.org/10.7717/peerj.13092"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet partition FFM into muscle vs bone mineral content (Bone_BMC_kg)
+    or expose sex- and age-conditioned whole-body bone mineral density priors (Bone_BMD_g_cm2) for
+    acute uncertainty propagation in bone.ant / acute.py.
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    Population-based DXA cohort of N=5,416 subjects (ages 5-80 yr). Adult reference bins extracted
+    from Table 1 (PMC8957281): Males 20-30 yr (n=322, 77.3 +/- 12.3 kg), Males 70-80 yr (n=39,
+    80.4 +/- 12.7 kg), Females 20-30 yr (n=240, 64.3 +/- 12.5 kg), Females 70-80 yr (n=218,
+    67.7 +/- 12.3 kg).
+  overrides: {}
+
+parameters:
+  male_20_30_bmd_g_cm2:
+    model_params: ["Prior(bone.ant): Bone_BMD_g_cm2 (M, 25 yr)"]
+    description: "Young adult male (20-30 yr, n=322) whole-body DXA BMD (1.29 +/- 0.12 g/cm2; Table 1)"
+    reported_value: 1.29
+    reported_sd: 0.12
+    n: 322
+    reported_se: 0.0067
+    unit: "g/cm^2"
+    confidence_interval: [1.05, 1.53]
+  male_20_30_bmc_kg:
+    model_params: ["Prior(bone.ant): Bone_BMC_kg (M, 25 yr, 77.3 kg)"]
+    description: "Young adult male (20-30 yr, n=322) whole-body DXA BMC (3.07 +/- 0.44 kg; Table 1)"
+    reported_value: 3.07
+    reported_sd: 0.44
+    n: 322
+    reported_se: 0.0245
+    unit: "kg"
+    confidence_interval: [2.21, 3.93]
+  female_20_30_bmd_g_cm2:
+    model_params: ["Prior(bone.ant): Bone_BMD_g_cm2 (F, 25 yr)"]
+    description: "Young adult female (20-30 yr, n=240) whole-body DXA BMD (1.14 +/- 0.09 g/cm2; Table 1)"
+    reported_value: 1.14
+    reported_sd: 0.09
+    n: 240
+    reported_se: 0.0058
+    unit: "g/cm^2"
+    confidence_interval: [0.96, 1.32]
+  female_20_30_bmc_kg:
+    model_params: ["Prior(bone.ant): Bone_BMC_kg (F, 25 yr, 64.3 kg)"]
+    description: "Young adult female (20-30 yr, n=240) whole-body DXA BMC (2.29 +/- 0.30 kg; Table 1)"
+    reported_value: 2.29
+    reported_sd: 0.30
+    n: 240
+    reported_se: 0.0194
+    unit: "kg"
+    confidence_interval: [1.70, 2.88]
+  male_70_80_bmd_g_cm2:
+    model_params: ["Prior(bone.ant): Bone_BMD_g_cm2 (M, 75 yr)"]
+    description: "Older adult male (70-80 yr, n=39) whole-body DXA BMD (1.18 +/- 0.14 g/cm2; Table 1)"
+    reported_value: 1.18
+    reported_sd: 0.14
+    n: 39
+    reported_se: 0.0224
+    unit: "g/cm^2"
+    confidence_interval: [0.91, 1.45]
+  female_70_80_bmd_g_cm2:
+    model_params: ["Prior(bone.ant): Bone_BMD_g_cm2 (F, 75 yr)"]
+    description: "Older adult female (70-80 yr, n=218) whole-body DXA BMD (0.97 +/- 0.13 g/cm2; Table 1)"
+    reported_value: 0.97
+    reported_sd: 0.13
+    n: 218
+    reported_se: 0.0088
+    unit: "g/cm^2"
+    confidence_interval: [0.72, 1.22]
+
+structural_constraints:
+  - id: bmd_bmc_sex_dimorphism_and_age_decline
+    rule: >-
+      Whole-body BMD and BMC priors must reflect higher peak bone mass in young males than females
+      (1.29 vs 1.14 g/cm2; 3.07 vs 2.29 kg) and steeper age-related BMD decline in postmenopausal
+      females (~-15% from 25 to 75 yr) than in males (~-8.5%).
+    criterion: "BMD_M25 > BMD_F25 and (BMD_F75 / BMD_F25) < (BMD_M75 / BMD_M25) < 1.0"

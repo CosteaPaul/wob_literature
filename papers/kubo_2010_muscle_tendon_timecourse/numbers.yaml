@@ -1,0 +1,119 @@
+paper_id: kubo_2010_muscle_tendon_timecourse
+title: "Time course of changes in muscle and tendon properties during strength training and detraining"
+authors: "Kubo K, Ikebukuro T, Yata H, Tsunoda N, Kanehisa H"
+year: 2010
+journal: "Journal of Strength and Conditioning Research, 24(2), 322-331"
+doi: "10.1519/jsc.0b013e3181c865e2"
+pmid: "19996769"
+url: "https://doi.org/10.1519/jsc.0b013e3181c865e2"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet include a tendon tissue module (tendon.ant) or per-segment
+    tendon stiffness remodeling state (M_legs_Tendon_stiffness) capturing the >2-month lag behind
+    neural strength adaptation and ~2-month detraining return to baseline reported by Kubo et al. (2010).
+
+cohort_baseline:
+  category: "untrained"
+  notes: >-
+    n=8 healthy young male subjects completing 3 months (12 weeks) of isometric knee-extension
+    resistance training followed by 3 months (12 weeks) of detraining.
+  overrides: {}
+
+training_program:
+  name: "Kubo et al. (2010) 3-mo Isometric Knee Extension Training + 3-mo Detraining"
+  phases:
+    - name: "Month 1 Isometric Resistance"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+      resistance_load:
+        legs: 0.80
+      resistance_sets_norm:
+        legs: 1.0
+    - name: "Month 2 Isometric Resistance"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+      resistance_load:
+        legs: 0.80
+      resistance_sets_norm:
+        legs: 1.0
+    - name: "Month 3 Isometric Resistance"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+      resistance_load:
+        legs: 0.80
+      resistance_sets_norm:
+        legs: 1.0
+    - name: "Detraining Month 1"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+    - name: "Detraining Month 2"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+    - name: "Detraining Month 3"
+      weeks: 4.333
+      modality: "rest"
+      aerobic_sessions_per_week: 0.0
+      aerobic_intensity: 0.0
+
+parameters:
+  knee_extensor_strength_2mo_fold:
+    model_params: ["Dynamic(adaptation.ant): legs_Strength_1RM_2mo"]
+    description: "Knee extensor MVC strength fold change after 2 months isometric training (+29.6%, p < 0.05; Abstract)"
+    reported_value: 1.296
+    reported_se: 0.05
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.18, 1.42]
+  knee_extensor_strength_3mo_fold:
+    model_params: ["Dynamic(adaptation.ant): legs_Strength_1RM_3mo"]
+    description: "Knee extensor MVC strength fold change after 3 months isometric training (+40.5%, p < 0.05; Abstract)"
+    reported_value: 1.405
+    reported_se: 0.06
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.26, 1.55]
+  neural_activation_2mo_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_Neural_drive_2mo"]
+    description: "Voluntary neural activation level fold change after 2 months isometric training (+7.3%, p < 0.05; Abstract)"
+    reported_value: 1.073
+    reported_se: 0.025
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.02, 1.13]
+  neural_activation_3mo_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_Neural_drive_3mo"]
+    description: "Voluntary neural activation level fold change after 3 months isometric training (+8.9%, p < 0.05; Abstract)"
+    reported_value: 1.089
+    reported_se: 0.025
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.03, 1.15]
+  patellar_tendon_stiffness_3mo_fold:
+    model_params: ["Dynamic(tendon.ant): M_legs_Tendon_stiffness_3mo"]
+    description: "Patellar tendon-aponeurosis stiffness fold change at 3 months isometric training (+50.9%, p < 0.05; Bohm 2015 Table 2 extraction of Kubo 2010)"
+    reported_value: 1.509
+    reported_se: 0.12
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.27, 1.75]
+
+structural_constraints:
+  - id: tendon_stiffness_lags_strength_and_detrains_by_2mo
+    rule: >-
+      Tendon stiffness must lag behind early strength/neural gains (minimal change through 2 months,
+      significant rise by 3 months of heavy isometric training) and decay back toward baseline within
+      2 months of detraining while neural strength remains relatively preserved.
+    criterion: "M_legs_Tendon_stiffness exposed; delta_3mo > delta_2mo; detraining_2mo returns near baseline"

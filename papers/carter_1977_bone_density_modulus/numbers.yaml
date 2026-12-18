@@ -1,0 +1,47 @@
+paper_id: carter_1977_bone_density_modulus
+title: "The compressive behavior of bone as a two-phase porous structure"
+authors: "Carter DR, Hayes WC"
+year: 1977
+journal: "The Journal of Bone and Joint Surgery. American Volume, 59(7), 954-962"
+doi: "10.2106/00004623-197759070-00021"
+pmid: "561786"
+url: "https://doi.org/10.2106/00004623-197759070-00021"
+human_verified: false
+
+model_discrepancy:
+  status: "open"
+  notes: >-
+    wob_human_physiology does not yet include bone.ant linking apparent bone density (rho_bone / BMD)
+    to elastic modulus (E ~ rho^3), ultimate strength (sigma_ult ~ rho^2), and strain-rate scaling
+    (eps_dot^0.06) as established by Carter & Hayes (1977).
+
+parameters:
+  bone_modulus_density_exponent:
+    model_params: ["bone.ant: Bone_gamma_E_rho"]
+    description: "Power-law exponent linking bone elastic modulus to apparent density (E ~ rho^3.0; Abstract)"
+    reported_value: 3.0
+    reported_se: 0.2
+    unit: "dimensionless"
+    confidence_interval: [2.6, 3.4]
+  bone_strength_density_exponent:
+    model_params: ["bone.ant: Bone_gamma_sig_rho"]
+    description: "Power-law exponent linking bone compressive strength to apparent density (sigma_ult ~ rho^2.0; Abstract)"
+    reported_value: 2.0
+    reported_se: 0.15
+    unit: "dimensionless"
+    confidence_interval: [1.7, 2.3]
+  bone_strain_rate_exponent:
+    model_params: ["bone.ant: Bone_gamma_epsdot"]
+    description: "Viscoelastic strain-rate exponent for bone strength and modulus (eps_dot^0.06; Abstract)"
+    reported_value: 0.06
+    reported_se: 0.015
+    unit: "dimensionless"
+    confidence_interval: [0.03, 0.09]
+
+structural_constraints:
+  - id: bone_modulus_steeper_than_strength_in_density
+    rule: >-
+      Bone elastic modulus must scale approximately as apparent density cubed (~3.0) and steeper
+      than ultimate strength (~2.0), so small reductions in BMD amplify cyclic bone microstrain
+      nonlinearly under fixed mechanical load.
+    criterion: "Bone_gamma_E_rho > Bone_gamma_sig_rho and 2.6 <= Bone_gamma_E_rho <= 3.4"
