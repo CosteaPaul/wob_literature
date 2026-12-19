@@ -1,0 +1,105 @@
+paper_id: vandbakk_2017_women_xc_sit
+title: "Effects of upper-body sprint-interval training on strength and endurance capacities in female cross-country skiers"
+authors: "Vandbakk K, Welde B, Kruken AH, Baumgart J, Ettema G, Karlsen T, Sandbakk Ø"
+year: 2017
+journal: "PLOS ONE, 12(2): e0172706"
+doi: "10.1371/journal.pone.0172706"
+url: "https://doi.org/10.1371/journal.pone.0172706"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Non-randomized two-school comparative trial in N=17 highly-trained junior female
+    cross-country skiers (SIG n=8, CG n=9; 83% and 77% compliance). Both groups
+    maintained high habitual XC ski training (~13.5-13.9 h/wk, Table 1) while adding
+    either 2x/wk upper-body 30-s SIT (SIG) or 1x/wk 45-75 min continuous DP (CG).
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    17 highly-trained junior female cross-country skiers (age 18.1 +/- 0.8 yr, body mass
+    60 +/- 7 kg, height 166 +/- 5 cm, 504 +/- 92 h/yr training; baseline DIA VO2max
+    56.1 +/- 2.9 mL/kg/min in SIG and 53.8 +/- 4.7 mL/kg/min in CG, Table 2).
+    Whole-body XC skiing is modeled with the 'rowing' modality proxy.
+  overrides: {}
+
+training_programs:
+  sig:
+    name: "Vandbakk 2017 SIG (8-wk Normal XC Training + 2x/wk Upper-Body 30-s SIT, Table 1)"
+    phases:
+      - name: "8-wk XC Endurance (11.7 h/wk) + Upper-Body SIT + Strength"
+        weeks: 8.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 100.0
+        aerobic_intensity: 0.76
+        progressive_overload: true
+        resistance_load: {"upper_back": 0.85, "arms": 0.85, "legs": 0.75}
+        resistance_sets_norm: {"upper_back": 0.50, "arms": 0.50, "legs": 0.30}
+  cg:
+    name: "Vandbakk 2017 CG (8-wk Normal XC Training + 1x/wk 45-75 min Continuous DP, Table 1)"
+    phases:
+      - name: "8-wk XC Endurance (12.25 h/wk) + Continuous DP + Strength"
+        weeks: 8.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 105.0
+        aerobic_intensity: 0.73
+        progressive_overload: true
+        resistance_load: {"upper_back": 0.75, "arms": 0.75, "legs": 0.70}
+        resistance_sets_norm: {"upper_back": 0.60, "arms": 0.60, "legs": 0.40}
+
+parameters:
+  sig_dia_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week diagonal stride (DIA) VO2max fold change in SIG (56.1 +/- 2.9 ->
+      59.9 +/- 3.9 mL/kg/min, n=8, Table 2; SE_fold=0.0176 assuming r=0.7).
+    reported_value: 1.0677
+    reported_sd: null
+    n: 8
+    reported_se: 0.0176
+    unit: "fold_change"
+    confidence_interval: [1.0333, 1.1022]
+  cg_dia_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week diagonal stride (DIA) VO2max fold change in CG (53.8 +/- 4.7 ->
+      54.8 +/- 4.4 mL/kg/min, n=9, Table 2; SE_fold=0.0219 assuming r=0.7).
+    reported_value: 1.0186
+    reported_sd: null
+    n: 9
+    reported_se: 0.0219
+    unit: "fold_change"
+    confidence_interval: [0.9757, 1.0615]
+  sig_dp_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week double poling (DP) VO2peak fold change in SIG (49.8 +/- 2.8 ->
+      54.3 +/- 4.5 mL/kg/min, n=8, Table 3; SE_fold=0.0230 assuming r=0.7).
+    reported_value: 1.0904
+    reported_sd: null
+    n: 8
+    reported_se: 0.0230
+    unit: "fold_change"
+    confidence_interval: [1.0454, 1.1353]
+  cg_dp_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week double poling (DP) VO2peak fold change in CG (48.1 +/- 4.9 ->
+      50.8 +/- 4.1 mL/kg/min, n=9, Table 3; SE_fold=0.0247 assuming r=0.7).
+    reported_value: 1.0561
+    reported_sd: null
+    n: 9
+    reported_se: 0.0247
+    unit: "fold_change"
+    confidence_interval: [1.0077, 1.1045]
+
+structural_constraints:
+  - id: vandbakk_2017_sig_exceeds_cg_vo2max
+    rule: >-
+      Adding 2x/wk upper-body sprint-interval training (SIG) elicits a larger
+      VO2max gain in diagonal stride than adding 1x/wk continuous low-to-moderate
+      double poling (CG).
+    criterion: "sig_dia_vo2max_fold > cg_dia_vo2max_fold"

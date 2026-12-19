@@ -1,0 +1,181 @@
+paper_id: borve_2017_xc_skiers_upper_body
+title: "Upper-Body Muscular Endurance Training Improves Performance Following 50 min of Double Poling in Well-Trained Cross-Country Skiers"
+authors: "Børve J, Jevne SN, Rud B, Losnegard T"
+year: 2017
+journal: "Frontiers in Physiology, 8:690"
+doi: "10.3389/fphys.2017.00690"
+url: "https://doi.org/10.3389/fphys.2017.00690"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Counter-balanced controlled 6-week trial in 22 well-trained cross-country skiers
+    (18M, 4F; MET n=11, ET n=11; VO2max running 64 +/- 5 mL/kg/min). Replaced 2 weekly
+    running HIT sessions (or half of each in MET) with upper-body muscular endurance
+    training (4x30 reps @ 42.5->47.5% 1RM). Note: 1RM and 1,000-m DP time changes are
+    reported as mean +/- 90% CI in the paper, converted here to exact 95% CIs.
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    22 well-trained XC skiers (18M, 4F; age 31 +/- 4 yr, mass 77 +/- 9 kg, VO2max
+    running 64 +/- 5 mL/kg/min; MET n=11: 64.1 +/- 5.1, ET n=11: 63.2 +/- 5.2 mL/kg/min,
+    Table 4). Completed Birkebeinerrennet <3h30m (M) or <4h (F).
+  overrides: {}
+
+training_programs:
+  met:
+    name: "Borve 2017 MET (6-wk Endurance + 2x/wk Upper-Body Muscular Endurance)"
+    phases:
+      - name: "MET Wk 1-2 (7.5 h/wk endurance + 2x/wk 4x30 DP @ 42.5% 1RM)"
+        weeks: 2.0
+        modality: "rowing"
+        custom_modality_shares:
+          legs: 0.68
+          lower_back: 0.08
+          upper_back: 0.12
+          arms: 0.12
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 75.0
+        aerobic_intensity: 0.692
+        progressive_overload: true
+        resistance_load:
+          arms: 0.425
+          upper_back: 0.425
+        resistance_sets_norm:
+          arms: 0.55
+          upper_back: 0.55
+      - name: "MET Wk 3-4 (7.5 h/wk endurance + 2x/wk 4x30 DP @ 45.0% 1RM)"
+        weeks: 2.0
+        modality: "rowing"
+        custom_modality_shares:
+          legs: 0.68
+          lower_back: 0.08
+          upper_back: 0.12
+          arms: 0.12
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 75.0
+        aerobic_intensity: 0.692
+        progressive_overload: true
+        resistance_load:
+          arms: 0.450
+          upper_back: 0.450
+        resistance_sets_norm:
+          arms: 0.55
+          upper_back: 0.55
+      - name: "MET Wk 5-6 (7.5 h/wk endurance + 2x/wk 4x30 DP @ 47.5% 1RM)"
+        weeks: 2.0
+        modality: "rowing"
+        custom_modality_shares:
+          legs: 0.68
+          lower_back: 0.08
+          upper_back: 0.12
+          arms: 0.12
+        aerobic_sessions_per_week: 6.0
+        aerobic_duration_min: 75.0
+        aerobic_intensity: 0.692
+        progressive_overload: true
+        resistance_load:
+          arms: 0.475
+          upper_back: 0.475
+        resistance_sets_norm:
+          arms: 0.55
+          upper_back: 0.55
+  et:
+    name: "Borve 2017 ET (6-wk Endurance + 2x/wk Running HIT)"
+    phases:
+      - name: "ET Wk 1-6 (5.8 h/wk endurance + 0.4 h/wk general strength)"
+        weeks: 6.0
+        modality: "rowing"
+        custom_modality_shares:
+          legs: 0.76
+          lower_back: 0.06
+          upper_back: 0.09
+          arms: 0.09
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 69.6
+        aerobic_intensity: 0.706
+        progressive_overload: true
+        resistance_load:
+          legs: 0.75
+          arms: 0.75
+        resistance_sets_norm:
+          legs: 0.25
+          arms: 0.25
+
+parameters:
+  met_vo2max_running_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_MET_VO2max_fold"]
+    description: >-
+      6-week running VO2max fold change in MET (64.1 +/- 5.1 -> 64.7 +/- 5.6 mL/kg/min,
+      n=11, Table 4). 95% CI from paired SD estimate (r=0.7).
+    reported_value: 1.0094
+    reported_sd: null
+    n: 11
+    reported_se: 0.0196
+    unit: "fold_change"
+    confidence_interval: [0.9709, 1.0478]
+  et_vo2max_running_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_ET_VO2max_fold"]
+    description: >-
+      6-week running VO2max fold change in ET (63.2 +/- 5.2 -> 63.9 +/- 5.0 mL/kg/min,
+      n=11, Table 4). 95% CI from paired SD estimate (r=0.7).
+    reported_value: 1.0111
+    reported_sd: null
+    n: 11
+    reported_se: 0.0189
+    unit: "fold_change"
+    confidence_interval: [0.9741, 1.0481]
+  met_1rm_dp_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_MET_arms_Strength_1RM_fold"]
+    description: >-
+      6-week simulated double-poling 1RM fold change in MET (+6 +/- 2% mean +/- 90% CI,
+      n=11, Results p. 5). Converted to 95% CI (floored at +/-0.025).
+    reported_value: 1.0600
+    reported_sd: null
+    n: 11
+    reported_se: 0.0122
+    unit: "fold_change"
+    confidence_interval: [1.0350, 1.0850]
+  et_1rm_dp_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_ET_arms_Strength_1RM_fold"]
+    description: >-
+      6-week simulated double-poling 1RM fold change in ET (+2 +/- 3% mean +/- 90% CI,
+      n=11, Results p. 5). Converted to 95% CI.
+    reported_value: 1.0200
+    reported_sd: null
+    n: 11
+    reported_se: 0.0182
+    unit: "fold_change"
+    confidence_interval: [0.9843, 1.0557]
+  met_dp_1000m_speed_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_MET_arms_AeroCap_fold"]
+    description: >-
+      6-week 1,000-m double-poling speed fold change after 50-min submaximal DP in MET
+      (time -4 +/- 2% mean +/- 90% CI -> speed ~1.0417x, n=11, Results p. 5).
+    reported_value: 1.0417
+    reported_sd: null
+    n: 11
+    reported_se: 0.0122
+    unit: "fold_change"
+    confidence_interval: [1.0167, 1.0667]
+  et_dp_1000m_speed_fold:
+    model_params: ["Dynamic(adaptation.ant): Borve_ET_arms_AeroCap_fold"]
+    description: >-
+      6-week 1,000-m double-poling speed fold change after 50-min submaximal DP in ET
+      (time -1 +/- 2% mean +/- 90% CI -> speed ~1.0101x, n=10, Results p. 5).
+    reported_value: 1.0101
+    reported_sd: null
+    n: 10
+    reported_se: 0.0122
+    unit: "fold_change"
+    confidence_interval: [0.9851, 1.0351]
+
+structural_constraints:
+  - id: borve_2017_upper_body_specificity_preserves_vo2max
+    rule: >-
+      Replacing half of running HIT sets with upper-body muscular endurance training
+      in MET improved upper-body 1RM (+6% vs +2%) and 1,000-m DP performance (-4% vs -1%)
+      while preserving running VO2max (+0.9% vs +1.1%).
+    criterion: "abs(MET_VO2_fold - ET_VO2_fold) < 0.02 and MET_arms_1RM_fold >= ET_arms_1RM_fold"

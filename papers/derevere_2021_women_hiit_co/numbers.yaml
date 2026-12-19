@@ -1,0 +1,113 @@
+paper_id: derevere_2021_women_hiit_co
+title: "Changes in VO2max and cardiac output in response to short-term high-intensity interval training in Caucasian and Hispanic young women: A pilot study"
+authors: "De Revere JL, Clausen RD, Astorino TA"
+year: 2021
+journal: "PLOS ONE, 16(1): e0244850"
+doi: "10.1371/journal.pone.0244850"
+url: "https://doi.org/10.1371/journal.pone.0244850"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Longitudinal between-subjects pilot trial in N=22 inactive, non-obese young women
+    (12 Caucasian, 10 Hispanic) completing 9 supervised HIIT sessions over 3 weeks (99.5%
+    compliance). VO2max was verified via duplicate baseline tests (ramp + 105% PPO
+    supramaximal verification); SV and CO were measured via thoracic impedance (Physioflow).
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    22 healthy inactive (<150 min/wk PA), non-obese women ages 19-35 yr: Caucasian (n=12,
+    age 26.33 +/- 5.65 yr, mass 60.49 +/- 7.40 kg, baseline VO2max 31.07 +/- 3.74 mL/kg/min)
+    and Hispanic (n=10, age 22.60 +/- 2.46 yr, mass 60.56 +/- 8.0 kg, baseline VO2max
+    28.37 +/- 3.83 mL/kg/min; Table 1 & Table 3).
+  overrides: {}
+
+training_programs:
+  hiit_3wk:
+    name: "De Revere 2021 3-wk Low-Volume Cycling HIIT (8-10 x 60 s @ 85% PPO, Table 2)"
+    phases:
+      - name: "Week 1 (3x/wk, 8 x 60 s @ 85% PPO / 75 s @ 10% PPO)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 8.0
+        aerobic_intensity: 0.88
+        progressive_overload: true
+        work_sec: 60.0
+        rest_sec: 75.0
+        reps: 8
+      - name: "Week 2 (3x/wk, 9 x 60 s @ 85% PPO / 75 s @ 10% PPO)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 9.0
+        aerobic_intensity: 0.88
+        progressive_overload: true
+        work_sec: 60.0
+        rest_sec: 75.0
+        reps: 9
+      - name: "Week 3 (3x/wk, 10 x 60 s @ 85% PPO / 75 s @ 10% PPO)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 10.0
+        aerobic_intensity: 0.88
+        progressive_overload: true
+        work_sec: 60.0
+        rest_sec: 75.0
+        reps: 10
+
+parameters:
+  caucasian_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      3-week VO2max fold change in Caucasian women (31.07 +/- 3.74 -> 33.70 +/- 3.74
+      mL/kg/min, ramp+verification avg, n=12, Table 3; SE_fold=0.0269 assuming r=0.7).
+    reported_value: 1.0846
+    reported_sd: null
+    n: 12
+    reported_se: 0.0269
+    unit: "fold_change"
+    confidence_interval: [1.0319, 1.1374]
+  hispanic_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      3-week VO2max fold change in Hispanic women (28.37 +/- 3.83 -> 30.45 +/- 3.64
+      mL/kg/min, ramp+verification avg, n=10, Table 3; SE_fold=0.0323 assuming r=0.7).
+    reported_value: 1.0733
+    reported_sd: null
+    n: 10
+    reported_se: 0.0323
+    unit: "fold_change"
+    confidence_interval: [1.0100, 1.1366]
+  caucasian_sv_fold:
+    model_params: ["Dynamic(adaptation.ant): SV_scale"]
+    description: >-
+      3-week maximal Stroke Volume fold change in Caucasian women (97.77 +/- 11.09 ->
+      109.23 +/- 13.83 mL, n=12, Table 3; SE_fold=0.0295 assuming r=0.7).
+    reported_value: 1.1172
+    reported_sd: null
+    n: 12
+    reported_se: 0.0295
+    unit: "fold_change"
+    confidence_interval: [1.0595, 1.1749]
+  hispanic_sv_fold:
+    model_params: ["Dynamic(adaptation.ant): SV_scale"]
+    description: >-
+      3-week maximal Stroke Volume fold change in Hispanic women (99.73 +/- 11.22 ->
+      100.17 +/- 7.44 mL, n=10, Table 3, n.s.; SE_fold=0.0254 assuming r=0.7).
+    reported_value: 1.0044
+    reported_sd: null
+    n: 10
+    reported_se: 0.0254
+    unit: "fold_change"
+    confidence_interval: [0.9545, 1.0543]
+
+structural_constraints:
+  - id: derevere_2021_3wk_hiit_vo2max_gain
+    rule: >-
+      Nine sessions of low-volume cycling HIIT (8-10 x 60 s @ 85% PPO) over 3 weeks
+      increases VO2max in inactive young women (~+7.3% to +8.5%).
+    criterion: "1.02 <= caucasian_vo2max_fold <= 1.14"

@@ -1,0 +1,87 @@
+paper_id: bruseghini_2020_older_hiit_mict
+title: "High Intensity Interval Training Does Not Have Compensatory Effects on Physical Activity Levels in Older Adults"
+authors: "Bruseghini P, Tam E, Calabria E, Milanese C, Capelli C, Galvani C"
+year: 2020
+journal: "International Journal of Environmental Research and Public Health, 17(3), 1083"
+doi: "10.3390/ijerph17031083"
+pmid: null
+url: "https://doi.org/10.3390/ijerph17031083"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized controlled trial (N=24 healthy, active older men, 65-75 yr; n=12 HIIT,
+    n=12 MICT; 0 dropouts, 100% session adherence across 24 supervised sessions).
+    VO2max measured via incremental cycle ergometer ramp test with verification phase
+    and breath-by-breath gas analysis; pre/post means and SDs reported in Table 2.
+    Paired delta SD not reported; paired SE_fold estimated using r=0.70 pre-post correlation.
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    24 healthy, active older men (65-75 yr): EXP/HIIT (n=12, 69.4 +/- 4.3 yr, 77.8 +/- 10.4 kg,
+    BMI 26.5 +/- 2.8 kg/m2, baseline VO2max 2310 +/- 343 mL/min = 29.9 +/- 4.3 mL/kg/min) and
+    CTRL/MICT (n=12, 69.67 +/- 4.1 yr, 78.3 +/- 8.9 kg, BMI 26.8 +/- 2.9 kg/m2, baseline
+    VO2max 2186 +/- 326 mL/min = 28.3 +/- 6.0 mL/kg/min). Baseline SenseWear monitoring
+    confirmed >90 min/day moderate physical activity (T1 MVPA: 110 +/- 30 min/d EXP,
+    86 +/- 30 min/d CTRL).
+  overrides: {}
+
+training_programs:
+  hiit:
+    name: "Bruseghini 2020 HIIT (8 wk, 3x/wk, 7 x 2 min @ 85-95% VO2max / 2 min @ 40%)"
+    phases:
+      - name: "8-wk Supervised Cycling HIIT (7x2 min @ 85-95% VO2max)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 26.0
+        aerobic_intensity: 0.90
+        work_sec: 120.0
+        rest_sec: 120.0
+        reps: 7
+        progressive_overload: true
+  mict:
+    name: "Bruseghini 2020 MICT (8 wk, 3x/wk, 27 min @ 46-64% VO2max)"
+    phases:
+      - name: "8-wk Supervised Continuous MICT (20-30 min @ 46-64% VO2max)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 27.0
+        aerobic_intensity: 0.55
+        progressive_overload: true
+
+parameters:
+  hiit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Bruseghini2020_HIIT_VO2max_fold"]
+    description: >-
+      8-week absolute VO2max fold change in HIIT (EXP) group (n=12; 2310 +/- 343 ->
+      2485 +/- 384 mL/min, +7.6%, Table 2; relative VO2max 29.9 +/- 4.3 -> 32.7 +/- 6.0
+      mL/kg/min, +9.2%). Paired SE_fold = 0.0355 (r=0.70); 95% CI = 1.0758 +/- 0.0696.
+    reported_value: 1.0758
+    reported_sd: null
+    n: 12
+    reported_se: 0.0355
+    unit: "fold_change"
+    confidence_interval: [1.006, 1.145]
+  mict_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Bruseghini2020_MICT_VO2max_fold"]
+    description: >-
+      8-week absolute VO2max fold change in MICT (CTRL) group (n=12; 2186 +/- 326 ->
+      2352 +/- 338 mL/min, +7.6%, Table 2; relative VO2max 28.3 +/- 6.0 -> 30.8 +/- 6.1
+      mL/kg/min, +8.8%). Paired SE_fold = 0.0340 (r=0.70); 95% CI = 1.0759 +/- 0.0666.
+    reported_value: 1.0759
+    reported_sd: null
+    n: 12
+    reported_se: 0.0340
+    unit: "fold_change"
+    confidence_interval: [1.009, 1.143]
+
+structural_constraints:
+  - id: bruseghini_2020_hiit_and_mict_improve_vo2max
+    rule: >-
+      In healthy active older men (65-75 yr), 8 weeks of either cycling HIIT (7x2 min @
+      85-95% VO2max) or MICT (27 min @ 46-64% VO2max) 3x/wk increases VO2max (+7.6% in both).
+    criterion: "hiit_vo2max_fold > 1.01 and mict_vo2max_fold > 1.01"

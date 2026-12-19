@@ -1,0 +1,68 @@
+paper_id: mcglynn_2022_women_heat_cycling
+title: "Heat Acclimation in Females Does Not Limit Aerobic Exercise Training Outcomes"
+authors: "McGlynn ML, Collins C, Hailes W, Ruby B, Slivka D"
+year: 2022
+journal: "International Journal of Environmental Research and Public Health, 19(9): 5554"
+doi: "10.3390/ijerph19095554"
+url: "https://doi.org/10.3390/ijerph19095554"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Counterbalanced randomized trial in N=22 untrained females (20 C n=12, 33 C n=10;
+    40% RH) completing 3 weeks of cycling (14 RPE-15 sessions + 2 fixed-intensity 50%
+    Wpeak tolerance trials = 16 x 60 min sessions). No significant temperature effect
+    on VO2peak (p=0.440) or Wpeak (p=0.920).
+
+cohort_baseline:
+  category: "untrained"
+  notes: >-
+    22 untrained females (age 24 +/- 4 yr, height 167.2 +/- 7.6 cm, body mass 66.0 +/- 9.8 kg,
+    body fat 25.7 +/- 7.6%) who did not engage in regular aerobic exercise. Baseline
+    VO2peak 40.1 +/- 7.0 (20 C) and 38.8 +/- 6.2 mL/kg/min (33 C); combined 39.5 +/- 6.5
+    mL/kg/min (Table 2).
+  overrides: {}
+
+training_programs:
+  temperate_20c:
+    name: "McGlynn 2022 Cycling (3-wk, 16 x 60-min sessions @ RPE 15 / 50% Wpeak)"
+    phases:
+      - name: "3-wk Cycling (5.33x/wk, 60 min @ RPE 15 hard / ~74% intensity)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.33
+        aerobic_duration_min: 60.0
+        aerobic_intensity: 0.74
+        progressive_overload: true
+
+parameters:
+  temp_20c_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      3-week VO2peak fold change in 20 C temperate group (40.1 +/- 7.0 -> 42.8 +/- 7.0
+      mL/kg/min, n=12, Table 2; SE_fold=0.0390 assuming r=0.7).
+    reported_value: 1.0673
+    reported_sd: null
+    n: 12
+    reported_se: 0.0390
+    unit: "fold_change"
+    confidence_interval: [0.9908, 1.1438]
+  combined_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      3-week VO2peak fold change pooled across 20 C and 33 C (39.5 +/- 6.5 -> 41.5 +/- 6.2
+      mL/kg/min, n=22, Table 2; SE_fold=0.0266 assuming r=0.7).
+    reported_value: 1.0506
+    reported_sd: null
+    n: 22
+    reported_se: 0.0266
+    unit: "fold_change"
+    confidence_interval: [0.9985, 1.1028]
+
+structural_constraints:
+  - id: mcglynn_2022_3wk_cycling_vo2peak_gain
+    rule: >-
+      Three weeks of 60-min cycling (16 sessions) in untrained females increases
+      VO2peak (39.5 -> 41.5 mL/kg/min, +5.1% pooled, +6.7% at 20 C).
+    criterion: "1.01 <= temp_20c_vo2peak_fold <= 1.15"

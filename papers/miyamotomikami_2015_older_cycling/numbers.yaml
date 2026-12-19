@@ -1,0 +1,61 @@
+paper_id: miyamotomikami_2015_older_cycling
+title: "Endurance Training-Induced Increase in Circulating Irisin Levels Is Associated with Reduction of Abdominal Visceral Fat in Middle-Aged and Older Adults"
+authors: "Miyamoto-Mikami E, Sato K, Kurihara T, Hasegawa N, Fujie S, Fujita S, Sanada K, Hamaoka T, Tabata I, Iemitsu M"
+year: 2015
+journal: "PLoS ONE, 10(3): e0120354"
+doi: "10.1371/journal.pone.0120354"
+pmid: null
+url: "https://doi.org/10.1371/journal.pone.0120354"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Controlled trial in healthy young (n=25) and middle-aged/older adults (n=28: 14 training,
+    14 control; age 67 +/- 8 yr overall, 65 +/- 8 yr in training group). Supervised 8-week
+    cycling intervention (3 d/wk, 45 min @ 60-70% VO2peak plus 5 min warm-up/cool-down @ 40%).
+    VO2peak measured via incremental cycle ergometer test with breath-by-breath gas analysis;
+    Table 2 reports Pre, Post, and exact paired Delta mean +/- SD (5.0 +/- 2.7 mL/kg/min).
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    Middle-aged/older training group (n=14: 6 men, 8 women; age 65 +/- 8 yr; height 160.1 +/- 9.1 cm;
+    weight 60.9 +/- 12.0 kg; BMI 23.7 +/- 3.9 kg/m2; baseline VO2peak 24.8 +/- 5.1 mL/kg/min).
+    Described as sedentary or moderately active subjects who did not participate in vigorous
+    sports activities (mean 6832.8 +/- 2431.9 steps/day across the older cohort).
+  overrides: {}
+
+training_program:
+  name: "Miyamoto-Mikami 2015 Cycling (8 wk, 3x/wk, 45 min @ 60-70% VO2peak)"
+  phases:
+    - name: "8-wk Supervised Cycling Endurance (45 min @ 60-70% VO2peak + 5m WU/CD @ 40%)"
+      weeks: 8.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 45.0
+      aerobic_intensity: 0.65
+      progressive_overload: true
+
+parameters:
+  older_cycling_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): MiyamotoMikami2015_VO2peak_fold"]
+    description: >-
+      8-week VO2peak fold change in middle-aged/older cycling training group (n=14;
+      24.8 +/- 5.1 -> 29.8 +/- 6.0 mL/kg/min; reported paired Delta = +5.0 +/- 2.7 mL/kg/min,
+      Table 2). Using the directly reported paired Delta SD = 2.7: SE_fold = 2.7 /
+      (sqrt(14) * 24.8) = 0.0291; honest 95% CI = 1.2016 +/- 0.0570.
+    reported_value: 1.2016
+    reported_sd: null
+    n: 14
+    reported_se: 0.0291
+    unit: "fold_change"
+    confidence_interval: [1.145, 1.259]
+
+structural_constraints:
+  - id: miyamotomikami_2015_older_cycling_improves_vo2peak
+    rule: >-
+      In sedentary/non-vigorous-exercise middle-aged/older adults (65 +/- 8 yr), 8 weeks
+      of supervised cycling at 60-70% VO2peak for 45 min, 3x/wk significantly increases
+      VO2peak (+20.2% from 24.8 to 29.8 mL/kg/min).
+    criterion: "older_cycling_vo2peak_fold > 1.05"

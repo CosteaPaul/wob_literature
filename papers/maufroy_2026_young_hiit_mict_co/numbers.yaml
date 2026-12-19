@@ -1,0 +1,111 @@
+paper_id: maufroy_2026_young_hiit_mict_co
+title: "Vascular remodeling enhances high-flow muscle oxygen delivery following aerobic exercise training"
+authors: "Maufroy E, Rigaut C, Maufroy C, Baeyens N, Deboeck G"
+year: 2026
+journal: "Frontiers in Physiology, 17:1840439"
+doi: "10.3389/fphys.2026.1840439"
+pmid: null
+url: "https://doi.org/10.3389/fphys.2026.1840439"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    Prospective RCT (NCT07237854) in 25 young healthy sedentary adults (15F/10M, median age 21 yr;
+    MICT n=13, HIIT n=12), with Qmax subgroup (n=15: MICT n=8, HIIT n=7) and vastus lateralis
+    3D-cleared biopsy subgroup (n=10: MICT n=5, HIIT n=5). Workload adjusted every 5 sessions to
+    maintain individualized HR zones; both protocols matched for hemodynamic load (duration * target HR).
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    WHO sedentary (<150 min/wk moderate or <75 min/wk vigorous PA), BMI < 30, age 18-40 yr.
+    MICT (n=13): 9F/4M, age 21 (20-25) yr, mass 70 +/- 10 kg, baseline VO2max 37 +/- 7 mL/kg/min
+    (2.61 +/- 0.64 L/min). HIIT (n=12): 6F/6M, age 22 (20-27) yr, mass 70 +/- 11 kg, baseline
+    VO2max 38 +/- 6 mL/kg/min (2.56 +/- 0.45 L/min).
+  overrides: {}
+
+training_programs:
+  mict:
+    name: "Maufroy 2026 MICT (8 wk, 3x/wk, 34 min @ 65% HRmax)"
+    phases:
+      - name: "MICT 8-week cycling (3-min warm-up @50% HRmax + 34 min @65% HRmax)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 34.0
+        aerobic_intensity: 0.52
+        progressive_overload: true
+  hiit:
+    name: "Maufroy 2026 HIIT (8 wk, 3x/wk, 7x2-min @ 90% HRmax / 2-min @ 65% HRmax)"
+    phases:
+      - name: "HIIT 8-week cycling (3-min warm-up @50% HRmax + 7x2-min @90% HRmax / 2-min @65% HRmax)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 28.0
+        aerobic_intensity: 0.85
+        work_sec: 120.0
+        rest_sec: 120.0
+        reps: 7
+        progressive_overload: true
+
+parameters:
+  mict_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Maufroy_MICT_VO2max_fold"]
+    description: >-
+      8-wk MICT VO2max fold change (n=13, 37 +/- 7 -> 41 +/- 9 mL/kg/min, delta +4 +/- 2 mL/kg/min,
+      P=0.003; L/min 2.61 +/- 0.64 -> 2.92 +/- 0.75). Using paired delta SD=2 on pre=37:
+      SE_fold = 2/(sqrt(13)*37) = 0.0150, 95% CI = 1.108 +/- 0.029 = [1.079, 1.138].
+    reported_value: 1.108
+    reported_se: 0.015
+    n: 13
+    unit: "fold_change"
+    confidence_interval: [1.079, 1.138]
+  hiit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Maufroy_HIIT_VO2max_fold"]
+    description: >-
+      8-wk HIIT VO2max fold change (n=12, 38 +/- 6 -> 46 +/- 9 mL/kg/min, delta +8 +/- 5 mL/kg/min,
+      P<0.001; L/min 2.56 +/- 0.45 -> 3.18 +/- 0.75). Using paired delta SD=5 on pre=38:
+      SE_fold = 5/(sqrt(12)*38) = 0.0380, 95% CI = 1.211 +/- 0.074 = [1.136, 1.285].
+    reported_value: 1.211
+    reported_se: 0.038
+    n: 12
+    unit: "fold_change"
+    confidence_interval: [1.136, 1.285]
+  hiit_minus_mict_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Maufroy_HIIT_minus_MICT_VO2max_fold"]
+    description: >-
+      Between-group contrast in 8-wk VO2max fold change (HIIT minus MICT, P=0.024).
+      Diff = +0.102, SE_diff = sqrt(0.0380^2 + 0.0150^2) = 0.0409, 95% CI = [0.022, 0.183].
+    reported_value: 0.102
+    reported_se: 0.041
+    n: 25
+    unit: "fold_diff"
+    confidence_interval: [0.022, 0.183]
+  mict_qmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Maufroy_MICT_Qmax_fold"]
+    description: >-
+      8-wk MICT maximal cardiac output fold change (n=8, 16 +/- 3 -> 19 +/- 4 L/min, +13 +/- 7%,
+      P=0.002). SE_fold = 0.07/sqrt(8) = 0.0247, 95% CI = 1.130 +/- 0.048 = [1.082, 1.178].
+    reported_value: 1.130
+    reported_se: 0.025
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [1.082, 1.178]
+  hiit_qmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Maufroy_HIIT_Qmax_fold"]
+    description: >-
+      8-wk HIIT maximal cardiac output fold change (n=7, 18 +/- 3 -> 21 +/- 2 L/min, +15 +/- 9%,
+      P=0.001). SE_fold = 0.09/sqrt(7) = 0.0340, 95% CI = 1.150 +/- 0.067 = [1.083, 1.217].
+    reported_value: 1.150
+    reported_se: 0.034
+    n: 7
+    unit: "fold_change"
+    confidence_interval: [1.083, 1.217]
+
+structural_constraints:
+  - id: maufroy_2026_hiit_exceeds_mict_vo2max
+    rule: >-
+      Under matched hemodynamic load in young sedentary adults over 8 weeks, HIIT produces a
+      greater VO2max gain than MICT (P=0.024) while both elevate maximal cardiac output (Qmax).
+    criterion: "hiit_vo2max_fold > mict_vo2max_fold and mict_qmax_fold > 1.05 and hiit_qmax_fold > 1.05"

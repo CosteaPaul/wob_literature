@@ -1,0 +1,68 @@
+paper_id: donald_2026_older_26wk_aerobic
+title: "Sex differences in cerebrovascular function across an aerobic exercise intervention in older adults using MRI: Results from the Brain in Motion study"
+authors: "Donald AMH, Williams RJ, Beaudin AE, Mazerolle EL, Callahan BL, Pike GB, Poulin MJ"
+year: 2026
+journal: "Physiological Reports, 14: e70880"
+doi: "10.14814/phy2.70880"
+pmid: null
+url: "https://doi.org/10.14814/phy2.70880"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Quasi-experimental 6-month (26-week) aerobic walking/running intervention (MRI sub-study
+    of Brain in Motion, n=27 overall, n=26 with pre/post VO2peak). Prescribed >=3x/wk
+    progressing from 20 to 40 min at 60-70% HRR; actual completed attendance averaged
+    64.2 sessions over 26 wk (2.47 sessions/wk, Table 1). VO2peak measured via modified
+    Bruce treadmill test; Table 2 reports exact paired mean difference and 95% CI.
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    27 healthy, sedentary older adults (57.5-85.3 yr, mean 67.1 +/- 7.6 yr; 12 females,
+    15 males; BMI 25.7 +/- 3.2 kg/m2; baseline VO2peak 26.5 +/- 5.5 mL/kg/min, n=26).
+    Sedentary inclusion criteria: <=30 min moderate exercise <=4 d/wk and <=20 min
+    intense exercise <=2 d/wk.
+  overrides: {}
+
+training_program:
+  name: "Donald 2026 Brain in Motion (26 wk, ~2.47x/wk, 20->40 min walking/running @ 60-70% HRR)"
+  phases:
+    - name: "Phase 1 (wk 1-13, progressive ramp 20->30 min @ ~60% HRR)"
+      weeks: 13.0
+      modality: "running"
+      aerobic_sessions_per_week: 2.47
+      aerobic_duration_min: 25.0
+      aerobic_intensity: 0.60
+      progressive_overload: true
+    - name: "Phase 2 (wk 14-26, 30->40 min @ 60-70% HRR)"
+      weeks: 13.0
+      modality: "running"
+      aerobic_sessions_per_week: 2.47
+      aerobic_duration_min: 35.0
+      aerobic_intensity: 0.68
+      progressive_overload: true
+
+parameters:
+  older_26wk_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Donald2026_VO2peak_fold"]
+    description: >-
+      26-week VO2peak fold change in sedentary older adults (n=26; 26.5 +/- 5.5 ->
+      28.5 +/- 6.1 mL/kg/min, Table 2; mean paired difference = +1.99 mL/kg/min,
+      reported 95% CI [1.17, 2.80]). Derived paired SE_fold = (2.80 - 1.17) /
+      (2 * 1.96 * 26.5) = 0.0157; honest 95% CI = 1.0755 +/- 0.0308.
+    reported_value: 1.0755
+    reported_sd: null
+    n: 26
+    reported_se: 0.0157
+    unit: "fold_change"
+    confidence_interval: [1.045, 1.106]
+
+structural_constraints:
+  - id: donald_2026_26wk_aerobic_improves_vo2peak
+    rule: >-
+      In sedentary older adults (57.5-85.3 yr), 26 weeks of progressive walking/running
+      (2.47 sessions/wk actual mean, 20->40 min @ 60-70% HRR) significantly improves
+      VO2peak (+7.5%, p = 3.61e-5).
+    criterion: "older_26wk_vo2peak_fold > 1.02"

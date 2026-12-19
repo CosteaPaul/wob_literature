@@ -1,0 +1,64 @@
+paper_id: doering_2022_unilateral_immobilization
+title: "The muscle proteome reflects changes in mitochondrial function, cellular stress and proteolysis after 14 days of unilateral lower limb immobilization in active young men"
+authors: "Doering TM, Thompson JLM, Budiono BP, MacKenzie-Shalders KL, Zaw T, Ashton KJ, Coffey VG"
+year: 2022
+journal: "PLOS ONE, 17(9): e0273925"
+doi: "10.1371/journal.pone.0273925"
+pmid: "36048820"
+url: "https://doi.org/10.1371/journal.pone.0273925"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    14-day unilateral knee-brace immobilization (60 deg flexion, non-weight-bearing on crutches)
+    in 18 active young men (25.4 +/- 5.5 yr, 81.2 +/- 11.6 kg) following 4 weeks of standardized
+    training and 21 days of controlled diet (1.47 g/kg/day protein, energy balance).
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    18 healthy active young men (25.4 +/- 5.5 yr, 179.4 +/- 5.2 cm, 81.2 +/- 11.6 kg, baseline
+    VO2peak 3448.8 +/- 684.4 mL/min = 42.5 mL/kg/min, PPO 242.2 +/- 49.8 W).
+  overrides: {}
+
+protocol:
+  immobilization_days: 14.0
+
+parameters:
+  quad_csa_14d_fold:
+    model_params: ["Dynamic(main.ant): M_legs_CSA_scale_14d_unloading"]
+    description: >-
+      14-day immobilized quadriceps femoris MRI CSA fold change (n=18, -8.51 +/- 4.24%, P<0.0001).
+      SE_fold = 0.0424/sqrt(18) = 0.0100; 95% CI = 0.915 +/- max(0.025, 1.96*0.0100) = [0.890, 0.940].
+    reported_value: 0.915
+    reported_se: 0.010
+    n: 18
+    unit: "fold_change"
+    confidence_interval: [0.890, 0.940]
+  vastus_csa_14d_fold:
+    model_params: ["Dynamic(main.ant): M_legs_CSA_scale_14d_unloading"]
+    description: >-
+      14-day immobilized vastus group MRI CSA fold change (n=18, -9.56 +/- 4.60%, P<0.0001).
+      SE_fold = 0.0460/sqrt(18) = 0.0108; 95% CI = 0.904 +/- max(0.025, 1.96*0.0108) = [0.879, 0.929].
+    reported_value: 0.904
+    reported_se: 0.011
+    n: 18
+    unit: "fold_change"
+    confidence_interval: [0.879, 0.929]
+  vo2peak_14d_fold:
+    model_params: ["Dynamic(main.ant): acute_VO2max_14d_unloading_fold"]
+    description: >-
+      14-day cycling VO2peak fold change after unilateral limb immobilization (n=18, -2.88 +/- 5.19%,
+      P=0.044). SE_fold = 0.0519/sqrt(18) = 0.0122; 95% CI = 0.971 +/- 0.025 = [0.946, 0.996].
+    reported_value: 0.971
+    reported_se: 0.012
+    n: 18
+    unit: "fold_change"
+    confidence_interval: [0.946, 0.996]
+
+structural_constraints:
+  - id: doering_2022_unilateral_atrophy_exceeds_vo2peak_loss
+    rule: >-
+      After 14 days of unilateral lower-limb immobilization, localized quadriceps CSA atrophy
+      (~8.5-9.6%) is substantially larger than whole-body cycling VO2peak loss (~2.9%).
+    criterion: "quad_csa_14d_fold < 0.95 and vo2peak_14d_fold < 1.00 and quad_csa_14d_fold < vo2peak_14d_fold"

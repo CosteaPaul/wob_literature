@@ -1,0 +1,62 @@
+paper_id: wickham_2022_postmenop_hiit
+title: "High-Intensity Exercise Training Improves Basal Platelet Prostacyclin Sensitivity and Potentiates the Response to Dual Anti-Platelet Therapy in Postmenopausal Women"
+authors: "Wickham KA, Nørregaard LB, Lundberg Slingsby MH, Cheung SS, Hellsten Y"
+year: 2022
+journal: "Biomolecules, 12(10), 1501"
+doi: "10.3390/biom12101501"
+pmid: null
+url: "https://doi.org/10.3390/biom12101501"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Single-arm pre-post high-intensity exercise intervention in 13 healthy, sedentary
+    postmenopausal women (16 recruited, 3 dropouts; 23 +/- 2 sessions completed over 8 wk).
+    VO2max measured via incremental cycle ergometer test (50 W + 25 W/min) with 110% Wmax
+    verification phase; Table 2 reports pre/post means and SDs (p=0.15 absolute, p=0.14
+    relative). Paired delta SD not reported; paired SE_fold estimated via r=0.70.
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    13 healthy, sedentary (>2 yr no regular physical activity) postmenopausal women
+    (age 61 +/- 5 yr, 10 +/- 6 yr post-menopause, height 166 +/- 5 cm, body mass
+    72.2 +/- 9.0 kg, BMI 26.0 +/- 2.0 kg/m2, baseline VO2max 1895 +/- 295 mL/min =
+    26.6 +/- 5.0 mL/kg/min, Table 1 & Table 2).
+  overrides: {}
+
+training_program:
+  name: "Wickham 2022 Mixed High-Intensity Training (8 wk, 23 sessions, floorball + spinning)"
+  phases:
+    - name: "8-wk High-Intensity Floorball + Spinning (23 +/- 2 sessions, ~54 min, >75% HRmax)"
+      weeks: 8.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 2.875
+      aerobic_duration_min: 54.0
+      aerobic_intensity: 0.78
+      progressive_overload: true
+
+parameters:
+  postmenop_hiit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Wickham2022_VO2max_fold"]
+    description: >-
+      8-week absolute VO2max fold change in sedentary postmenopausal women (n=13;
+      1895 +/- 295 -> 1956 +/- 298 mL/min, p=0.15, Table 2; relative VO2max
+      26.6 +/- 5.0 -> 27.4 +/- 4.8 mL/kg/min, p=0.14; body mass unchanged 72.2 -> 72.2 kg).
+      Paired SE_fold = 0.0336 (r=0.70); honest 95% CI = 1.0322 +/- 0.0659.
+    reported_value: 1.0322
+    reported_sd: null
+    n: 13
+    reported_se: 0.0336
+    unit: "fold_change"
+    confidence_interval: [0.966, 1.098]
+
+structural_constraints:
+  - id: wickham_2022_postmenop_modest_vo2max_response
+    rule: >-
+      In sedentary postmenopausal women (~10 yr post-menopause, 61 +/- 5 yr), 8 weeks of
+      high-intensity floorball + spinning (~2.9x/wk, 54 min, >75% HRmax) elicits only a
+      modest/non-significant VO2max change (+3.2% absolute, p=0.15), highlighting blunted
+      cardiorespiratory adaptation in late postmenopausal women.
+    criterion: "postmenop_hiit_vo2max_fold >= 0.966 and postmenop_hiit_vo2max_fold <= 1.15"

@@ -1,0 +1,163 @@
+paper_id: cardinale_2019_hyperoxic_hiit_cyclists
+title: "Influence of Hyperoxic-Supplemented High-Intensity Interval Training on Hemotological and Muscle Mitochondrial Adaptations in Trained Cyclists"
+authors: "Cardinale DA, Larsen FJ, Lännerström J, Manselin T, Södergård O, Mijwel S, Lindholm P, Ekblom B, Boushel R"
+year: 2019
+journal: "Frontiers in Physiology, 10:730"
+doi: "10.3389/fphys.2019.00730"
+url: "https://doi.org/10.3389/fphys.2019.00730"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Double-blind randomized controlled 6-week trial in 23 trained cyclists (NORM n=11,
+    HYPER n=12). Hematology subgroup n=6/group. Polarized & periodized (2:1 hard:easy)
+    cycling protocol. Hyperoxia (FIO2 0.30) is not explicitly modeled in adaptation.ant;
+    HYPER is modeled with the observed +3.3% higher relative HIIT work rate.
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    23 trained cyclists (19M, 4F; age 35.3 +/- 6.4 yr, mass 75.2 +/- 9.6 kg, VO2max
+    4.5 +/- 0.7 L/min = ~60.3 mL/kg/min; NORM n=11: 60.3 +/- 5.1 mL/kg/min, HYPER n=12:
+    60.4 +/- 5.3 mL/kg/min, Table 1). Accustomed to 10-15 h/wk training.
+  overrides: {}
+
+training_programs:
+  norm:
+    name: "Cardinale 2019 NORM (6-wk 2:1 Periodized Polarized Cycling, FIO2 0.21)"
+    phases:
+      - name: "Wk 1-2 Hard (3x HIIT 3x8m + LOW1 2h + LOW2 4h)"
+        weeks: 2.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 104.4
+        aerobic_intensity: 0.750
+        progressive_overload: true
+      - name: "Wk 3 Easy (2x HIIT 4x4m + LOW2 4h)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 110.7
+        aerobic_intensity: 0.745
+        progressive_overload: true
+      - name: "Wk 4-5 Hard (3x HIIT 3-4x8m + LOW1 2h + LOW2 4h)"
+        weeks: 2.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 106.0
+        aerobic_intensity: 0.755
+        progressive_overload: true
+      - name: "Wk 6 Taper (1x HIIT 4x4m + LOW1 2h + LOW2 4h)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 135.3
+        aerobic_intensity: 0.725
+        progressive_overload: true
+  hyper:
+    name: "Cardinale 2019 HYPER (6-wk 2:1 Periodized Polarized Cycling, FIO2 0.30 HIIT)"
+    phases:
+      - name: "Wk 1-2 Hard (3x HIIT +3.3% intensity + LOW1 2h + LOW2 4h)"
+        weeks: 2.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 104.4
+        aerobic_intensity: 0.760
+        progressive_overload: true
+      - name: "Wk 3 Easy (2x HIIT +3.3% intensity + LOW2 4h)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 110.7
+        aerobic_intensity: 0.755
+        progressive_overload: true
+      - name: "Wk 4-5 Hard (3x HIIT +3.3% intensity + LOW1 2h + LOW2 4h)"
+        weeks: 2.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 106.0
+        aerobic_intensity: 0.765
+        progressive_overload: true
+      - name: "Wk 6 Taper (1x HIIT +3.3% intensity + LOW1 2h + LOW2 4h)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 135.3
+        aerobic_intensity: 0.730
+        progressive_overload: true
+
+parameters:
+  norm_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_NORM_VO2max_fold"]
+    description: >-
+      6-week VO2max fold change in NORM (4.7 +/- 0.7 -> 4.6 +/- 0.7 L/min, 0.0 +/- 3.7%,
+      n=11, Results p. 8). 95% CI floored at +/-0.025.
+    reported_value: 1.0000
+    reported_sd: 0.0370
+    n: 11
+    reported_se: 0.0112
+    unit: "fold_change"
+    confidence_interval: [0.9750, 1.0250]
+  hyper_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_HYPER_VO2max_fold"]
+    description: >-
+      6-week VO2max fold change in HYPER (4.4 +/- 0.7 -> 4.5 +/- 0.8 L/min, +1.1 +/- 3.8%,
+      n=12, Results p. 8). 95% CI floored at +/-0.025.
+    reported_value: 1.0110
+    reported_sd: 0.0380
+    n: 12
+    reported_se: 0.0110
+    unit: "fold_change"
+    confidence_interval: [0.9860, 1.0360]
+  norm_tt20_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_NORM_Maintained_Power_fold"]
+    description: >-
+      6-week 20-min self-paced cycling mean power fold change in NORM (+1.6 +/- 4.3%
+      absolute W, n=11, Results p. 9). 95% CI = 1.016 +/- 1.96*0.0130.
+    reported_value: 1.0160
+    reported_sd: 0.0430
+    n: 11
+    reported_se: 0.0130
+    unit: "fold_change"
+    confidence_interval: [0.9906, 1.0414]
+  hyper_tt20_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_HYPER_Maintained_Power_fold"]
+    description: >-
+      6-week 20-min self-paced cycling mean power fold change in HYPER (+5.6 +/- 4.2%
+      absolute W, n=12, Results p. 9). 95% CI floored at +/-0.025.
+    reported_value: 1.0560
+    reported_sd: 0.0420
+    n: 12
+    reported_se: 0.0121
+    unit: "fold_change"
+    confidence_interval: [1.0310, 1.0810]
+  norm_cs_activity_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_NORM_legs_Vv_mito_fold"]
+    description: >-
+      6-week vastus lateralis citrate synthase (CS) activity fold change in NORM
+      (238.7 +/- 53.2 -> 239.3 +/- 39.5 nM/min/mg, n=11, Results p. 8).
+    reported_value: 1.0025
+    reported_sd: null
+    n: 11
+    reported_se: 0.0481
+    unit: "fold_change"
+    confidence_interval: [0.9083, 1.0967]
+  hyper_cs_activity_fold:
+    model_params: ["Dynamic(adaptation.ant): Cardinale_HYPER_legs_Vv_mito_fold"]
+    description: >-
+      6-week vastus lateralis citrate synthase (CS) activity fold change in HYPER
+      (239.4 +/- 37.3 -> 221.9 +/- 48.6 nM/min/mg, n=12, Results p. 8).
+    reported_value: 0.9269
+    reported_sd: null
+    n: 12
+    reported_se: 0.0420
+    unit: "fold_change"
+    confidence_interval: [0.8445, 1.0093]
+
+structural_constraints:
+  - id: cardinale_2019_vo2max_unchanged_in_trained_cyclists
+    rule: >-
+      In already trained cyclists (VO2max ~60 mL/kg/min), 6 weeks of polarized HIIT
+      maintained VO2max without significant change in both NORM (0.0%) and HYPER (+1.1%).
+    criterion: "abs(NORM_VO2_fold - 1.0) < 0.03 and abs(HYPER_VO2_fold - 1.0) < 0.03"

@@ -1,0 +1,105 @@
+paper_id: piperi_2026_women_rst_env
+title: "Comparing the effects of a 7-week repeated sprint training in hypoxia vs. heat in males and females"
+authors: "Piperi A, Warnier G, Schmit L, Francaux M, Deldicque L"
+year: 2026
+journal: "Frontiers in Sports and Active Living, 8: 1833950"
+doi: "10.3389/fspor.2026.1833950"
+url: "https://doi.org/10.3389/fspor.2026.1833950"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Comparative analysis of two RCTs (HYPOXIA and HEAT) in recreationally active
+    males and females (females: NOR n=8, HYP n=10, CON n=13, HEAT n=14). Supervised
+    cycle ergometer RST 2x/wk for 7 weeks. Note: Table 2 reports means +/- SEM
+    (converted to SD = SEM * sqrt(n) for CI calculation). No significant difference
+    in delta VO2peak between CON, HYP, and HEAT (p=0.121).
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    45 recreationally active females (>=3 h/wk PA for >=6 months; age ~24.4-25.8 yr;
+    habitual training volume 5.6 +/- 0.5 h/wk CON, 8.7 +/- 1.3 h/wk HYP, 6.2 +/- 0.8 h/wk
+    HEAT; baseline VO2peak 38-42 mL/kg/min, Table 1 & Table 2). Participants maintained
+    their habitual training outside the 2x/wk supervised RST sessions.
+  overrides: {}
+
+training_programs:
+  rst_control:
+    name: "Piperi 2026 7-wk Repeated Sprint Training (2x/wk Cycling RST)"
+    phases:
+      - name: "Wk 1-6: 2x/wk Cycling RST (3 sets x 5 x 10-s all-out / 20-s recovery)"
+        weeks: 6.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.0
+        aerobic_duration_min: 2.5
+        aerobic_intensity: 0.98
+        progressive_overload: true
+        work_sec: 10.0
+        rest_sec: 20.0
+        reps: 15
+      - name: "Wk 7: Taper 2x/wk Cycling RST (2 sets x 5 x 10-s all-out / 20-s recovery)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.0
+        aerobic_duration_min: 1.67
+        aerobic_intensity: 0.96
+        progressive_overload: true
+        work_sec: 10.0
+        rest_sec: 20.0
+        reps: 10
+
+parameters:
+  nor_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      7-week VO2peak fold change in Females-NOR (38 +/- 2 -> 40 +/- 2 mL/kg/min,
+      mean +/- SEM, n=8 -> SD=5.66, Table 2; SE_fold=0.0408 assuming r=0.7).
+    reported_value: 1.0526
+    reported_sd: null
+    n: 8
+    reported_se: 0.0408
+    unit: "fold_change"
+    confidence_interval: [0.9727, 1.1325]
+  con_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      7-week VO2peak fold change in Females-CON (42 +/- 2 -> 44 +/- 2 mL/kg/min,
+      mean +/- SEM, n=13 -> SD=7.21, Table 2; SE_fold=0.0369 assuming r=0.7).
+    reported_value: 1.0476
+    reported_sd: null
+    n: 13
+    reported_se: 0.0369
+    unit: "fold_change"
+    confidence_interval: [0.9753, 1.1199]
+  hyp_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      7-week VO2peak fold change in Females-HYP (39 +/- 2 -> 43 +/- 2 mL/kg/min,
+      mean +/- SEM, n=10 -> SD=6.32, Table 2; SE_fold=0.0397 assuming r=0.7).
+    reported_value: 1.1026
+    reported_sd: null
+    n: 10
+    reported_se: 0.0397
+    unit: "fold_change"
+    confidence_interval: [1.0247, 1.1804]
+  heat_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      7-week VO2peak fold change in Females-HEAT (41 +/- 2 -> 45 +/- 2 mL/kg/min,
+      mean +/- SEM, n=14 -> SD=7.48, Table 2; SE_fold=0.0378 assuming r=0.7).
+    reported_value: 1.0976
+    reported_sd: null
+    n: 14
+    reported_se: 0.0378
+    unit: "fold_change"
+    confidence_interval: [1.0235, 1.1716]
+
+structural_constraints:
+  - id: piperi_2026_rst_modest_vo2peak_gain
+    rule: >-
+      Seven weeks of 2x/wk repeated sprint training (10-15 x 10-s all-out) in
+      recreationally active females yields modest VO2peak gains (+4.8% to +5.3%
+      in normoxic temperate controls).
+    criterion: "1.00 <= con_vo2peak_fold <= 1.12"

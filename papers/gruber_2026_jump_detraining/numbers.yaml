@@ -1,0 +1,105 @@
+paper_id: gruber_2026_jump_detraining
+title: "Effects of jump training on power, strength, balance and aerobic performance in non-exercising young adults"
+authors: "Gruber M, Howaldt J, Schwenk M, Assländer L, Moreno-Villanueva M, Bieleke M, Schüler J, Ruggiero L, Barzyk P"
+year: 2026
+journal: "Frontiers in Sports and Active Living, 8:1746624"
+doi: "10.3389/fspor.2026.1746624"
+pmid: null
+url: "https://doi.org/10.3389/fspor.2026.1746624"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    8-week high-intensity jump training (3x/wk x 15 min, peak HR 92 +/- 5% HRmax, 92 +/- 17%
+    adherence) followed by 63-day (9-week) detraining follow-up in non-exercising young adults
+    (training n=35, CPET n=33; control n=30, CPET n=27). Modeled with cycling lower-body
+    proxy + leg resistance load for plyometric jumps.
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    Non-exercising young adults (65 completed Post+0: 34F, age 23 +/- 3 yr, mass 71 +/- 12 kg,
+    BMI 23.7 +/- 3.1). Training group (n=35, 18F): baseline VO2peak 33.4 +/- 6.8 mL/kg/min,
+    CMJ peak power 39.0 +/- 7.1 W/kg, isometric leg press MVC 1771 +/- 425 N.
+  overrides: {}
+
+training_programs:
+  jump_8wk:
+    name: "Gruber 2026 Jump Training (8 wk, 3x/wk, 15 min high-intensity CMJ/hops)"
+    phases:
+      - name: "8-week high-intensity jump training (3x/wk, 15 min, 92% HRmax peak)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 15.0
+        aerobic_intensity: 0.85
+        resistance_load:
+          legs: 0.70
+        resistance_sets_norm:
+          legs: 0.50
+        progressive_overload: true
+  jump_and_detrain:
+    name: "Gruber 2026 Jump Training (8 wk) + Detraining (9 wk / 63 d)"
+    phases:
+      - name: "8-week high-intensity jump training (3x/wk, 15 min, 92% HRmax peak)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 15.0
+        aerobic_intensity: 0.85
+        resistance_load:
+          legs: 0.70
+        resistance_sets_norm:
+          legs: 0.50
+        progressive_overload: true
+      - name: "63-day post-intervention detraining"
+        weeks: 9.0
+        modality: "rest"
+        aerobic_sessions_per_week: 0.0
+        aerobic_duration_min: 0.0
+        aerobic_intensity: 0.0
+        progressive_overload: false
+
+parameters:
+  post0_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gruber_Post0_VO2peak_fold"]
+    description: >-
+      Post+0 (8-wk) VO2peak fold change in jump training group (n=33, 33.4 +/- 6.8 ->
+      35.3 +/- 7.1 mL/kg/min, Table 1; time x group P=0.403).
+      SE_fold = sqrt(6.8^2 + 7.1^2 - 2*0.7*6.8*7.1)/(sqrt(33)*33.4) = 0.0281,
+      95% CI = 1.057 +/- 0.055 = [1.002, 1.112].
+    reported_value: 1.057
+    reported_se: 0.028
+    n: 33
+    unit: "fold_change"
+    confidence_interval: [1.002, 1.112]
+  post63_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gruber_Post63_VO2peak_fold"]
+    description: >-
+      Post+63 (after 63-day detraining) VO2peak fold change vs Pre (n=33, 33.4 +/- 6.8 ->
+      35.6 +/- 6.6 mL/kg/min, Table 1).
+      SE_fold = sqrt(6.8^2 + 6.6^2 - 2*0.7*6.8*6.6)/(sqrt(33)*33.4) = 0.0271,
+      95% CI = 1.066 +/- 0.053 = [1.013, 1.119].
+    reported_value: 1.066
+    reported_se: 0.027
+    n: 33
+    unit: "fold_change"
+    confidence_interval: [1.013, 1.119]
+  post0_leg_mvc_fold:
+    model_params: ["Dynamic(adaptation.ant): Gruber_Post0_legs_CSA_fold"]
+    description: >-
+      Post+0 isometric leg press MVC fold change (n=21, 1771 +/- 425 -> 1898 +/- 494 N, Table 1;
+      n.s. group x time P=0.616). SE_fold = sqrt(425^2 + 494^2 - 2*0.7*425*494)/(sqrt(21)*1771) = 0.0448,
+      95% CI = 1.072 +/- 0.088 = [0.984, 1.160].
+    reported_value: 1.072
+    reported_se: 0.045
+    n: 21
+    unit: "fold_change"
+    confidence_interval: [0.984, 1.160]
+
+structural_constraints:
+  - id: gruber_2026_low_volume_jump_training_modest_aerobic_transfer
+    rule: >-
+      Low-volume high-intensity jump training (3x15 min/wk for 8 wk) yields only modest
+      VO2peak (~+5.7%) and isometric leg strength (~+7.2%) changes in non-exercising young adults.
+    criterion: "post0_vo2peak_fold < 1.15 and post63_vo2peak_fold <= post0_vo2peak_fold + 0.02"

@@ -1,0 +1,122 @@
+paper_id: mikkelsen_2019_elite_heat_acclimation
+title: "Prolonged Heat Acclimation and Aerobic Performance in Endurance Trained Athletes"
+authors: "Mikkelsen CJ, Junge N, Piil JF, Morris NB, Oberholzer L, Siebenmann C, Lundby C, Nybo L"
+year: 2019
+journal: "Frontiers in Physiology, 10:1372 (companion hematology: 10:1379, Oberholzer et al. 2019)"
+doi: "10.3389/fphys.2019.01372"
+url: "https://doi.org/10.3389/fphys.2019.01372"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized controlled 5.5-week trial in 21 well-trained, sub-elite male cyclists
+    (HEAT n=12, CON n=9). Companion paper Oberholzer et al. (2019, Front Physiol 10:1379)
+    reports Hbmass, RBCV, PV, and BV on the exact same cohort. Note that adaptation.ant
+    does not explicitly model ambient heat stress (35-40 C vs <15 C).
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    21 well-trained, sub-elite male cyclists (HEAT n=12: 39 +/- 9 yr, 80.2 +/- 6.3 kg,
+    VO2max 60.0 +/- 5.1 mL/kg/min, iPPO 409 +/- 20 W; CON n=9: 38 +/- 9 yr, 80.5 +/- 9.5 kg,
+    VO2max 57.9 +/- 5.1 mL/kg/min, iPPO 408 +/- 33 W, Table 1).
+  overrides: {}
+
+training_programs:
+  heat:
+    name: "Mikkelsen 2019 HEAT (5.5-wk Cycling + 5x/wk 60m @60% VO2max in 35-40 C)"
+    phases:
+      - name: "HEAT Cycling (509 min/wk total, 157 min/wk >80% HRmax)"
+        weeks: 5.5
+        modality: "cycling"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 72.7
+        aerobic_intensity: 0.712
+        progressive_overload: true
+  con:
+    name: "Mikkelsen 2019 CON (5.5-wk Cool Cycling <15 C)"
+    phases:
+      - name: "CON Cycling (576 min/wk total, 122 min/wk >80% HRmax)"
+        weeks: 5.5
+        modality: "cycling"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 82.3
+        aerobic_intensity: 0.692
+        progressive_overload: true
+
+parameters:
+  heat_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_HEAT_VO2max_fold"]
+    description: >-
+      5.5-week VO2max fold change in HEAT (60.0 +/- 1.5 SE -> 59.8 +/- 1.2 SE mL/kg/min,
+      n=12, Table 1 & Results p. 5). 95% CI from paired SD estimate (r=0.7).
+    reported_value: 0.9967
+    reported_sd: null
+    n: 12
+    reported_se: 0.0180
+    unit: "fold_change"
+    confidence_interval: [0.9613, 1.0320]
+  con_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_CON_VO2max_fold"]
+    description: >-
+      5.5-week VO2max fold change in CON (57.9 +/- 1.7 SE -> 59.4 +/- 2.0 SE mL/kg/min,
+      n=9, Table 1 & Results p. 5). 95% CI from paired SD estimate (r=0.7).
+    reported_value: 1.0259
+    reported_sd: null
+    n: 9
+    reported_se: 0.0252
+    unit: "fold_change"
+    confidence_interval: [0.9765, 1.0753]
+  heat_tt_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_HEAT_Maintained_Power_fold"]
+    description: >-
+      5.5-week 15 km time trial mean power fold change in HEAT (+6.0 +/- 1.1% mean +/- SE,
+      298 +/- 6 -> 315 +/- 6 W, n=12, Results p. 5). 95% CI floored at +/-0.025.
+    reported_value: 1.0600
+    reported_sd: null
+    n: 12
+    reported_se: 0.0110
+    unit: "fold_change"
+    confidence_interval: [1.0350, 1.0850]
+  con_tt_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_CON_Maintained_Power_fold"]
+    description: >-
+      5.5-week 15 km time trial mean power fold change in CON (+5.5 +/- 1.6% mean +/- SE,
+      294 +/- 11 -> 311 +/- 10 W, n=9, Results p. 5).
+    reported_value: 1.0550
+    reported_sd: null
+    n: 9
+    reported_se: 0.0160
+    unit: "fold_change"
+    confidence_interval: [1.0236, 1.0864]
+  heat_ippo_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_HEAT_Total_MaxPower_fold"]
+    description: >-
+      5.5-week incremental peak power output (iPPO) fold change in HEAT (409 +/- 6 SE ->
+      422 +/- 7 SE W, n=12, Results p. 5).
+    reported_value: 1.0318
+    reported_sd: null
+    n: 12
+    reported_se: 0.0125
+    unit: "fold_change"
+    confidence_interval: [1.0068, 1.0568]
+  con_ippo_fold:
+    model_params: ["Dynamic(adaptation.ant): Mikkelsen_CON_Total_MaxPower_fold"]
+    description: >-
+      5.5-week incremental peak power output (iPPO) fold change in CON (408 +/- 11 SE ->
+      411 +/- 9 SE W, n=9, Results p. 5).
+    reported_value: 1.0074
+    reported_sd: null
+    n: 9
+    reported_se: 0.0195
+    unit: "fold_change"
+    confidence_interval: [0.9691, 1.0456]
+
+structural_constraints:
+  - id: mikkelsen_2019_heat_not_superior_to_con_in_cool_tt
+    rule: >-
+      In cool testing conditions (14 C), 5.5 weeks of heat acclimation (HEAT) improved
+      15 km TT power (+6.0%) similarly to matched cool control training (CON, +5.5%),
+      with no between-group difference in VO2max.
+    criterion: "abs(HEAT_TT_fold - CON_TT_fold) < 0.03 and abs(HEAT_VO2_fold - CON_VO2_fold) < 0.04"

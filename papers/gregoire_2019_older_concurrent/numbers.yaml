@@ -1,0 +1,109 @@
+paper_id: gregoire_2019_older_concurrent
+title: "Gross Motor Skills Training Leads to Increased Brain-Derived Neurotrophic Factor Levels in Healthy Older Adults: A Pilot Study"
+authors: "Grégoire C-A, Berryman N, St-Onge F, Vu TTM, Bosquet L, Arbour N, Bherer L"
+year: 2019
+journal: "Frontiers in Physiology, 10: 410"
+doi: "10.3389/fphys.2019.00410"
+pmid: null
+url: "https://doi.org/10.3389/fphys.2019.00410"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    3-arm randomized pilot trial in 34 healthy older adults (60-85 yr; >=85% attendance;
+    LBS-A n=13, UBS-A n=11, GMA n=10). Concurrent resistance + cycling (2x/wk HIIT
+    2x4-7 min + 1x/wk 20 min continuous) over 8 weeks vs gross motor activities control.
+    Pre/post VO2peak means and SDs reported in Table 1; paired delta SD not reported,
+    so paired SE_fold is estimated via r=0.70.
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    34 healthy older adults (60-85 yr): LBS-A (n=13: 8F/5M, 70.45 +/- 4.44 yr, baseline
+    VO2peak 26.72 +/- 4.36 mL/kg/min), UBS-A (n=11: 4F/7M, 70.62 +/- 6.35 yr, baseline
+    VO2peak 26.17 +/- 6.27 mL/kg/min), GMA (n=10: 7F/3M, 74.59 +/- 5.18 yr, baseline
+    VO2peak 18.86 +/- 4.02 mL/kg/min).
+  overrides: {}
+
+training_programs:
+  lbs_a:
+    name: "Grégoire 2019 LBS-A (8 wk, 3x/wk lower-body resistance + cycling HIIT/MICT)"
+    phases:
+      - name: "8-wk Lower-Body Strength + Cycling Aerobic (2x HIIT + 1x 20m MICT)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 14.0
+        aerobic_intensity: 0.82
+        resistance_load: {legs: 0.70}
+        resistance_sets_norm: {legs: 0.60}
+        progressive_overload: true
+  ubs_a:
+    name: "Grégoire 2019 UBS-A (8 wk, 3x/wk upper-body resistance + cycling HIIT/MICT)"
+    phases:
+      - name: "8-wk Upper-Body Strength + Cycling Aerobic (2x HIIT + 1x 20m MICT)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 14.0
+        aerobic_intensity: 0.82
+        resistance_load: {arms: 0.70}
+        resistance_sets_norm: {arms: 0.60}
+        progressive_overload: true
+  gma:
+    name: "Grégoire 2019 GMA (8 wk, 3x/wk gross motor activities / stretching / coordination)"
+    phases:
+      - name: "8-wk Gross Motor Activities (low metabolic load)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 3.0
+        aerobic_duration_min: 30.0
+        aerobic_intensity: 0.30
+        progressive_overload: false
+
+parameters:
+  lbs_a_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gregoire2019_LBSA_VO2peak_fold"]
+    description: >-
+      8-week VO2peak fold change in Lower-Body Strength + Aerobic (LBS-A) group (n=13;
+      26.72 +/- 4.36 -> 28.84 +/- 4.63 mL/kg/min, +7.9%, Table 1). Paired SE_fold =
+      0.0362 (r=0.70); honest 95% CI = 1.0793 +/- 0.0710.
+    reported_value: 1.0793
+    reported_sd: null
+    n: 13
+    reported_se: 0.0362
+    unit: "fold_change"
+    confidence_interval: [1.008, 1.150]
+  ubs_a_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gregoire2019_UBSA_VO2peak_fold"]
+    description: >-
+      8-week VO2peak fold change in Upper-Body Strength + Aerobic (UBS-A) group (n=11;
+      26.17 +/- 6.27 -> 29.26 +/- 5.80 mL/kg/min, +11.8%, Table 1). Paired SE_fold =
+      0.0541 (r=0.70); honest 95% CI = 1.1181 +/- 0.1060.
+    reported_value: 1.1181
+    reported_sd: null
+    n: 11
+    reported_se: 0.0541
+    unit: "fold_change"
+    confidence_interval: [1.012, 1.224]
+  gma_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gregoire2019_GMA_VO2peak_fold"]
+    description: >-
+      8-week VO2peak fold change in Gross Motor Activities (GMA) group (n=10;
+      18.86 +/- 4.02 -> 19.04 +/- 4.15 mL/kg/min, +1.0%, Table 1). Paired SE_fold =
+      0.0531 (r=0.70); honest 95% CI = 1.0095 +/- 0.1040.
+    reported_value: 1.0095
+    reported_sd: null
+    n: 10
+    reported_se: 0.0531
+    unit: "fold_change"
+    confidence_interval: [0.906, 1.114]
+
+structural_constraints:
+  - id: gregoire_2019_concurrent_exceeds_gma
+    rule: >-
+      In older adults (60-85 yr), 8 weeks of concurrent resistance + cycling HIIT/MICT
+      (LBS-A +7.9%, UBS-A +11.8%) produces greater VO2peak gains than gross motor
+      activities (GMA +1.0%, ANCOVA p <= 0.007).
+    criterion: "lbs_a_vo2peak_fold > gma_vo2peak_fold + 0.03 and ubs_a_vo2peak_fold > gma_vo2peak_fold + 0.03"

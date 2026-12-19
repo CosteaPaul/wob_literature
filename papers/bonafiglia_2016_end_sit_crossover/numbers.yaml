@@ -1,0 +1,79 @@
+paper_id: bonafiglia_2016_end_sit_crossover
+title: "Inter-Individual Variability in the Adaptive Responses to Endurance and Sprint Interval Training: A Randomized Crossover Study"
+authors: "Bonafiglia JT, Rotundo MP, Whittall JP, Scribbans TD, Graham RB, Gurd BJ"
+year: 2016
+journal: "PLOS ONE, 11(12): e0167790"
+doi: "10.1371/journal.pone.0167790"
+pmid: "27936084"
+pmcid: "PMC5148009"
+url: "https://doi.org/10.1371/journal.pone.0167790"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized crossover cycling trial in 21 recreationally active adults (9M/12F, age 20.3 +/- 0.9 yr)
+    completing 3 weeks (4 days/wk) of END and 3 weeks (4 days/wk) of SIT separated by a 3-month
+    washout period (100% attendance; no carryover between periods).
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    21 recreationally active adults (<3 h/wk PA, not cycling-trained; 9M/12F, age 20.3 +/- 0.9 yr,
+    mass ~70 kg; baseline VO2peak 42.2 +/- 6.4 mL/kg/min pre-END and 41.7 +/- 6.9 mL/kg/min pre-SIT).
+  overrides: {}
+
+training_programs:
+  end:
+    name: "Bonafiglia 2016 END (3 wk, 4x/wk, 30 min @ 65% WRpeak)"
+    phases:
+      - name: "END 3-week continuous cycling (30 min @ ~65% WR at VO2peak, 4x/wk)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 30.0
+        aerobic_intensity: 0.65
+        progressive_overload: false
+  sit:
+    name: "Bonafiglia 2016 SIT (3 wk, 4x/wk, 8x20s @ 170% WRpeak / 10s rest)"
+    phases:
+      - name: "SIT 3-week Tabata cycling (8x20s @ ~170% WR at VO2peak / 10s rest, 4x/wk)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.0
+        aerobic_duration_min: 5.0
+        aerobic_intensity: 0.95
+        work_sec: 20.0
+        rest_sec: 10.0
+        reps: 8
+        progressive_overload: false
+
+parameters:
+  end_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Bonafiglia_END_VO2peak_fold"]
+    description: >-
+      3-wk END VO2peak fold change (n=21, 42.2 +/- 6.4 -> 43.9 +/- 6.4 mL/kg/min, Table 2).
+      SE_fold = sqrt(6.4^2 + 6.4^2 - 2*0.7*6.4^2)/(sqrt(21)*42.2) = 0.0256,
+      95% CI = 1.040 +/- 0.050 = [0.990, 1.091].
+    reported_value: 1.040
+    reported_se: 0.026
+    n: 21
+    unit: "fold_change"
+    confidence_interval: [0.990, 1.091]
+  sit_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Bonafiglia_SIT_VO2peak_fold"]
+    description: >-
+      3-wk SIT VO2peak fold change (n=21, 41.7 +/- 6.9 -> 42.9 +/- 5.5 mL/kg/min, Table 2).
+      SE_fold = sqrt(6.9^2 + 5.5^2 - 2*0.7*6.9*5.5)/(sqrt(21)*41.7) = 0.0260,
+      95% CI = 1.029 +/- 0.051 = [0.978, 1.080].
+    reported_value: 1.029
+    reported_se: 0.026
+    n: 21
+    unit: "fold_change"
+    confidence_interval: [0.978, 1.080]
+
+structural_constraints:
+  - id: bonafiglia_2016_short_3wk_end_and_sit_similar_vo2peak
+    rule: >-
+      At the group level, 3 weeks (4x/wk) of END and Tabata-style SIT elicit modest,
+      comparable VO2peak gains (+4.0% vs +2.9%) with no significant protocol x time interaction.
+    criterion: "end_vo2peak_fold > 1.00 and sit_vo2peak_fold > 1.00 and abs(end_vo2peak_fold - sit_vo2peak_fold) < 0.05"

@@ -1,0 +1,113 @@
+paper_id: matomaki_2024_lit_vs_hit
+title: "Endurance training volume cannot entirely substitute for the lack of intensity"
+authors: "Matomäki P, Heinonen OJ, Nummela A, Kyröläinen H"
+year: 2024
+journal: "PLOS ONE, 19(7): e0307275"
+doi: "10.1371/journal.pone.0307275"
+pmid: "39038016"
+url: "https://doi.org/10.1371/journal.pone.0307275"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    10-week randomized parallel cycling trial (including recovery weeks 3 and 7) in 35
+    recreationally active untrained adults (16M/19F, 18-40 yr): LIT (n=16, 6.7 +/- 0.8 h/wk @ 47%
+    VO2max / 63% HRmax) vs HIT (n=19, 1.6 +/- 0.2 h/wk, 3-7 min intervals @ 117% LT2 power).
+    Table 3 reports n=14 (LIT) and n=19 (HIT) for VO2max, n=8 (LIT) and n=13 (HIT) for SVmax.
+
+cohort_baseline:
+  category: "untrained"
+  notes: >-
+    Recreationally active untrained adults: LIT (n=16, 9F/7M, age 33 +/- 6 yr, BMI 26.7 +/- 3.9,
+    baseline VO2max 37.6 +/- 5.3 mL/kg/min, 2.90 +/- 0.62 L/min); HIT (n=19, 10F/9M, age 32 +/- 5 yr,
+    BMI 25.1 +/- 3.5, baseline VO2max 37.4 +/- 5.5 mL/kg/min, 2.76 +/- 0.55 L/min).
+  overrides: {}
+
+training_programs:
+  lit:
+    name: "Matomaki 2024 LIT (10 wk, 4.8x/wk, 83.75 min @ 47% VO2max / 63% HRmax)"
+    phases:
+      - name: "LIT 10-week high-volume low-intensity cycling (6.7 h/wk, 4.8 sessions/wk)"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.8
+        aerobic_duration_min: 83.75
+        aerobic_intensity: 0.47
+        progressive_overload: true
+  hit:
+    name: "Matomaki 2024 HIT (10 wk, 2.4x/wk, 40 min/session incl. >=15 min @ 117% LT2)"
+    phases:
+      - name: "HIT 10-week cycling (1.6 h/wk, 2.4 sessions/wk, 3-7 min intervals @ 117% LT2)"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.4
+        aerobic_duration_min: 40.0
+        aerobic_intensity: 0.85
+        work_sec: 300.0
+        rest_sec: 180.0
+        reps: 4
+        progressive_overload: true
+
+parameters:
+  lit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Matomaki_LIT_VO2max_fold"]
+    description: >-
+      10-wk LIT VO2max fold change (n=14, 2.90 +/- 0.62 -> 2.93 +/- 0.51 L/min, change +0.02 L/min
+      95% CI [-0.11, 0.16], P=0.71, Table 3). SE_fold = ((0.16 - (-0.11))/(2*1.96))/2.90 = 0.0238,
+      95% CI = 1.010 +/- 0.047 = [0.964, 1.057].
+    reported_value: 1.010
+    reported_se: 0.024
+    n: 14
+    unit: "fold_change"
+    confidence_interval: [0.964, 1.057]
+  hit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Matomaki_HIT_VO2max_fold"]
+    description: >-
+      10-wk HIT VO2max fold change (n=19, 2.76 +/- 0.55 -> 3.08 +/- 0.59 L/min, change +0.32 L/min
+      95% CI [0.22, 0.42], P<0.001, Table 3). SE_fold = ((0.42 - 0.22)/(2*1.96))/2.76 = 0.0185,
+      95% CI = 1.116 +/- 0.036 = [1.080, 1.152].
+    reported_value: 1.116
+    reported_se: 0.019
+    n: 19
+    unit: "fold_change"
+    confidence_interval: [1.080, 1.152]
+  hit_minus_lit_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Matomaki_HIT_minus_LIT_VO2max_fold"]
+    description: >-
+      Between-group contrast in 10-wk VO2max fold change (HIT minus LIT, P<0.001, Table 3).
+      Diff = +0.106, SE_diff = sqrt(0.0238^2 + 0.0185^2) = 0.0301, 95% CI = [0.047, 0.165].
+    reported_value: 0.106
+    reported_se: 0.030
+    n: 33
+    unit: "fold_diff"
+    confidence_interval: [0.047, 0.165]
+  lit_svmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Matomaki_LIT_SVmax_fold"]
+    description: >-
+      10-wk LIT maximal stroke volume fold change (n=8, 126 +/- 21 -> 120 +/- 27 mL, change -6 mL
+      95% CI [-25, 13], P=0.50, Table 3). SE_fold = ((13 - (-25))/(2*1.96))/126 = 0.0770,
+      95% CI = 0.952 +/- 0.151 = [0.802, 1.103].
+    reported_value: 0.952
+    reported_se: 0.077
+    n: 8
+    unit: "fold_change"
+    confidence_interval: [0.802, 1.103]
+  hit_svmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Matomaki_HIT_SVmax_fold"]
+    description: >-
+      10-wk HIT maximal stroke volume fold change (n=13, 127 +/- 41 -> 135 +/- 42 mL, change +8 mL
+      95% CI [-3, 20], P=0.13, Table 3). SE_fold = ((20 - (-3))/(2*1.96))/127 = 0.0462,
+      95% CI = 1.063 +/- 0.091 = [0.972, 1.154].
+    reported_value: 1.063
+    reported_se: 0.046
+    n: 13
+    unit: "fold_change"
+    confidence_interval: [0.972, 1.154]
+
+structural_constraints:
+  - id: matomaki_2024_hit_beats_high_volume_lit_for_vo2max
+    rule: >-
+      10 weeks of low-volume HIT (1.6 h/wk) elicits a substantially greater VO2max gain than
+      high-volume very-low-intensity LIT (6.7 h/wk @ 47% VO2max), which fails to meaningfully
+      raise VO2max (P<0.001 time x group).
+    criterion: "hit_vo2max_fold > lit_vo2max_fold + 0.04"

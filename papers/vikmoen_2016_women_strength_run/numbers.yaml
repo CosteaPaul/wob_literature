@@ -1,0 +1,113 @@
+paper_id: vikmoen_2016_women_strength_run
+title: "Effects of Heavy Strength Training on Running Performance and Determinants of Running Performance in Female Endurance Athletes"
+authors: "Vikmoen O, Raastad T, Seynnes O, Bergstrøm K, Ellefsen S, Rønnestad BR"
+year: 2016
+journal: "PLOS ONE, 11(3): e0150799"
+doi: "10.1371/journal.pone.0150799"
+url: "https://doi.org/10.1371/journal.pone.0150799"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized trial in well-trained female endurance athletes (N=19 completed: E+S n=11,
+    E n=8; biopsy IHC n=8 E+S, n=5 E). Supervised heavy leg strength training 2x/wk
+    (21.4 +/- 1.0 of 22 sessions) added to habitual endurance training (5.6 h/wk, 4.3
+    sessions/wk).
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    19 well-trained female endurance athletes active in both cycling and running
+    (VO2max 52.2 +/- 2.3 mL/kg/min in E+S, 54.2 +/- 2.9 mL/kg/min in E; 5.8 h/wk
+    endurance training; no systematic strength training for prior 12 months).
+    Endurance training averaged 4.3 +/- 1.0 sessions/wk totaling 5.6 h/wk (3.7 h zone 1
+    @ 60-82% HRmax, 1.1 h zone 2 @ 83-87% HRmax, 0.8 h zone 3 @ 88-100% HRmax;
+    weighted intensity ~0.77). Modeled with lower-body-dominant 'cycling' proxy.
+  overrides: {}
+
+training_programs:
+  e_plus_s:
+    name: "Vikmoen 2016 E+S (11-wk Endurance + 2x/wk Heavy Leg Strength, Table 1)"
+    phases:
+      - name: "Wk 1-3: 4.3x/wk Endurance + 2x/wk Leg Strength (10RM/6RM)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.3
+        aerobic_duration_min: 78.1
+        aerobic_intensity: 0.77
+        progressive_overload: true
+        resistance_load: {"legs": 0.80}
+        resistance_sets_norm: {"legs": 0.90}
+      - name: "Wk 4-6: 4.3x/wk Endurance + 2x/wk Leg Strength (8RM/5RM)"
+        weeks: 3.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.3
+        aerobic_duration_min: 78.1
+        aerobic_intensity: 0.77
+        progressive_overload: true
+        resistance_load: {"legs": 0.85}
+        resistance_sets_norm: {"legs": 0.90}
+      - name: "Wk 7-11: 4.3x/wk Endurance + 2x/wk Leg Strength (6RM/4RM)"
+        weeks: 5.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.3
+        aerobic_duration_min: 78.1
+        aerobic_intensity: 0.77
+        progressive_overload: true
+        resistance_load: {"legs": 0.88}
+        resistance_sets_norm: {"legs": 0.90}
+  e_only:
+    name: "Vikmoen 2016 E (11-wk Normal Endurance Control)"
+    phases:
+      - name: "Wk 1-11: 4.3x/wk Normal Endurance Only"
+        weeks: 11.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 4.3
+        aerobic_duration_min: 78.1
+        aerobic_intensity: 0.77
+        progressive_overload: true
+
+parameters:
+  es_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      11-week VO2max fold change in E+S group (52.2 +/- 2.3 -> 52.7 +/- 3.3 mL/kg/min,
+      n=11, Table 3; SE_fold=0.0136 assuming r=0.7).
+    reported_value: 1.0096
+    reported_sd: null
+    n: 11
+    reported_se: 0.0136
+    unit: "fold_change"
+    confidence_interval: [0.9829, 1.0363]
+  e_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      11-week VO2max fold change in Endurance-only group (54.2 +/- 2.9 -> 53.1 +/- 1.9
+      mL/kg/min, n=8, Table 3; SE_fold=0.0135 assuming r=0.7).
+    reported_value: 0.9797
+    reported_sd: null
+    n: 8
+    reported_se: 0.0135
+    unit: "fold_change"
+    confidence_interval: [0.9532, 1.0062]
+  es_fiber_csa_fold:
+    model_params: ["Dynamic(adaptation.ant): M_legs_A_CSA_total"]
+    description: >-
+      11-week m. vastus lateralis mean muscle fiber CSA fold change in E+S (n=8 IHC;
+      Type I +13.2 +/- 6.8%, Type II +30.8 +/- 19.6%, unweighted mean +22.0%,
+      SE_fold=0.0368, Results p. 8).
+    reported_value: 1.2200
+    reported_sd: 0.1040
+    n: 8
+    reported_se: 0.0368
+    unit: "fold_change"
+    confidence_interval: [1.1479, 1.2921]
+
+structural_constraints:
+  - id: vikmoen_2016_hypertrophy_without_vo2max_gain
+    rule: >-
+      Adding heavy leg strength training to well-trained female endurance athletes
+      produces substantial leg muscle fiber hypertrophy (E+S fiber CSA fold > 1.05)
+      without improving VO2max relative to endurance-only training.
+    criterion: "es_fiber_csa_fold > 1.05 and abs(es_vo2max_fold - e_vo2max_fold) < 0.04"

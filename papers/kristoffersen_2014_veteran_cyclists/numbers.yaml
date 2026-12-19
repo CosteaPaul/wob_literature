@@ -1,0 +1,122 @@
+paper_id: kristoffersen_2014_veteran_cyclists
+title: "Low cadence interval training at moderate intensity does not improve cycling performance in highly trained veteran cyclists"
+authors: "Kristoffersen M, Gundersen H, Leirdal S, Iversen VV"
+year: 2014
+journal: "Frontiers in Physiology, 5:34"
+doi: "10.3389/fphys.2014.00034"
+url: "https://doi.org/10.3389/fphys.2014.00034"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized controlled 12-week trial in 22 well-trained male veteran cyclists
+    (Lctg n=11, Fccg n=11; age 47 +/- 6 yr, VO2max 57.9 +/- 3.7 mL/kg/min).
+    Cadence (40 rpm vs ~95 rpm) is not explicitly modeled in adaptation.ant, so
+    both arms are represented by their true total cycling volume and HR-zone
+    intensity distribution.
+
+cohort_baseline:
+  category: "trained"
+  notes: >-
+    22 well-trained male veteran cyclists (age 47 +/- 6 yr, mass 78 +/- 7 kg,
+    VO2max 57.9 +/- 3.7 mL/kg/min; Lctg n=11: 57.2 +/- 4.6, Fccg n=11: 58.9 +/- 2.4
+    mL/kg/min, Table 1). All had completed the 165-km Bergen-Voss race < 4h30m.
+  overrides: {}
+
+training_programs:
+  fccg:
+    name: "Kristoffersen 2014 FCCG (12-wk Freely Chosen Cadence Cycling)"
+    phases:
+      - name: "FCCG 12-wk Cycling (88 h total = 440 min/wk; ~62% Z1, ~25% Z2, ~13% Z3)"
+        weeks: 12.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 88.0
+        aerobic_intensity: 0.712
+        progressive_overload: true
+  lctg:
+    name: "Kristoffersen 2014 LCTG (12-wk Low Cadence 40 rpm Cycling)"
+    phases:
+      - name: "LCTG 12-wk Cycling (91 h total = 455 min/wk; ~62% Z1, ~25% Z2, ~13% Z3)"
+        weeks: 12.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 91.0
+        aerobic_intensity: 0.712
+        progressive_overload: true
+
+parameters:
+  fccg_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_FCCG_VO2max_fold"]
+    description: >-
+      12-week VO2max fold change in FCCG (58.9 +/- 2.4 -> 62.2 +/- 3.2 mL/kg/min,
+      diff +3.3 +/- 2.8, n=11, Table 1).
+    reported_value: 1.0560
+    reported_sd: null
+    n: 11
+    reported_se: 0.0143
+    unit: "fold_change"
+    confidence_interval: [1.0279, 1.0841]
+  lctg_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_LCTG_VO2max_fold"]
+    description: >-
+      12-week VO2max fold change in LCTG (57.2 +/- 4.6 -> 58.5 +/- 4.8 mL/kg/min,
+      diff +1.4 +/- 2.4, n=11, Table 1).
+    reported_value: 1.0245
+    reported_sd: null
+    n: 11
+    reported_se: 0.0127
+    unit: "fold_change"
+    confidence_interval: [0.9995, 1.0495]
+  fccg_tt30_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_FCCG_Maintained_Power_fold"]
+    description: >-
+      12-week 30-min cycling performance test mean power fold change in FCCG
+      (284 +/- 42 -> 297 +/- 50 W, diff +13 +/- 16 W, n=11, Table 4).
+    reported_value: 1.0458
+    reported_sd: null
+    n: 11
+    reported_se: 0.0170
+    unit: "fold_change"
+    confidence_interval: [1.0125, 1.0791]
+  lctg_tt30_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_LCTG_Maintained_Power_fold"]
+    description: >-
+      12-week 30-min cycling performance test mean power fold change in LCTG
+      (278 +/- 23 -> 276 +/- 35 W, diff -3 +/- 18 W, n=11, Table 4).
+    reported_value: 0.9892
+    reported_sd: null
+    n: 11
+    reported_se: 0.0195
+    unit: "fold_change"
+    confidence_interval: [0.9509, 1.0275]
+  fccg_lt_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_FCCG_Modality_AeroCap_fold"]
+    description: >-
+      12-week lactate threshold (OBLA 4 mmol/L) power fold change in FCCG
+      (284 +/- 47 -> 294 +/- 48 W, diff +10 +/- 10 W, n=11, Table 2).
+    reported_value: 1.0352
+    reported_sd: null
+    n: 11
+    reported_se: 0.0106
+    unit: "fold_change"
+    confidence_interval: [1.0102, 1.0602]
+  lctg_lt_power_fold:
+    model_params: ["Dynamic(adaptation.ant): Kristoffersen_LCTG_Modality_AeroCap_fold"]
+    description: >-
+      12-week lactate threshold (OBLA 4 mmol/L) power fold change in LCTG
+      (273 +/- 30 -> 283 +/- 36 W, diff +10 +/- 16 W, n=11, Table 2).
+    reported_value: 1.0366
+    reported_sd: null
+    n: 11
+    reported_se: 0.0177
+    unit: "fold_change"
+    confidence_interval: [1.0020, 1.0713]
+
+structural_constraints:
+  - id: kristoffersen_2014_fccg_aerobic_gain
+    rule: >-
+      12 weeks of moderate-intensity freely chosen cadence cycling in well-trained
+      veteran cyclists improved VO2max (+5.6%) and 30-min TT power (+4.6%).
+    criterion: "FCCG_VO2_fold > 1.01 and FCCG_TT30_fold > 1.01"

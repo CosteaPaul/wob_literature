@@ -1,0 +1,84 @@
+paper_id: naves_2018_women_hiit_sit
+title: "Effects of High-Intensity Interval Training vs. Sprint Interval Training on Anthropometric Measures and Cardiorespiratory Fitness in Healthy Young Women"
+authors: "Naves JPA, Viana RB, Rebelo ACS, de Lira CAB, Pimentel GD, Lobo PCB, de Oliveira JC, Ramirez-Campillo R, Gentil P"
+year: 2018
+journal: "Frontiers in Physiology, 9: 1738"
+doi: "10.3389/fphys.2018.01738"
+url: "https://doi.org/10.3389/fphys.2018.01738"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized clinical trial in N=49 healthy physically active young women (HIIT n=25,
+    SIT n=24; 1:1 supervised sessions on mechanically braked cycle ergometer). Adherence was
+    76.5% in HIIT and 74.2% in SIT; effective weekly session frequency is encoded.
+
+cohort_baseline:
+  category: "recreationally_active"
+  notes: >-
+    49 healthy physically active pre-menopausal women (>=150 min/wk habitual activity;
+    age 30.4 +/- 6.1 yr; BMI 24.8 +/- 3.1 kg/m^2; baseline VO2peak 37.7 +/- 7.2 in HIIT,
+    32.0 +/- 7.2 mL/kg/min in SIT, Table 1).
+  overrides: {}
+
+training_programs:
+  hiit:
+    name: "Naves 2018 HIIT (8-wk 3x/wk 4x4 min @ 90-95% HRpeak, 76.5% adherence)"
+    phases:
+      - name: "8-wk Cycling HIIT (4x4 min @ 90-95% HRpeak / 3 min recovery)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.30
+        aerobic_duration_min: 16.0
+        aerobic_intensity: 0.90
+        progressive_overload: true
+        work_sec: 240.0
+        rest_sec: 180.0
+        reps: 4
+  sit:
+    name: "Naves 2018 SIT (8-wk 3x/wk 4x30 s all-out, 74.2% adherence)"
+    phases:
+      - name: "8-wk Cycling SIT (4x30 s all-out / 4 min recovery)"
+        weeks: 8.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.23
+        aerobic_duration_min: 2.0
+        aerobic_intensity: 0.98
+        progressive_overload: true
+        work_sec: 30.0
+        rest_sec: 240.0
+        reps: 4
+
+parameters:
+  hiit_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week VO2peak fold change in HIIT group (reported +14.5 +/- 22.9% mean +/- SD,
+      n=25, Abstract & Results p. 5; Table 1 group means 37.7 +/- 7.2 -> 42.1 +/- 5.5
+      mL/kg/min; SE_fold=0.0458).
+    reported_value: 1.1450
+    reported_sd: 0.2290
+    n: 25
+    reported_se: 0.0458
+    unit: "fold_change"
+    confidence_interval: [1.0552, 1.2348]
+  sit_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week VO2peak fold change in SIT group (reported +16.9 +/- 23.4% mean +/- SD,
+      n=24, Abstract & Results p. 5; Table 1 group means 32.0 +/- 7.2 -> 36.5 +/- 6.7
+      mL/kg/min; SE_fold=0.0478).
+    reported_value: 1.1690
+    reported_sd: 0.2340
+    n: 24
+    reported_se: 0.0478
+    unit: "fold_change"
+    confidence_interval: [1.0754, 1.2626]
+
+structural_constraints:
+  - id: naves_2018_hiit_sit_comparable_vo2peak
+    rule: >-
+      Both 8-week HIIT (4x4 min) and SIT (4x30 s all-out) produce significant,
+      comparable improvements in VO2peak in healthy active young women.
+    criterion: "hiit_vo2peak_fold > 1.04 and sit_vo2peak_fold > 1.04 and abs(sit_vo2peak_fold - hiit_vo2peak_fold) < 0.08"

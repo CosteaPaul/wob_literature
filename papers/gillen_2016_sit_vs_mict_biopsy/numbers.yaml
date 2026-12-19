@@ -1,0 +1,138 @@
+paper_id: gillen_2016_sit_vs_mict_biopsy
+title: "Twelve Weeks of Sprint Interval Training Improves Indices of Cardiometabolic Health Similar to Traditional Endurance Training despite a Five-Fold Lower Exercise Volume and Time Commitment"
+authors: "Gillen JB, Martin BJ, MacInnis MJ, Skelly LE, Tarnopolsky MA, Gibala MJ"
+year: 2016
+journal: "PLOS ONE, 11(4): e0154075"
+doi: "10.1371/journal.pone.0154075"
+pmid: "27115137"
+pmcid: "PMC4846072"
+url: "https://doi.org/10.1371/journal.pone.0154075"
+human_verified: false
+study_quality:
+  confidence: standard
+  notes: >-
+    12-week parallel trial in sedentary men (SIT n=9, MICT n=10, CTL n=6) with pre/post vastus
+    lateralis biopsies (96 h post-training) and VO2peak tests (1 wk post-training). Lead-in:
+    1 session in wk 1, 2 sessions in wk 2, 3 sessions/wk thereafter (total 31 +/- 1 SIT,
+    32 +/- 2 MICT sessions).
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    Sedentary men (IPAQ < 600 MET-min/wk): SIT (n=9, age 27 +/- 7 yr, mass 84 +/- 23 kg, BMI 27 +/- 5,
+    VO2peak 32 +/- 7 mL/kg/min, 2.6 +/- 0.8 L/min); MICT (n=10, age 28 +/- 9 yr, mass 84 +/- 20 kg,
+    BMI 26 +/- 6, VO2peak 33 +/- 6 mL/kg/min, 2.7 +/- 0.5 L/min).
+  overrides: {}
+
+training_programs:
+  sit:
+    name: "Gillen 2016 SIT (12 wk, 3x20s all-out sprints / 2 min @ 50W)"
+    phases:
+      - name: "Lead-in Wk 1 (1 session)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 1.0
+        aerobic_duration_min: 10.0
+        aerobic_intensity: 0.95
+        work_sec: 20.0
+        rest_sec: 120.0
+        reps: 3
+        progressive_overload: true
+      - name: "Lead-in Wk 2 (2 sessions)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.0
+        aerobic_duration_min: 10.0
+        aerobic_intensity: 0.95
+        work_sec: 20.0
+        rest_sec: 120.0
+        reps: 3
+        progressive_overload: true
+      - name: "Main Wk 3-12 (~2.8 sessions/wk, total 31 sessions)"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.8
+        aerobic_duration_min: 10.0
+        aerobic_intensity: 0.95
+        work_sec: 20.0
+        rest_sec: 120.0
+        reps: 3
+        progressive_overload: true
+  mict:
+    name: "Gillen 2016 MICT (12 wk, 45 min @ ~70% HRmax + 5 min warm-up/cool-down)"
+    phases:
+      - name: "Lead-in Wk 1 (1 session)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 1.0
+        aerobic_duration_min: 50.0
+        aerobic_intensity: 0.58
+        progressive_overload: true
+      - name: "Lead-in Wk 2 (2 sessions)"
+        weeks: 1.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.0
+        aerobic_duration_min: 50.0
+        aerobic_intensity: 0.58
+        progressive_overload: true
+      - name: "Main Wk 3-12 (~2.9 sessions/wk, total 32 sessions)"
+        weeks: 10.0
+        modality: "cycling"
+        aerobic_sessions_per_week: 2.9
+        aerobic_duration_min: 50.0
+        aerobic_intensity: 0.58
+        progressive_overload: true
+
+parameters:
+  sit_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gillen_SIT_VO2peak_fold"]
+    description: >-
+      12-wk SIT VO2peak fold change (n=9, 32 +/- 7 -> 38 +/- 8 mL/kg/min, +19%, P<0.001).
+      SE_fold = sqrt(7^2 + 8^2 - 2*0.7*7*8)/(sqrt(9)*32) = 0.0613,
+      95% CI = 1.188 +/- 0.120 = [1.067, 1.308].
+    reported_value: 1.188
+    reported_se: 0.061
+    n: 9
+    unit: "fold_change"
+    confidence_interval: [1.067, 1.308]
+  mict_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Gillen_MICT_VO2peak_fold"]
+    description: >-
+      12-wk MICT VO2peak fold change (n=10, 2.7 +/- 0.5 -> 3.2 +/- 0.5 L/min, +19%, P<0.001, Table 2).
+      SE_fold = sqrt(0.5^2 + 0.5^2 - 2*0.7*0.5*0.5)/(sqrt(10)*2.7) = 0.0454,
+      95% CI = 1.185 +/- 0.089 = [1.096, 1.274].
+    reported_value: 1.185
+    reported_se: 0.045
+    n: 10
+    unit: "fold_change"
+    confidence_interval: [1.096, 1.274]
+  sit_cs_fold:
+    model_params: ["Dynamic(adaptation.ant): Gillen_SIT_legs_Vv_mito_fold"]
+    description: >-
+      12-wk SIT vastus lateralis citrate synthase maximal activity fold change (n=9, +48%,
+      P<0.0001; pre/post SDs only plotted in Fig 3A; t(8)>6.5 implies SE_fold <= 0.074).
+      Conservative SE_fold = 0.070 -> 95% CI = 1.480 +/- 0.137 = [1.343, 1.617].
+    reported_value: 1.480
+    reported_se: 0.070
+    n: 9
+    unit: "fold_change"
+    confidence_interval: [1.343, 1.617]
+  mict_cs_fold:
+    model_params: ["Dynamic(adaptation.ant): Gillen_MICT_legs_Vv_mito_fold"]
+    description: >-
+      12-wk MICT vastus lateralis citrate synthase maximal activity fold change (n=10, +27%,
+      P=0.004; t(9)=3.83 implies SE_fold = 0.27/3.83 = 0.0705).
+      95% CI = 1.270 +/- 0.138 = [1.132, 1.408].
+    reported_value: 1.270
+    reported_se: 0.071
+    n: 10
+    unit: "fold_change"
+    confidence_interval: [1.132, 1.408]
+
+structural_constraints:
+  - id: gillen_2016_sit_matches_mict_despite_5x_lower_volume
+    rule: >-
+      12 weeks of low-volume SIT (1 min intense work / 10 min session) induces substantial
+      VO2peak (+19%) and mitochondrial CS (+48%) gains comparable to 5x higher volume MICT
+      (+19% VO2peak, +27% CS).
+    criterion: "sit_vo2peak_fold > 1.10 and mict_vo2peak_fold > 1.10 and sit_cs_fold > 1.15 and mict_cs_fold > 1.15"

@@ -1,0 +1,149 @@
+paper_id: lundby_2024_rowers_hbmass_strength
+title: "Eight weeks of heavy strength training increases hemoglobin mass and VO2peak in well-trained to elite female and male rowers"
+authors: "Lundby C, Mazza O, Nielsen J, Haubro M, Kvorning T, Ørtenblad N, Gejl KD"
+year: 2024
+journal: "Journal of Applied Physiology, 136(1): 1-12"
+doi: "10.1152/japplphysiol.00587.2023"
+url: "https://doi.org/10.1152/japplphysiol.00587.2023"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized matched-pair trial in N=20 well-trained to elite rowers (12 M, 8 F;
+    10-SET n=10 [4F, 6M], 3-SET n=10 [4F, 6M]; 89% strength compliance). No group x
+    time interaction for VO2peak (P=0.34), Hbmass (P=0.53), or LBM (P=0.55); pooled
+    VO2peak +2.5 +/- 4.3% (P=0.03) and Hbmass +20 g (P=0.02).
+
+cohort_baseline:
+  category: "elite"
+  notes: >-
+    20 well-trained to elite Danish rowers (Olympics, World Championships, World Cups,
+    national elite; 8 females, 12 males). Baseline VO2max: Females 3.3 +/- 0.4 (10-SET)
+    and 3.6 +/- 0.3 L/min (3-SET); Males 5.0 +/- 0.5 and 5.1 +/- 0.6 L/min (Table 1).
+    Matched pairs performed identical low-volume early-prep rowing endurance training
+    (6.1 h/wk: ~4.8 h zone 1 <83% HRmax, 0.75 h zone 2 83-90% HRmax, 0.55 h zone 3
+    >90% HRmax).
+  overrides: {}
+
+training_programs:
+  ten_set:
+    name: "Lundby 2024 10-SET (8-wk Rowing + High-Volume 5-10x10 Strength)"
+    phases:
+      - name: "Block 1 (Wk 1-3): 5x/wk Rowing (6.1 h/wk) + 3x/wk 5-10x10 Strength"
+        weeks: 3.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 73.2
+        aerobic_intensity: 0.76
+        progressive_overload: true
+        resistance_load: {"legs": 0.75, "lower_back": 0.75, "upper_back": 0.75, "arms": 0.75}
+        resistance_sets_norm: {"legs": 1.60, "lower_back": 1.60, "upper_back": 1.60, "arms": 0.60}
+      - name: "Recovery Wk 4: Rowing + Reduced 3x3 Strength (3 RIR)"
+        weeks: 1.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 60.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+        resistance_load: {"legs": 0.65, "lower_back": 0.65, "upper_back": 0.65, "arms": 0.65}
+        resistance_sets_norm: {"legs": 0.30, "lower_back": 0.30, "upper_back": 0.30, "arms": 0.30}
+      - name: "Block 2 (Wk 5-7): 5x/wk Rowing (6.1 h/wk) + 3x/wk 10x10 Strength"
+        weeks: 3.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 73.2
+        aerobic_intensity: 0.76
+        progressive_overload: true
+        resistance_load: {"legs": 0.75, "lower_back": 0.75, "upper_back": 0.75, "arms": 0.75}
+        resistance_sets_norm: {"legs": 2.00, "lower_back": 2.00, "upper_back": 2.00, "arms": 0.60}
+      - name: "Recovery Wk 8: Rowing + Reduced 3x3 Strength (3 RIR)"
+        weeks: 1.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 60.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+        resistance_load: {"legs": 0.65, "lower_back": 0.65, "upper_back": 0.65, "arms": 0.65}
+        resistance_sets_norm: {"legs": 0.30, "lower_back": 0.30, "upper_back": 0.30, "arms": 0.30}
+  three_set:
+    name: "Lundby 2024 3-SET (8-wk Rowing + Conventional 3x10 Strength)"
+    phases:
+      - name: "Block 1 (Wk 1-3): 5x/wk Rowing (6.0 h/wk) + 3x/wk 3x10 Strength"
+        weeks: 3.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 72.0
+        aerobic_intensity: 0.76
+        progressive_overload: true
+        resistance_load: {"legs": 0.75, "lower_back": 0.75, "upper_back": 0.75, "arms": 0.75}
+        resistance_sets_norm: {"legs": 0.80, "lower_back": 0.80, "upper_back": 0.80, "arms": 0.60}
+      - name: "Recovery Wk 4: Rowing + Reduced 3x3 Strength (3 RIR)"
+        weeks: 1.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 60.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+        resistance_load: {"legs": 0.65, "lower_back": 0.65, "upper_back": 0.65, "arms": 0.65}
+        resistance_sets_norm: {"legs": 0.30, "lower_back": 0.30, "upper_back": 0.30, "arms": 0.30}
+      - name: "Block 2 (Wk 5-7): 5x/wk Rowing (6.0 h/wk) + 3x/wk 3x10 Strength"
+        weeks: 3.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 72.0
+        aerobic_intensity: 0.76
+        progressive_overload: true
+        resistance_load: {"legs": 0.75, "lower_back": 0.75, "upper_back": 0.75, "arms": 0.75}
+        resistance_sets_norm: {"legs": 0.80, "lower_back": 0.80, "upper_back": 0.80, "arms": 0.60}
+      - name: "Recovery Wk 8: Rowing + Reduced 3x3 Strength (3 RIR)"
+        weeks: 1.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.0
+        aerobic_duration_min: 60.0
+        aerobic_intensity: 0.72
+        progressive_overload: true
+        resistance_load: {"legs": 0.65, "lower_back": 0.65, "upper_back": 0.65, "arms": 0.65}
+        resistance_sets_norm: {"legs": 0.30, "lower_back": 0.30, "upper_back": 0.30, "arms": 0.30}
+
+parameters:
+  ten_set_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week VO2peak fold change in 10-SET group (4.3 +/- 1.0 -> 4.4 +/- 0.9 L/min,
+      n=10, Abstract; SE_fold=0.0545 assuming r=0.7).
+    reported_value: 1.0233
+    reported_sd: null
+    n: 10
+    reported_se: 0.0545
+    unit: "fold_change"
+    confidence_interval: [0.9164, 1.1302]
+  three_set_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week VO2peak fold change in 3-SET group (4.5 +/- 0.9 -> 4.6 +/- 0.9 L/min,
+      n=10, Abstract; SE_fold=0.0490 assuming r=0.7).
+    reported_value: 1.0222
+    reported_sd: null
+    n: 10
+    reported_se: 0.0490
+    unit: "fold_change"
+    confidence_interval: [0.9262, 1.1182]
+  pooled_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): VO2_max_scale"]
+    description: >-
+      8-week pooled VO2peak fold change across 10-SET and 3-SET (+2.5 +/- 4.3%,
+      n=20, Results line 330; SE_fold=0.0096, CI floored at +/-0.025).
+    reported_value: 1.0250
+    reported_sd: 0.0430
+    n: 20
+    reported_se: 0.0096
+    unit: "fold_change"
+    confidence_interval: [1.0000, 1.0500]
+
+structural_constraints:
+  - id: lundby_2024_no_volume_dose_effect_vo2peak
+    rule: >-
+      High-volume (10-SET) vs conventional (3-SET) heavy strength training produces
+      virtually identical VO2peak adaptations in well-trained to elite rowers.
+    criterion: "abs(ten_set_vo2peak_fold - three_set_vo2peak_fold) < 0.03"

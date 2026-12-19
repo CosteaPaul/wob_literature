@@ -1,0 +1,60 @@
+paper_id: fujie_2014_older_cycling
+title: "Reduction of Arterial Stiffness by Exercise Training Is Associated with Increasing Plasma Apelin Level in Middle-Aged and Older Adults"
+authors: "Fujie S, Sato K, Miyamoto-Mikami E, Hasegawa N, Fujita S, Sanada K, Hamaoka T, Iemitsu M"
+year: 2014
+journal: "PLoS ONE, 9(4): e93545"
+doi: "10.1371/journal.pone.0093545"
+pmid: null
+url: "https://doi.org/10.1371/journal.pone.0093545"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Randomized controlled trial (N=34 healthy middle-aged and older adults, 67.0 +/- 1.3 yr SE;
+    n=18 training, n=16 sedentary control). Supervised 8-week cycling intervention (3 d/wk,
+    45 min @ 60-70% VO2peak plus 5 min warm-up/cool-down @ 40%). Paper reports mean +/- SE in
+    Table 1; SE converted to SD via SE * sqrt(18) when computing paired SE_fold (r=0.70).
+
+cohort_baseline:
+  category: "sedentary"
+  notes: >-
+    Training group (n=18: 7 men, 11 women; age 66.4 +/- 2.1 yr SE [SD ~8.9 yr]; height
+    159.6 +/- 2.2 cm SE; body weight 62.7 +/- 2.6 kg SE; BMI 24.7 +/- 1.0 kg/m2 SE;
+    baseline VO2peak 23.2 +/- 1.3 mL/kg/min SE [SD 5.52]). Control group (n=16) explicitly
+    referred to as sedentary control subjects.
+  overrides: {}
+
+training_program:
+  name: "Fujie 2014 Cycling (8 wk, 3x/wk, 45 min @ 60-70% VO2peak)"
+  phases:
+    - name: "8-wk Supervised Cycling Endurance (45 min @ 60-70% VO2peak + 5m WU/CD @ 40%)"
+      weeks: 8.0
+      modality: "cycling"
+      aerobic_sessions_per_week: 3.0
+      aerobic_duration_min: 45.0
+      aerobic_intensity: 0.65
+      progressive_overload: true
+
+parameters:
+  older_cycling_vo2peak_fold:
+    model_params: ["Dynamic(adaptation.ant): Fujie2014_VO2peak_fold"]
+    description: >-
+      8-week VO2peak fold change in middle-aged/older cycling training group (n=18;
+      23.2 +/- 1.3 SE -> 28.9 +/- 1.5 SE mL/kg/min, Table 1; +24.6%). Converting SE to SD
+      via SE * sqrt(18): SD_pre = 5.515, SD_post = 6.364; paired SE_fold = 0.0474 (r=0.70);
+      honest 95% CI = 1.2457 +/- 0.0929.
+    reported_value: 1.2457
+    reported_sd: null
+    n: 18
+    reported_se: 0.0474
+    unit: "fold_change"
+    confidence_interval: [1.153, 1.339]
+
+structural_constraints:
+  - id: fujie_2014_older_cycling_improves_vo2peak
+    rule: >-
+      In healthy middle-aged/older adults (66.4 +/- 2.1 yr SE), 8 weeks of supervised
+      cycling at 60-70% VO2peak for 45 min, 3x/wk significantly increases VO2peak (+24.6%
+      from 23.2 to 28.9 mL/kg/min).
+    criterion: "older_cycling_vo2peak_fold > 1.05"

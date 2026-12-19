@@ -1,0 +1,158 @@
+paper_id: treff_2017_elite_rowers_pol_pyr
+title: "Eleven-Week Preparation Involving Polarized Intensity Distribution Is Not Superior to Pyramidal Distribution in National Elite Rowers"
+authors: "Treff G, Winkert K, Sareban M, Steinacker JM, Becker M, Sperlich B"
+year: 2017
+journal: "Frontiers in Physiology, 8:515"
+doi: "10.3389/fphys.2017.00515"
+url: "https://doi.org/10.3389/fphys.2017.00515"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Prospective controlled 11-week trial in 14 national elite male rowers (PYR n=7,
+    POL n=7; age 20 +/- 2 yr, VO2max 66 +/- 5 mL/kg/min). Non-randomized allocation
+    by training squad/crew boat. Total volume and ~93-94% Zone 1 share matched.
+
+cohort_baseline:
+  category: "elite"
+  notes: >-
+    14 national elite male rowers (12/14 international regatta rowers, 3 lightweights;
+    PYR n=7: 19 +/- 1 yr, 93 +/- 3 kg, VO2max 64 +/- 3 mL/kg/min; POL n=7: 21 +/- 2 yr,
+    85 +/- 11 kg, VO2max 68 +/- 7 mL/kg/min, Table 1).
+  overrides: {}
+
+training_programs:
+  pyr:
+    name: "Treff 2017 PYR (11-wk Pyramidal Rowing, 94% Z1 / 3% Z2 / 2% Z3)"
+    phases:
+      - name: "PYR Base (wk 1-8, 7.2 rowing + 1.7 endurance/wk + 1.6 strength/wk)"
+        weeks: 8.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 8.9
+        aerobic_duration_min: 77.0
+        aerobic_intensity: 0.690
+        progressive_overload: true
+        resistance_load:
+          legs: 0.75
+          lower_back: 0.75
+          upper_back: 0.75
+          arms: 0.75
+        resistance_sets_norm:
+          legs: 0.53
+          lower_back: 0.53
+          upper_back: 0.53
+          arms: 0.53
+      - name: "PYR Sharpening (wk 9-11, increased Z3 taper before trials, Fig 3)"
+        weeks: 3.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 8.9
+        aerobic_duration_min: 77.0
+        aerobic_intensity: 0.696
+        progressive_overload: true
+        resistance_load:
+          legs: 0.75
+          lower_back: 0.75
+          upper_back: 0.75
+          arms: 0.75
+        resistance_sets_norm:
+          legs: 0.53
+          lower_back: 0.53
+          upper_back: 0.53
+          arms: 0.53
+  pol:
+    name: "Treff 2017 POL (11-wk Polarized Rowing, 93% Z1 / 1% Z2 / 6% Z3)"
+    phases:
+      - name: "POL Intervention (wk 1-11, 7.7 rowing + 3.0 endurance/wk + 1.3 strength/wk)"
+        weeks: 11.0
+        modality: "rowing"
+        aerobic_sessions_per_week: 10.7
+        aerobic_duration_min: 69.1
+        aerobic_intensity: 0.696
+        progressive_overload: true
+        resistance_load:
+          legs: 0.75
+          lower_back: 0.75
+          upper_back: 0.75
+          arms: 0.75
+        resistance_sets_norm:
+          legs: 0.43
+          lower_back: 0.43
+          upper_back: 0.43
+          arms: 0.43
+
+parameters:
+  pyr_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_PYR_VO2max_fold"]
+    description: >-
+      11-week VO2max fold change in PYR (64 +/- 3 -> 64 +/- 2 mL/kg/min, +1.7 +/- 5.6%,
+      n=6, Table 4). 95% CI of group mean fold change.
+    reported_value: 1.017
+    reported_sd: 0.056
+    n: 6
+    reported_se: 0.0229
+    unit: "fold_change"
+    confidence_interval: [0.9722, 1.0618]
+  pol_vo2max_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_POL_VO2max_fold"]
+    description: >-
+      11-week VO2max fold change in POL (68 +/- 7 -> 68 +/- 7 mL/kg/min, +0.6 +/- 2.8%,
+      n=6, Table 4). 95% CI of group mean fold change (floored at +/-0.025).
+    reported_value: 1.006
+    reported_sd: 0.028
+    n: 6
+    reported_se: 0.0114
+    unit: "fold_change"
+    confidence_interval: [0.9810, 1.0310]
+  pyr_p2000_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_PYR_Maintained_Power_fold"]
+    description: >-
+      11-week 2,000 m ergometer mean power fold change in PYR (447 +/- 27 -> 454 +/- 24 W,
+      +1.5 +/- 1.7%, n=7, Table 4). 95% CI floored at +/-0.025.
+    reported_value: 1.015
+    reported_sd: 0.017
+    n: 7
+    reported_se: 0.0064
+    unit: "fold_change"
+    confidence_interval: [0.9900, 1.0400]
+  pol_p2000_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_POL_Maintained_Power_fold"]
+    description: >-
+      11-week 2,000 m ergometer mean power fold change in POL (438 +/- 36 -> 444 +/- 30 W,
+      +1.5 +/- 2.6%, n=6, Table 4). 95% CI floored at +/-0.025.
+    reported_value: 1.015
+    reported_sd: 0.026
+    n: 6
+    reported_se: 0.0106
+    unit: "fold_change"
+    confidence_interval: [0.9900, 1.0400]
+  pyr_p4bla_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_PYR_Modality_AeroCap_fold"]
+    description: >-
+      11-week power at 4 mmol/L blood lactate fold change in PYR (336 +/- 25 -> 341 +/- 20 W,
+      +1.9 +/- 4.8%, n=7, Table 4).
+    reported_value: 1.019
+    reported_sd: 0.048
+    n: 7
+    reported_se: 0.0181
+    unit: "fold_change"
+    confidence_interval: [0.9834, 1.0546]
+  pol_p4bla_fold:
+    model_params: ["Dynamic(adaptation.ant): Treff_POL_Modality_AeroCap_fold"]
+    description: >-
+      11-week power at 4 mmol/L blood lactate fold change in POL (337 +/- 17 -> 336 +/- 24 W,
+      -0.5 +/- 4.1%, n=7, Table 4).
+    reported_value: 0.995
+    reported_sd: 0.041
+    n: 7
+    reported_se: 0.0155
+    unit: "fold_change"
+    confidence_interval: [0.9646, 1.0254]
+
+structural_constraints:
+  - id: treff_2017_pol_not_superior_to_pyr_at_high_z1
+    rule: >-
+      When Zone 1 volume is clamped to ~93-94% in national elite rowers, polarized (POL)
+      and pyramidal (PYR) distributions produce nearly identical trivial/small changes in
+      VO2max (+0.6% vs +1.7%) and 2,000 m ergometer power (+1.5% vs +1.5%).
+    criterion: "abs(POL_VO2_fold - PYR_VO2_fold) < 0.04 and abs(POL_P2000_fold - PYR_P2000_fold) < 0.04"

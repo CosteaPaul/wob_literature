@@ -1,0 +1,117 @@
+paper_id: ronnestad_2022_xc_skiers_hit_block
+title: "A 6-day high-intensity interval microcycle improves indicators of endurance performance in elite cross-country skiers"
+authors: "Rønnestad BR, Bjerkrheim KA, Hansen J, Mølmen KS"
+year: 2022
+journal: "Frontiers in Sports and Active Living, 4:948127"
+doi: "10.3389/fspor.2022.948127"
+url: "https://doi.org/10.3389/fspor.2022.948127"
+human_verified: false
+
+study_quality:
+  confidence: standard
+  notes: >-
+    Covariate-adaptive randomized controlled trial in 24 well-trained/elite male XC skiers
+    (BLOCK n=12, CON n=12; baseline VO2max 69.6 vs 69.2 mL/kg/min). 6-day HIT block
+    (5 HIT sessions of 6x5 min varied-intensity roller-ski skating) + 5-day recovery
+    vs 11 days of usual training. Note: post-VO2max is figure-only (Fig. 2C, no group
+    change), while Vmax, V@4mmol/L, submax HR/RER/lactate, and Hbmass/BV/PV are
+    reported numerically.
+
+cohort_baseline:
+  category: "elite"
+  notes: >-
+    24 well-trained/elite male XC skiers (BLOCK n=12: age 21.2 +/- 2.9 yr, mass
+    75.1 +/- 4.1 kg, VO2max 69.6 +/- 4.3 mL/kg/min; CON n=12: age 21.8 +/- 2.2 yr,
+    mass 76.7 +/- 5.7 kg, VO2max 69.2 +/- 4.2 mL/kg/min).
+  overrides: {}
+
+training_programs:
+  block:
+    name: "Ronnestad 2022 BLOCK (6-day 5x HIT Block + 5-day Recovery, Roller-Ski Skating)"
+    phases:
+      - name: "6-day HIT Block (5x 6x5m varied-intensity HIT + LIT/MIT, 11.1 h total)"
+        weeks: 0.8571
+        modality: "rowing"
+        aerobic_sessions_per_week: 8.2
+        aerobic_duration_min: 95.0
+        aerobic_intensity: 0.750
+        progressive_overload: true
+      - name: "5-day Recovery Taper (easy/moderate roller-skiing & running, 3.25 h total)"
+        weeks: 0.7143
+        modality: "rowing"
+        aerobic_sessions_per_week: 5.6
+        aerobic_duration_min: 49.0
+        aerobic_intensity: 0.650
+        progressive_overload: true
+  con:
+    name: "Ronnestad 2022 CON (11-day Usual Training, 21.8 h total)"
+    phases:
+      - name: "11-day Usual Training (17.5 h LIT, 1.2 h MIT, 1.65 h HIT, 1.5 h Strength)"
+        weeks: 1.5714
+        modality: "rowing"
+        aerobic_sessions_per_week: 7.0
+        aerobic_duration_min: 118.9
+        aerobic_intensity: 0.680
+        progressive_overload: true
+        resistance_load:
+          legs: 0.80
+          upper_back: 0.80
+          arms: 0.80
+        resistance_sets_norm:
+          legs: 0.40
+          upper_back: 0.40
+          arms: 0.40
+
+parameters:
+  block_vmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Ronnestad2022_BLOCK_Maintained_Power_fold"]
+    description: >-
+      11-day maximal 1-min velocity (Vmax) fold change in BLOCK (+3.1 +/- 3.1%,
+      n=12, Abstract & Results p. 5). 95% CI floored at +/-0.025.
+    reported_value: 1.0310
+    reported_sd: 0.0310
+    n: 12
+    reported_se: 0.0089
+    unit: "fold_change"
+    confidence_interval: [1.0060, 1.0560]
+  con_vmax_fold:
+    model_params: ["Dynamic(adaptation.ant): Ronnestad2022_CON_Maintained_Power_fold"]
+    description: >-
+      11-day maximal 1-min velocity (Vmax) fold change in CON (+1.2 +/- 1.6%,
+      n=12, Abstract & Results p. 5). 95% CI floored at +/-0.025.
+    reported_value: 1.0120
+    reported_sd: 0.0160
+    n: 12
+    reported_se: 0.0046
+    unit: "fold_change"
+    confidence_interval: [0.9870, 1.0370]
+  block_v4mmol_fold:
+    model_params: ["Dynamic(adaptation.ant): Ronnestad2022_BLOCK_Modality_AeroCap_fold"]
+    description: >-
+      11-day velocity at 4 mmol/L blood lactate (V@4mmol/L) fold change in BLOCK
+      (+3.2 +/- 2.9%, n=12, Abstract & Results p. 5). 95% CI floored at +/-0.025.
+    reported_value: 1.0320
+    reported_sd: 0.0290
+    n: 12
+    reported_se: 0.0084
+    unit: "fold_change"
+    confidence_interval: [1.0070, 1.0570]
+  con_v4mmol_fold:
+    model_params: ["Dynamic(adaptation.ant): Ronnestad2022_CON_Modality_AeroCap_fold"]
+    description: >-
+      11-day velocity at 4 mmol/L blood lactate (V@4mmol/L) fold change in CON
+      (+0.6 +/- 2.1%, n=12, Abstract & Results p. 5). 95% CI floored at +/-0.025.
+    reported_value: 1.0060
+    reported_sd: 0.0210
+    n: 12
+    reported_se: 0.0061
+    unit: "fold_change"
+    confidence_interval: [0.9810, 1.0310]
+
+structural_constraints:
+  - id: ronnestad_2022_hit_block_superior_to_con_on_performance_indicators
+    rule: >-
+      A 6-day HIT microcycle followed by 5 days of recovery produced larger gains in
+      Vmax (+3.1% vs +1.2%) and V@4mmol/L (+3.2% vs +0.6%) than usual training in
+      elite XC skiers, without altering VO2max or hematological parameters.
+    criterion: "BLOCK_Vmax_fold > CON_Vmax_fold and BLOCK_V4mmol_fold > CON_V4mmol_fold"
