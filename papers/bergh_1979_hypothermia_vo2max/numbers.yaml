@@ -1,0 +1,35 @@
+paper_id: bergh_1979_hypothermia_vo2max
+title: "Physical performance and peak aerobic power at different body temperatures"
+authors: "Bergh U, Ekblom B"
+year: 1979
+journal: "Journal of Applied Physiology: Respiratory, Environmental and Exercise Physiology, 46(5), 885-889"
+doi: "10.1152/jappl.1979.46.5.885"
+pmid: "468604"
+url: "https://doi.org/10.1152/jappl.1979.46.5.885"
+human_verified: false
+
+protocol:
+  t_norm_c: 37.0
+  t_cool_c: 35.0
+  t_local_cool_c: 30.0
+
+parameters:
+  vo2max_pct_drop_per_deg_c:
+    model_params: ["Dynamic(main.ant): hypothermia_VO2max_slope_pct_per_C"]
+    description: "Linear decline in peak VO2 per deg C of core+muscle cooling below 37 C (5-6%/C)"
+    reported_value: 5.5
+    reported_se: 0.8
+    unit: "pct_per_degC"
+    confidence_interval: [3.5, 7.5]
+  hr_max_bpm_drop_per_deg_c:
+    model_params: ["Dynamic(main.ant): hypothermia_HRmax_slope_bpm_per_C"]
+    description: "Linear decline in peak HR per deg C of core cooling below 37 C (8 bpm/C)"
+    reported_value: 8.0
+    reported_se: 0.8
+    unit: "bpm_per_degC"
+    confidence_interval: [6.0, 10.0]
+
+structural_constraints:
+  - id: bergh_1979_cooling_depresses_vo2max_and_hrmax
+    rule: "Both combined core+muscle hypothermia (35 C) and isolated muscle cooling (30 C, core 37 C) strictly reduce acute VO2max, and core cooling depresses peak HR"
+    criterion: "vo2_cool_wb < vo2_norm and vo2_cool_muscle < vo2_norm and hr_cool_wb < hr_norm - 10"

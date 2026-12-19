@@ -1,0 +1,86 @@
+paper_id: larsen_2012_mito_biomarkers
+title: "Biomarkers of mitochondrial content in skeletal muscle of healthy young human subjects"
+authors: "Larsen S, Nielsen J, Hansen CN, Nielsen LB, Wibrand F, Stride N, Schrøder HD, Boushel R, Helge JW, Dela F, Hey-Mogensen M"
+year: 2012
+journal: "The Journal of Physiology, 590.14, 3349-3360"
+doi: "10.1113/jphysiol.2012.230185"
+pmid: "22586215"
+url: "https://doi.org/10.1113/jphysiol.2012.230185"
+human_verified: true
+study_quality:
+  confidence: trash
+  caveat: >-
+    TRASH / NON-BLOCKING (CS-as-TEM-proxy claim): Cross-sectional n=13 TEM study
+    (3 of 16 failed TEM QC) spanning an extreme 3.75x mitochondrial range (4-15% TEM,
+    VO2peak 29.9-71.6 mL/min/kg). In Fig. 3B, removing just the 2 extreme elite leverage
+    points (or 3 extremes) leaves essentially zero correlation between CS activity and
+    TEM inside the normal 0.73-1.20x cohort band; the two elites have nearly identical
+    TEM (1.88x vs 1.98x) yet ~50% different CS (1.29x vs 1.92x); CS fails Larsen's own
+    Rc > 0.61 validity cutoff against GMS3 OXPHOS (Rc=0.58) and is non-significant
+    against PGMSOct3 (P=0.055); and p. 3357 explicitly notes CS is acutely regulated
+    by a single bout of exercise (Tonkonogi et al. 1997). Guardrail entry so CS r=0.84
+    is never cited again to override TEM morphometry or VO2max physiology.
+
+protocol:
+  n_recruited: 16
+  n_tem: 13
+  tem_vv_min_pct: 4.0
+  tem_vv_max_pct: 15.0
+  tem_vv_median_pct: 7.7
+  vo2peak_min_ml_kg_min: 29.9
+  vo2peak_max_ml_kg_min: 71.6
+  fat_mass_max_pct: 30.6
+  fat_mass_min_pct: 4.2
+  # Relative TEM scales (normalized to median ~7.7% -> 0.52x to 1.95x)
+  mito_scale_low: 0.52
+  mito_scale_high: 1.95
+  # Representative central stroke-volume span from sedentary (29.9) to endurance elite (71.6)
+  sv_scale_low: 0.72
+  sv_scale_high: 1.55
+  cap_density_low: 0.85
+  cap_density_high: 1.45
+
+biomarker_audit:
+  cardiolipin_vs_tem_r: 0.86
+  cardiolipin_vs_tem_rc: 0.85
+  cs_vs_tem_r: 0.84
+  cs_vs_tem_rc: 0.80
+  cs_vs_gms3_r: 0.66
+  cs_vs_gms3_rc: 0.58
+  cs_vs_pgmsoct3_r: 0.52
+  cs_vs_pgmsoct3_p: 0.055
+  tmpd_asc_vs_tem_r: 0.94
+  tmpd_asc_vs_tem_rc: 0.74
+  cristae_vs_tem_r: 0.93
+  cristae_vs_tem_rc: 0.91
+  mtdna_vs_tem_r: 0.35
+  mtdna_vs_tem_p: 0.23
+  cs_residual_r2_unexplained: 0.294
+
+parameters:
+  cross_sectional_oxphos_vs_tem_r:
+    model_params: ["Dynamic(main.ant): corr(act_O2_dem, M_legs_Vv_mito) across 4%-15% TEM"]
+    description: "Linear correlation between unthrottled muscle OXPHOS demand and TEM mitochondrial volume across 4%-15% Vv (TMPD+Asc r=0.94, GMS3 r=0.81)"
+    reported_value: 0.94
+    reported_se: 0.04
+    unit: "pearson_r"
+    confidence_interval: [0.80, 1.00]
+  cross_sectional_vo2peak_fold_span:
+    model_params: ["Dynamic(main.ant): acute_VO2max(high_fitness) / acute_VO2max(low_fitness)"]
+    description: "Cross-sectional VO2peak fold span (71.6 / 29.9 = 2.39x) across the 3.75x TEM mitochondrial content spectrum (4%-15%)"
+    reported_value: 2.39
+    reported_se: 0.18
+    unit: "fold_change"
+    confidence_interval: [1.95, 2.85]
+  isolated_mito_vo2max_elasticity:
+    model_params: ["Dynamic(main.ant): acute_VO2max(1.95x V_mito) / acute_VO2max(0.52x V_mito) at fixed central Qmax"]
+    description: "Sub-proportional cycling VO2max gain when TEM mitochondrial content varies 3.75x at fixed central O2 delivery (must be strictly < 3.75x)"
+    reported_value: 1.45
+    reported_se: 0.15
+    unit: "fold_change"
+    confidence_interval: [1.15, 2.00]
+
+structural_constraints:
+  - id: larsen_2012_vo2max_scales_subproportionally_and_shifts_to_central_limit
+    rule: "Across Larsen's 4%-15% TEM span (3.75x), unthrottled fibre OXPHOS scales linearly with V_mito while in vivo VO2max scales sub-proportionally and shifts from peripheral toward central O2-delivery limitation"
+    criterion: "oxphos_r > 0.90 and vo2_iso_fold < 2.2 and ds_high > ds_low * 2.0"

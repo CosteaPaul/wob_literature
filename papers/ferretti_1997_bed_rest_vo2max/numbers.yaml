@@ -1,0 +1,58 @@
+paper_id: ferretti_1997_bed_rest_vo2max
+title: "The interplay of central and peripheral factors in limiting maximal O2 consumption in man after prolonged bed rest"
+authors: "Ferretti G, Antonutto G, Denis C, Hoppeler H, Minetti AE, Narici MV, Desplanches D"
+year: 1997
+journal: "The Journal of Physiology, 501.3, 677-686"
+doi: "10.1111/j.1469-7793.1997.677bm.x"
+pmid: "9218227"
+url: "https://doi.org/10.1111/j.1469-7793.1997.677bm.x"
+human_verified: false
+
+protocol:
+  biopsy_days: 37.0
+  bed_rest_days: 42.0
+  qmax_fold: 0.692
+  sv_fold: 0.6911
+  hb_fold: 0.9075
+  o2_delivery_fold: 0.645
+  hr_max_before_bpm: 194.0
+  hr_max_after_bpm: 194.0
+  sv_before_ml: 123.0
+  sv_after_ml: 85.0
+  hb_before_g_dl: 17.3
+  hb_after_g_dl: 15.7
+
+parameters:
+  bedrest_37d_total_mito_fold:
+    model_params: ["Dynamic(main.ant): M_legs_V_mito_total_37d_bedrest"]
+    description: "Vastus lateralis total mitochondrial volume fold on day 37 of bed rest (4.5 -> 3.2 cm3, -28.5%, P<0.01)"
+    reported_value: 0.715
+    reported_se: 0.035
+    unit: "fold_change"
+    confidence_interval: [0.64, 0.79]
+  bedrest_37d_muscle_csa_fold:
+    model_params: ["Dynamic(main.ant): M_legs_CSA_scale_37d_bedrest"]
+    description: "Mid-femur NMR extensor muscle CSA fold on day 37 of bed rest (87.3 -> 75.6 cm2, -13.4%, P<0.005)"
+    reported_value: 0.866
+    reported_se: 0.035
+    unit: "fold_change"
+    confidence_interval: [0.79, 0.94]
+  bedrest_37d_vv_mito_fold:
+    model_params: ["Dynamic(main.ant): M_legs_Vv_mito_37d_bedrest"]
+    description: "Vastus lateralis TEM total mitochondrial volume density fold on day 37 (5.13% -> 4.28%, -16.6%, P<0.05)"
+    reported_value: 0.834
+    reported_se: 0.035
+    unit: "fold_change"
+    confidence_interval: [0.76, 0.91]
+  bedrest_42d_vo2max_fold:
+    model_params: ["Dynamic(main.ant): acute_VO2max_42d_bedrest_fold"]
+    description: "Cycling VO2max fold after 42 d bed rest (2.83 -> 2.36 L/min, -16.6%, P<0.01) despite -35.5% O2 delivery loss"
+    reported_value: 0.834
+    reported_se: 0.030
+    unit: "fold_change"
+    confidence_interval: [0.77, 0.90]
+
+structural_constraints:
+  - id: ferretti_1997_peripheral_compensation_buffers_o2_delivery_loss
+    rule: "After 42 d bed rest, fractional VO2max reduction is substantially smaller than the -35.5% convective O2 delivery reduction (Table 2), while day-37 total mito volume and NMR muscle CSA both atrophy"
+    criterion: "vo2max_fold > 0.74 and vo2max_fold < 0.92 and total_mito_fold < 0.80 and csa_fold < 0.92"

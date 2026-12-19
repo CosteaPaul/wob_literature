@@ -1,0 +1,35 @@
+paper_id: knight_1993_hyperoxia_vo2max
+title: "Effects of hyperoxia on maximal leg O2 supply and utilization in men"
+authors: "Knight DR, Schaffartzik W, Poole DC, Hogan MC, Bebout DE, Wagner PD"
+year: 1993
+journal: "Journal of Applied Physiology, 75(6), 2586-2594"
+doi: "10.1152/jappl.1993.75.6.2586"
+pmid: "8125878"
+url: "https://doi.org/10.1152/jappl.1993.75.6.2586"
+human_verified: false
+
+protocol:
+  fio2_mod_hyperoxia: 1.25
+  fio2_mod_normoxia: 1.00
+  fio2_mod_hypoxia: 0.74
+
+parameters:
+  hyperoxia_o2_delivery_fold:
+    model_params: ["Dynamic(main.ant): CaO2_fio2_factor_hyperoxia"]
+    description: "Maximal convective O2 delivery fold change at 100% O2 vs normoxia (+10.9%)"
+    reported_value: 1.109
+    reported_se: 0.020
+    unit: "fold_change"
+    confidence_interval: [1.06, 1.16]
+  hyperoxia_vo2max_fold:
+    model_params: ["Dynamic(main.ant): acute_cycling_VO2max_hyperoxia_fold"]
+    description: "Maximal cycling O2 uptake fold change at 100% O2 vs normoxia (+8.1%)"
+    reported_value: 1.081
+    reported_se: 0.025
+    unit: "fold_change"
+    confidence_interval: [1.04, 1.13]
+
+structural_constraints:
+  - id: knight_1993_monotonic_fio2_vo2max_and_partial_buffering
+    rule: "Acute cycling VO2max rises monotonically from hypoxia -> normoxia -> hyperoxia, with hyperoxia VO2max gain <= convective O2 delivery gain"
+    criterion: "vo2_hypoxia < vo2_normoxia < vo2_hyperoxia and vo2_hyperoxia_fold <= o2_delivery_fold"
