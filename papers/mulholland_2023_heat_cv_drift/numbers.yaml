@@ -1,0 +1,40 @@
+paper_id: mulholland_2023_heat_cv_drift
+title: "Effect of Work-to-Rest Cycles on Cardiovascular Strain and Maximal Oxygen Uptake during Heat Stress"
+authors: "Mulholland AM, Yoder HA, Wingo JE"
+year: 2023
+journal: "International Journal of Environmental Research and Public Health, 20:4580"
+doi: "10.3390/ijerph20054580"
+url: "https://doi.org/10.3390/ijerph20054580"
+human_verified: false
+
+protocol:
+  n_subjects: 8
+  workload_w: 65.0
+  posture_upright: 1.0
+  t_core_15min_c: 37.0
+  t_skin_15min_c: 33.5
+  bv_15min: 1.00
+  t_core_105min_c: 37.5
+  t_skin_105min_c: 35.5
+  bv_105min: 0.965
+
+parameters:
+  heat_drift_sv_pct_change:
+    model_params: ["Dynamic(main.ant): pct change in H_SV_mL from 15 min to 105 min heat stress"]
+    description: "Stroke volume decrease during 105 min hot moderate work (Table 2A: 73.1 -> 60.7 mL, -16.9%, P=0.003)"
+    reported_value: -16.9
+    reported_se: 2.9
+    unit: "percent"
+    confidence_interval: [-23.0, -10.5]
+  heat_drift_hr_pct_change:
+    model_params: ["Dynamic(main.ant): pct change in HR from 15 min to 105 min heat stress"]
+    description: "Compensatory heart rate upward drift during 105 min hot moderate work (Table 2A: 110 -> 128 bpm, +16.7%, P=0.004)"
+    reported_value: 16.7
+    reported_se: 3.1
+    unit: "percent"
+    confidence_interval: [10.0, 24.0]
+
+structural_constraints:
+  - id: mulholland_2023_reciprocal_sv_drop_hr_drift_defends_cardiac_output
+    rule: "Under heat stress at constant submaximal workload, cutaneous venous pooling drops stroke volume (>10%) and drives a reciprocal upward heart rate drift (>10%) that preserves cardiac output within +/-5%"
+    criterion: "sv_pct < -10.0 and hr_pct > 10.0 and abs(q_pct) < 5.0"

@@ -1,0 +1,41 @@
+paper_id: lee_2016_heat_acclimation
+title: "Cross Acclimation between Heat and Hypoxia: Heat Acclimation Improves Cellular Tolerance and Exercise Performance in Acute Normobaric Hypoxia"
+authors: "Lee BJ, Miller A, James RS, Thake CD"
+year: 2016
+journal: "Frontiers in Physiology, 7:78"
+doi: "10.3389/fphys.2016.00078"
+url: "https://doi.org/10.3389/fphys.2016.00078"
+human_verified: false
+
+protocol:
+  n_subjects: 21
+  n_hot: 7
+  workload_w: 110.0
+  posture_upright: 0.65
+  day1_bv_scale: 1.00
+  day1_t_core_c: 38.26
+  day1_t_skin_c: 36.5
+  day10_bv_scale: 1.04
+  day10_t_core_c: 37.72
+  day10_t_skin_c: 35.8
+
+parameters:
+  heat_acclimation_exercise_hr_drop_bpm:
+    model_params: ["Dynamic(main.ant): HR(Day 10 HOT) - HR(Day 1 HOT) at fixed 50% VO2peak cycling"]
+    description: "Submaximal cycling heart rate drop after 10 days of 40 C heat acclimation (Table 1: 151 -> 137 bpm, -14 bpm, P<0.05)"
+    reported_value: -14.0
+    reported_se: 3.5
+    unit: "bpm"
+    confidence_interval: [-22.0, -7.0]
+  heat_acclimation_sv_gain_pct:
+    model_params: ["Dynamic(main.ant): pct gain in H_SV_mL from Day 1 to Day 10 HOT"]
+    description: "Exercise stroke volume increase from plasma volume expansion and reduced thermal strain after 10 d heat acclimation"
+    reported_value: 10.0
+    reported_se: 3.0
+    unit: "percent"
+    confidence_interval: [4.0, 18.0]
+
+structural_constraints:
+  - id: lee_2016_heat_acclimation_lowers_hr_and_raises_sv_at_fixed_load
+    rule: "10-day heat acclimation (+4% blood volume, -0.54 C exercising core temp) lowers submaximal cycling heart rate (>7 bpm) and raises stroke volume (>4%) at fixed power, with lower resting HR"
+    criterion: "dhr_ex < -7.0 and sv_gain_pct > 4.0 and hr_rest_d10 < hr_rest_d1"

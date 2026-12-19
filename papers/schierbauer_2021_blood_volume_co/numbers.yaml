@@ -1,0 +1,54 @@
+paper_id: schierbauer_2021_blood_volume_co
+title: "Effect of Exercise-Induced Reductions in Blood Volume on Cardiac Output and Oxygen Transport Capacity"
+authors: "Schierbauer J, Hoffmeister T, Treff G, Wachsmuth NB, Schmidt WFJ"
+year: 2021
+journal: "Frontiers in Physiology, 12:679232"
+doi: "10.3389/fphys.2021.679232"
+url: "https://doi.org/10.3389/fphys.2021.679232"
+human_verified: false
+
+protocol:
+  n_subjects: 24
+  trained_sv_scale: 1.38
+  trained_mito_scale: 1.45
+  hb_rest_g_dl: 15.0
+  hb_submax_g_dl: 15.5
+  hb_max_g_dl: 16.2
+  bv_submax_scale: 0.96
+  bv_max_scale: 0.92
+  hr_max_bpm: 189.0
+
+parameters:
+  seated_rest_sv_ml:
+    model_params: ["Dynamic(main.ant): H_SV_mL at seated rest (trained SV_scale=1.38)"]
+    description: "Seated resting stroke volume in heterogeneously trained males (Table 3: 94 +/- 15.2 mL)"
+    reported_value: 94.0
+    reported_se: 3.1
+    unit: "mL"
+    confidence_interval: [82.0, 108.0]
+  submax_to_rest_sv_fold:
+    model_params: ["Dynamic(main.ant): H_SV_mL(60% Pmax) / H_SV_mL(rest)"]
+    description: "Stroke volume surge from seated rest to 60% Pmax cycling (Table 3: 150 / 94 = 1.60x)"
+    reported_value: 1.60
+    reported_se: 0.08
+    unit: "fold_change"
+    confidence_interval: [1.35, 1.80]
+  max_to_submax_sv_fold:
+    model_params: ["Dynamic(main.ant): H_SV_mL(100% Pmax) / H_SV_mL(60% Pmax)"]
+    description: "Stroke volume plateau from 60% to 100% Pmax cycling (Table 3: 147 / 150 = 0.98x)"
+    reported_value: 0.98
+    reported_se: 0.04
+    unit: "fold_change"
+    confidence_interval: [0.88, 1.06]
+  bv_1L_expansion_qmax_gain_l_min:
+    model_params: ["Dynamic(main.ant): delta Qmax_fick for +16.7% (+1 L) blood volume"]
+    description: "Maximal cardiac output gain per +1 L (+16.7%) blood volume (p. 4: +3.5 L/min)"
+    reported_value: 3.5
+    reported_se: 0.6
+    unit: "L/min"
+    confidence_interval: [2.0, 5.0]
+
+structural_constraints:
+  - id: schierbauer_2021_sv_surge_plateau_and_bv_coupling
+    rule: "Seated cycling drives a large (>35%) stroke volume surge from rest to moderate exercise followed by a plateau toward maximal effort, while expanding blood volume increases maximal stroke volume and cardiac output"
+    criterion: "sv_surge > 1.35 and 0.88 <= sv_plateau <= 1.06 and qmax_bv_gain > 2.0"

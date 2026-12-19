@@ -5,6 +5,7 @@ import yaml
 
 from utils.model import load_global_model
 from utils.training import (
+    MODALITY_SHARES,
     TrainingProgram,
     apply_adaptation_to_metabolic_model,
     simulate_training_program,
@@ -18,9 +19,20 @@ def load_numbers() -> Dict[str, Any]:
         return yaml.safe_load(f)
 
 
-def _simulate_hr_at_50w(r) -> float:
-    r.H_HR = float(r["H_HR_rest"])
-    r.GlobalPower = 50.0
+def _simulate_hr_at_50w(r, *, sv_mult: float = 1.0) -> float:
+    """Simulate HERITAGE 50 W cycling on the sedentary mixed-sex cohort (58% F, 42% M, 17-65 yr)."""
+    r["UseFickVO2max"] = 1.0
+    r["posture_upright"] = 0.65
+    r["H_SV_scale"] = 0.72 * float(sv_mult)
+    r["Hb_conc"] = 13.9
+    r["HR"] = float(r["H_HR_rest"])
+    r["UseSegmentPowers"] = 1.0
+    r["GlobalPower"] = 0.0
+    for seg, sh in MODALITY_SHARES["cycling"].items():
+        r[f"P_{seg}"] = 50.0 * float(sh)
+    for seg in ("legs", "lower_back", "upper_back", "arms"):
+        for pool in ("Slow", "Fast"):
+            r[f"M_{seg}_{pool}_shortening_fraction"] = 0.35
     r.simulate(0, 10.0, 50)
     return float(r["HR"])
 
@@ -99,7 +111,7 @@ def run_structural_checks(r=None) -> List[Dict[str, Any]]:
     r.resetAll()
     apply_adaptation_to_metabolic_model(adapt_res, r_fast=r)
     hr_rest_post = float(r["H_HR_rest"])
-    hr_50w_post = _simulate_hr_at_50w(r)
+    hr_50w_post = _simulate_hr_at_50w(r, sv_mult=float(adapt_res["final_state"]["SV_scale"]))
 
     vo2_fold = float(adapt_res["fold_changes"]["VO2_max_scale"])
     sc1, sc2 = data["structural_constraints"]

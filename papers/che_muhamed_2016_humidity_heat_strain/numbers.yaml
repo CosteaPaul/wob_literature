@@ -1,0 +1,44 @@
+paper_id: che_muhamed_2016_humidity_heat_strain
+title: "The effects of a systematic increase in relative humidity on thermoregulatory and circulatory responses during prolonged running exercise in the heat"
+authors: "Che Muhamed AM, Atkins K, Stannard SR, Mündel T, Thompson MW"
+year: 2016
+journal: "Temperature, 3(3), 455-464"
+doi: "10.1080/23328940.2016.1182669"
+url: "https://doi.org/10.1080/23328940.2016.1182669"
+human_verified: false
+
+protocol:
+  n_subjects: 11
+  ambient_temp_c: 31.0
+  trained_sv_scale: 1.35
+  trained_mito_scale: 1.45
+  workload_w: 200.0
+  posture_upright: 1.0
+  bv_60min_equal_sweat: 0.96
+  rh23_t_core_c: 38.8
+  rh23_t_skin_c: 31.7
+  rh52_t_core_c: 39.1
+  rh52_t_skin_c: 32.5
+  rh71_t_core_c: 39.4
+  rh71_t_skin_c: 33.3
+
+parameters:
+  rh71_vs_rh23_sv_pct_drop:
+    model_params: ["Dynamic(main.ant): pct change in H_SV_mL at 71% vs 23% RH (equal sweat loss)"]
+    description: "60-min running stroke volume drop at 71% vs 23% RH with identical sweat rate and VO2 (Fig. 3b: 140 -> 127 mL, -9.3%, P=0.006)"
+    reported_value: -9.3
+    reported_se: 2.2
+    unit: "percent"
+    confidence_interval: [-14.5, -4.5]
+  rh71_vs_rh23_hr_rise_bpm:
+    model_params: ["Dynamic(main.ant): HR(71% RH) - HR(23% RH) at 60 min steady-state running"]
+    description: "60-min running heart rate increase at 71% vs 23% RH at equal VO2 and sweat loss (Fig. 3a: 159 -> 178 bpm, +19 bpm, P=0.001)"
+    reported_value: 19.0
+    reported_se: 3.5
+    unit: "bpm"
+    confidence_interval: [10.0, 26.0]
+
+structural_constraints:
+  - id: che_muhamed_2016_monotonic_humidity_sv_drop_and_hr_rise_constant_q
+    rule: "At identical workload and sweat loss across 23%, 52%, and 71% RH, rising core and skin temperature monotonically lower stroke volume and raise heart rate while defending cardiac output"
+    criterion: "sv_71 < sv_52 < sv_23 and hr_71 > hr_52 > hr_23 and abs(q_pct) < 3.0"
